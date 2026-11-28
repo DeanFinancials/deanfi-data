@@ -158,14 +158,17 @@ def test_combine_snapshots_wires_optional_context_modules_from_repo_data():
     assert "fund_flows" in combined["metadata"]["blocks"]
     assert "options_whales" in combined["metadata"]["blocks"]
     assert "stock_whales" in combined["metadata"]["blocks"]
-    assert "fund_flows" in combined["data"]
+    flows_published = (REPO_ROOT / "etf-fund-flows" / "etf_flows_latest.json").exists()
+    assert ("fund_flows" in combined["data"]) is flows_published
     assert "options_whales" in combined["data"]
     assert "stock_whales" in combined["data"]
 
     optional_context = combine_daily_snapshots.build_market_pulse_input(combined)["optional_context"]
 
     valid_live_statuses = {"included", "omitted_low_relevance", "omitted_stale"}
-    assert optional_context["fund_flows"]["status"] in valid_live_statuses
+    # Until the ETFIQ collector first publishes, the block is missing (omitted_empty).
+    flow_statuses = valid_live_statuses if flows_published else {"omitted_empty"}
+    assert optional_context["fund_flows"]["status"] in flow_statuses
     assert optional_context["options_whales"]["status"] in valid_live_statuses
     assert optional_context["stock_whales"]["status"] in valid_live_statuses
 

@@ -32,8 +32,27 @@ def collect_schema_errors(payload: Dict[str, Any]) -> List[str]:
     return errors
 
 
+def collect_fund_flow_errors(payload: Dict[str, Any]) -> List[str]:
+    """Checks the schema cannot express for an included ETFIQ fund_flows block."""
+    optional_context = payload.get('optional_context')
+    module = optional_context.get('fund_flows') if isinstance(optional_context, dict) else None
+    if not isinstance(module, dict) or module.get('status') != 'included':
+        return []
+    data = module.get('data')
+    if not isinstance(data, dict):
+        return []  # the schema already reports a missing data block
+    errors: List[str] = []
+    source = data.get('source') if isinstance(data.get('source'), dict) else {}
+    if not str(source.get('url') or '').startswith('https://etfiq.com/'):
+        errors.append('optional_context.fund_flows.data.source.url must link to etfiq.com (ETFIQ licence attribution)')
+    as_of, order_date = data.get('as_of'), data.get('order_date')
+    if isinstance(as_of, str) and isinstance(order_date, str) and not order_date < as_of:
+        errors.append(f'optional_context.fund_flows.data.order_date {order_date} must be before as_of {as_of}')
+    return errors
+
+
 def validate_payload(payload: Dict[str, Any]) -> ValidationResult:
-    structural_errors = collect_schema_errors(payload)
+    structural_errors = collect_schema_errors(payload) + collect_fund_flow_errors(payload)
 
     validation = payload.get('validation')
     if not isinstance(validation, dict):

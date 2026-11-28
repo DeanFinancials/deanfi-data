@@ -1,0 +1,2999 @@
+{
+ "_README": {
+  "fixture": "Trimmed from a live ETFIQ collector run (edition 2026-11-25): lists shortened, barometer subset. Schema: deanfi-collectors etffundflows/README.md"
+ },
+ "source": {
+  "publisher": "ETFIQ",
+  "url": "https://etfiq.com/flows/",
+  "methodology_url": "https://etfiq.com/methodology/flows",
+  "license_url": "https://etfiq.com/license/",
+  "license_text": "Computed by ETFIQ. Free to use with attribution: ETFIQ (etfiq.com).",
+  "cite_as": "ETFIQ, Daily ETF flows, latest edition, data as of 2026-11-25, https://etfiq.com/flows/",
+  "as_of": "2026-11-25"
+ },
+ "cite": {
+  "daily_edition": {
+   "cite_as": "ETFIQ, Daily ETF flows, latest edition, data as of 2026-11-25, https://etfiq.com/flows/",
+   "license_text": "Computed by ETFIQ. Free to use with attribution: ETFIQ (etfiq.com).",
+   "fields_note": "Every number is ETFIQ's arithmetic on the issuer's daily shares outstanding and NAV (flow_usd, round_trip_usd, flowPctOfStartNetAssets, the roll-ups); start_net_assets is the fund's published net assets at the close before the day. Names, issuers, categories and themes are ETFIQ's labels. Daily basis only; held funds have no flow.",
+   "class": "ETFIQ-computed"
+  },
+  "aggregates": {
+   "cite_as": "ETFIQ, Fund flows by category and issuer, data as of 2026-11-25, https://etfiq.com/flows/",
+   "license_text": "Computed by ETFIQ. Free to use with attribution: ETFIQ (etfiq.com).",
+   "fields_note": "Each total is the sum of the member funds' flows over the window, ETFIQ's arithmetic on issuers' daily shares outstanding and NAV, and on filed N-PORT months.",
+   "class": "ETFIQ-computed"
+  },
+  "coverage": {
+   "cite_as": "ETFIQ, Fund flows, coverage, data as of 2026-11-25, https://etfiq.com/flows/",
+   "license_text": "Computed by ETFIQ. Free to use with attribution: ETFIQ (etfiq.com).",
+   "fields_note": "Coverage counts: how many funds have daily flows, monthly flows only, or none, by category, specialist category, issuer and theme, each count ETFIQ's.",
+   "class": "ETFIQ-computed"
+  },
+  "etfiq_fields": "every flow, round trip, flow_pct, count, coverage percentage, streak, unusual rank, label and the lead sentence",
+  "derived_fields": "meta.order_date (NYSE calendar); rotation.regions.buckets totals (sums of ETFIQ segment flows); windows.*.complete (days == of)"
+ },
+ "meta": {
+  "as_of": "2026-11-25",
+  "order_date": "2026-11-24",
+  "generated_at": "2026-11-28T16:48:56Z",
+  "schema_version": 1,
+  "etfiq_schema_versions": {
+   "daily": 1,
+   "aggregates": 3,
+   "index": 3
+  }
+ },
+ "headline": {
+  "as_of": "2026-11-25",
+  "order_date": "2026-11-24",
+  "lead": "On Nov 25, 2026, 2,771 US-listed ETFs with a daily share count took in a net $4.7bn in one day, 448 funds in and 358 out, with 9 held out for review (daily basis: shares outstanding times NAV).",
+  "windows": {
+   "1D": {
+    "from": "2026-11-25",
+    "to": "2026-11-25",
+    "sessions": 1,
+    "flow_usd": 4723262315,
+    "round_trip_usd": -333158500,
+    "funds_with_flow": 2771,
+    "coverage_assets_pct": 55.6,
+    "flow_pct": 0.05
+   },
+   "5D": {
+    "from": "2026-11-19",
+    "to": "2026-11-25",
+    "sessions": 5,
+    "flow_usd": 13095434383,
+    "round_trip_usd": 487131937,
+    "funds_with_flow": 2867,
+    "coverage_assets_pct": 56.6,
+    "flow_pct": 0.15
+   },
+   "1M": {
+    "from": "2026-10-26",
+    "to": "2026-11-25",
+    "sessions": 23,
+    "flow_usd": 95363480640,
+    "round_trip_usd": 569685900,
+    "funds_with_flow": 2413,
+    "coverage_assets_pct": 56.2,
+    "flow_pct": 1.02
+   }
+  },
+  "day": {
+   "inflows_usd": 16625069280,
+   "outflows_usd": -11901806965,
+   "funds_in": 448,
+   "funds_out": 358,
+   "funds_held": 9
+  }
+ },
+ "coverage": {
+  "as_of": "2026-11-25",
+  "daily_funds": 2942,
+  "daily_assets_pct": 57.5,
+  "monthly_only_funds": 1749,
+  "monthly_only_assets_pct": 41.5,
+  "no_data_funds": 453,
+  "no_data_assets_pct": 1.0,
+  "universe_funds": 5144,
+  "excluded_issuers": [
+   {
+    "issuer": "Vanguard",
+    "funds": 116,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "Fidelity",
+    "funds": 75,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "Schwab",
+    "funds": 32,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "Global X",
+    "funds": 108,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "WisdomTree",
+    "funds": 82,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "Dimensional",
+    "funds": 42,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "Franklin",
+    "funds": 60,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "Capital Group",
+    "funds": 25,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "ARK",
+    "funds": 13,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "Grayscale",
+    "funds": 4,
+    "coverage": "monthly only"
+   },
+   {
+    "issuer": "21Shares",
+    "funds": 3,
+    "coverage": "monthly only"
+   }
+  ],
+  "statement": "Covered funds only: ETFIQ has daily flows for 2,942 ETFs, about 57.5% of US ETF assets. Not included (monthly reporting or no data): Vanguard, Fidelity, Schwab, Global X, WisdomTree, Dimensional, Franklin, Capital Group, ARK, Grayscale, 21Shares."
+ },
+ "categories": [
+  {
+   "id": "Stocks",
+   "label": "Stocks",
+   "daily_coverage_assets_pct": 54.2,
+   "windows": {
+    "1D": {
+     "flow_usd": 3689092562,
+     "round_trip_usd": 0,
+     "funds_with_flow": 866,
+     "funds_complete": 866,
+     "funds_total": 1946,
+     "coverage_assets_pct": 53.7,
+     "flow_pct": 0.06
+    },
+    "5D": {
+     "flow_usd": 5991164136,
+     "round_trip_usd": 233119437,
+     "funds_with_flow": 875,
+     "funds_complete": 841,
+     "funds_total": 1946,
+     "coverage_assets_pct": 53.9,
+     "flow_pct": 0.1
+    },
+    "1M": {
+     "flow_usd": 79889844576,
+     "round_trip_usd": 366345150,
+     "funds_with_flow": 829,
+     "funds_complete": 752,
+     "funds_total": 1946,
+     "coverage_assets_pct": 53.6,
+     "flow_pct": 1.18
+    }
+   }
+  },
+  {
+   "id": "Bonds",
+   "label": "Bonds",
+   "daily_coverage_assets_pct": 59.8,
+   "windows": {
+    "1D": {
+     "flow_usd": 1513113198,
+     "round_trip_usd": 0,
+     "funds_with_flow": 426,
+     "funds_complete": 426,
+     "funds_total": 849,
+     "coverage_assets_pct": 56.4,
+     "flow_pct": 0.1
+    },
+    "5D": {
+     "flow_usd": 7948505893,
+     "round_trip_usd": 0,
+     "funds_with_flow": 436,
+     "funds_complete": 417,
+     "funds_total": 849,
+     "coverage_assets_pct": 59.2,
+     "flow_pct": 0.51
+    },
+    "1M": {
+     "flow_usd": 19945887267,
+     "round_trip_usd": 0,
+     "funds_with_flow": 383,
+     "funds_complete": 348,
+     "funds_total": 849,
+     "coverage_assets_pct": 56.3,
+     "flow_pct": 1.34
+    }
+   }
+  },
+  {
+   "id": "Commodities",
+   "label": "Commodities",
+   "daily_coverage_assets_pct": 90.8,
+   "windows": {
+    "1D": {
+     "flow_usd": 21420023,
+     "round_trip_usd": 0,
+     "funds_with_flow": 42,
+     "funds_complete": 42,
+     "funds_total": 67,
+     "coverage_assets_pct": 90.7,
+     "flow_pct": 0.01
+    },
+    "5D": {
+     "flow_usd": -2693326189,
+     "round_trip_usd": 0,
+     "funds_with_flow": 38,
+     "funds_complete": 37,
+     "funds_total": 67,
+     "coverage_assets_pct": 89.0,
+     "flow_pct": -1.01
+    },
+    "1M": {
+     "flow_usd": -1328062462,
+     "round_trip_usd": 0,
+     "funds_with_flow": 40,
+     "funds_complete": 36,
+     "funds_total": 67,
+     "coverage_assets_pct": 91.5,
+     "flow_pct": -0.45
+    }
+   }
+  },
+  {
+   "id": "Allocation",
+   "label": "Allocation",
+   "daily_coverage_assets_pct": 48.6,
+   "windows": {
+    "1D": {
+     "flow_usd": 77902444,
+     "round_trip_usd": 0,
+     "funds_with_flow": 20,
+     "funds_complete": 20,
+     "funds_total": 65,
+     "coverage_assets_pct": 48.6,
+     "flow_pct": 0.55
+    },
+    "5D": {
+     "flow_usd": 243218226,
+     "round_trip_usd": 0,
+     "funds_with_flow": 20,
+     "funds_complete": 20,
+     "funds_total": 65,
+     "coverage_assets_pct": 48.6,
+     "flow_pct": 1.73
+    },
+    "1M": {
+     "flow_usd": 526045739,
+     "round_trip_usd": 0,
+     "funds_with_flow": 18,
+     "funds_complete": 17,
+     "funds_total": 65,
+     "coverage_assets_pct": 46.0,
+     "flow_pct": 3.95
+    }
+   }
+  }
+ ],
+ "desks": [
+  {
+   "id": "core",
+   "label": "Core",
+   "daily_coverage_assets_pct": 55.9,
+   "windows": {
+    "1D": {
+     "flow_usd": 5301528227,
+     "round_trip_usd": 0,
+     "funds_with_flow": 1355,
+     "funds_complete": 1355,
+     "funds_total": 2931,
+     "coverage_assets_pct": 54.9,
+     "flow_pct": 0.07
+    },
+    "5D": {
+     "flow_usd": 11489562066,
+     "round_trip_usd": 233119437,
+     "funds_with_flow": 1370,
+     "funds_complete": 1316,
+     "funds_total": 2931,
+     "coverage_assets_pct": 55.5,
+     "flow_pct": 0.14
+    },
+    "1M": {
+     "flow_usd": 99033715120,
+     "round_trip_usd": 366345150,
+     "funds_with_flow": 1270,
+     "funds_complete": 1153,
+     "funds_total": 2931,
+     "coverage_assets_pct": 54.8,
+     "flow_pct": 1.15
+    }
+   }
+  },
+  {
+   "id": "leverage",
+   "label": "Leverage",
+   "daily_coverage_assets_pct": 98.7,
+   "windows": {
+    "1D": {
+     "flow_usd": 207531686,
+     "round_trip_usd": -333158500,
+     "funds_with_flow": 505,
+     "funds_complete": 505,
+     "funds_total": 713,
+     "coverage_assets_pct": 58.2,
+     "flow_pct": 0.3
+    },
+    "5D": {
+     "flow_usd": 4825653076,
+     "round_trip_usd": 209461500,
+     "funds_with_flow": 554,
+     "funds_complete": 442,
+     "funds_total": 713,
+     "coverage_assets_pct": 98.1,
+     "flow_pct": 3.8
+    },
+    "1M": {
+     "flow_usd": 4816003729,
+     "round_trip_usd": 153496000,
+     "funds_with_flow": 337,
+     "funds_complete": 313,
+     "funds_total": 713,
+     "coverage_assets_pct": 90.7,
+     "flow_pct": 3.32
+    }
+   }
+  },
+  {
+   "id": "crypto",
+   "label": "Crypto",
+   "daily_coverage_assets_pct": 57.6,
+   "windows": {
+    "1D": {
+     "flow_usd": -244618272,
+     "round_trip_usd": 0,
+     "funds_with_flow": 22,
+     "funds_complete": 22,
+     "funds_total": 70,
+     "coverage_assets_pct": 53.9,
+     "flow_pct": -0.47
+    },
+    "5D": {
+     "flow_usd": -2323808697,
+     "round_trip_usd": 0,
+     "funds_with_flow": 22,
+     "funds_complete": 17,
+     "funds_total": 70,
+     "coverage_assets_pct": 55.5,
+     "flow_pct": -3.98
+    },
+    "1M": {
+     "flow_usd": -5801412855,
+     "round_trip_usd": 0,
+     "funds_with_flow": 13,
+     "funds_complete": 8,
+     "funds_total": 70,
+     "coverage_assets_pct": 54.0,
+     "flow_pct": -7.5
+    }
+   }
+  },
+  {
+   "id": "themes",
+   "label": "Themes",
+   "daily_coverage_assets_pct": 78.8,
+   "windows": {
+    "1D": {
+     "flow_usd": -709378421,
+     "round_trip_usd": 0,
+     "funds_with_flow": 217,
+     "funds_complete": 217,
+     "funds_total": 425,
+     "coverage_assets_pct": 58.5,
+     "flow_pct": -0.28
+    },
+    "5D": {
+     "flow_usd": -994666855,
+     "round_trip_usd": 0,
+     "funds_with_flow": 226,
+     "funds_complete": 210,
+     "funds_total": 425,
+     "coverage_assets_pct": 60.6,
+     "flow_pct": -0.33
+    },
+    "1M": {
+     "flow_usd": -7432263816,
+     "round_trip_usd": 0,
+     "funds_with_flow": 216,
+     "funds_complete": 160,
+     "funds_total": 425,
+     "coverage_assets_pct": 74.6,
+     "flow_pct": -1.97
+    }
+   }
+  },
+  {
+   "id": "income",
+   "label": "Income",
+   "daily_coverage_assets_pct": 88.5,
+   "windows": {
+    "1D": {
+     "flow_usd": 193714968,
+     "round_trip_usd": 0,
+     "funds_with_flow": 267,
+     "funds_complete": 267,
+     "funds_total": 392,
+     "coverage_assets_pct": 87.1,
+     "flow_pct": 0.11
+    },
+    "5D": {
+     "flow_usd": 238832370,
+     "round_trip_usd": 0,
+     "funds_with_flow": 289,
+     "funds_complete": 244,
+     "funds_total": 392,
+     "coverage_assets_pct": 85.5,
+     "flow_pct": 0.14
+    },
+    "1M": {
+     "flow_usd": 3882235709,
+     "round_trip_usd": 0,
+     "funds_with_flow": 235,
+     "funds_complete": 211,
+     "funds_total": 392,
+     "coverage_assets_pct": 86.7,
+     "flow_pct": 2.25
+    }
+   }
+  },
+  {
+   "id": "buffer",
+   "label": "Buffer",
+   "daily_coverage_assets_pct": 77.9,
+   "windows": {
+    "1D": {
+     "flow_usd": -86658990,
+     "round_trip_usd": 0,
+     "funds_with_flow": 375,
+     "funds_complete": 375,
+     "funds_total": 523,
+     "coverage_assets_pct": 77.9,
+     "flow_pct": -0.12
+    },
+    "5D": {
+     "flow_usd": -132848674,
+     "round_trip_usd": 44551000,
+     "funds_with_flow": 375,
+     "funds_complete": 361,
+     "funds_total": 523,
+     "coverage_assets_pct": 76.7,
+     "flow_pct": -0.18
+    },
+    "1M": {
+     "flow_usd": 692607491,
+     "round_trip_usd": 49844750,
+     "funds_with_flow": 317,
+     "funds_complete": 277,
+     "funds_total": 523,
+     "coverage_assets_pct": 71.7,
+     "flow_pct": 1.01
+    }
+   }
+  },
+  {
+   "id": "alternatives",
+   "label": "Alternatives",
+   "daily_coverage_assets_pct": 71.9,
+   "windows": {
+    "1D": {
+     "flow_usd": 61143117,
+     "round_trip_usd": 0,
+     "funds_with_flow": 30,
+     "funds_complete": 30,
+     "funds_total": 90,
+     "coverage_assets_pct": 71.8,
+     "flow_pct": 0.22
+    },
+    "5D": {
+     "flow_usd": -7288903,
+     "round_trip_usd": 0,
+     "funds_with_flow": 31,
+     "funds_complete": 28,
+     "funds_total": 90,
+     "coverage_assets_pct": 71.9,
+     "flow_pct": -0.05
+    },
+    "1M": {
+     "flow_usd": 172595262,
+     "round_trip_usd": 0,
+     "funds_with_flow": 25,
+     "funds_complete": 21,
+     "funds_total": 90,
+     "coverage_assets_pct": 47.5,
+     "flow_pct": 0.91
+    }
+   }
+  }
+ ],
+ "rotation": {
+  "windows": [
+   "5D",
+   "1M"
+  ],
+  "sectors": {
+   "title": "Sectors",
+   "rows": [
+    {
+     "segment": "Stocks / Technology",
+     "label": "Technology",
+     "slug": "technology",
+     "windows": {
+      "5D": {
+       "flow_usd": 1429421381,
+       "round_trip_usd": 0,
+       "funds_with_flow": 17,
+       "funds_complete": 15,
+       "funds_total": 26,
+       "coverage_assets_pct": 49.5,
+       "flow_pct": 0.86
+      },
+      "1M": {
+       "flow_usd": 3536197792,
+       "round_trip_usd": 0,
+       "funds_with_flow": 16,
+       "funds_complete": 15,
+       "funds_total": 26,
+       "coverage_assets_pct": 49.5,
+       "flow_pct": 1.9
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Financials",
+     "label": "Financials",
+     "slug": "financial",
+     "windows": {
+      "5D": {
+       "flow_usd": 1657313024,
+       "round_trip_usd": 0,
+       "funds_with_flow": 21,
+       "funds_complete": 21,
+       "funds_total": 32,
+       "coverage_assets_pct": 82.4,
+       "flow_pct": 2.17
+      },
+      "1M": {
+       "flow_usd": 1345353348,
+       "round_trip_usd": 83075367,
+       "funds_with_flow": 19,
+       "funds_complete": 18,
+       "funds_total": 32,
+       "coverage_assets_pct": 80.7,
+       "flow_pct": 1.8
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Health care",
+     "label": "Health care",
+     "slug": "health",
+     "windows": {
+      "5D": {
+       "flow_usd": -1408995536,
+       "round_trip_usd": 0,
+       "funds_with_flow": 20,
+       "funds_complete": 19,
+       "funds_total": 25,
+       "coverage_assets_pct": 72.8,
+       "flow_pct": -2.1
+      },
+      "1M": {
+       "flow_usd": 192554842,
+       "round_trip_usd": 0,
+       "funds_with_flow": 17,
+       "funds_complete": 16,
+       "funds_total": 25,
+       "coverage_assets_pct": 71.5,
+       "flow_pct": 0.3
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Industrials",
+     "label": "Industrials",
+     "slug": "industrials",
+     "windows": {
+      "5D": {
+       "flow_usd": 49833405,
+       "round_trip_usd": 0,
+       "funds_with_flow": 8,
+       "funds_complete": 8,
+       "funds_total": 11,
+       "coverage_assets_pct": 78.4,
+       "flow_pct": 0.14
+      },
+      "1M": {
+       "flow_usd": 120523235,
+       "round_trip_usd": 0,
+       "funds_with_flow": 8,
+       "funds_complete": 8,
+       "funds_total": 11,
+       "coverage_assets_pct": 78.4,
+       "flow_pct": 0.33
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Energy",
+     "label": "Energy",
+     "slug": "energy",
+     "windows": {
+      "5D": {
+       "flow_usd": -1575504270,
+       "round_trip_usd": 0,
+       "funds_with_flow": 20,
+       "funds_complete": 20,
+       "funds_total": 33,
+       "coverage_assets_pct": 69.4,
+       "flow_pct": -2.89
+      },
+      "1M": {
+       "flow_usd": -2057021219,
+       "round_trip_usd": 0,
+       "funds_with_flow": 24,
+       "funds_complete": 18,
+       "funds_total": 33,
+       "coverage_assets_pct": 78.6,
+       "flow_pct": -3.45
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Consumer cyclical",
+     "label": "Consumer cyclical",
+     "slug": "consumer-cyclical",
+     "windows": {
+      "5D": {
+       "flow_usd": -27443972,
+       "round_trip_usd": 0,
+       "funds_with_flow": 8,
+       "funds_complete": 8,
+       "funds_total": 14,
+       "coverage_assets_pct": 78.9,
+       "flow_pct": -0.09
+      },
+      "1M": {
+       "flow_usd": 202588768,
+       "round_trip_usd": 0,
+       "funds_with_flow": 10,
+       "funds_complete": 8,
+       "funds_total": 14,
+       "coverage_assets_pct": 79.3,
+       "flow_pct": 0.73
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Consumer defensive",
+     "label": "Consumer defensive",
+     "slug": "consumer-defensive",
+     "windows": {
+      "5D": {
+       "flow_usd": 837008226,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 12,
+       "coverage_assets_pct": 66.2,
+       "flow_pct": 4.65
+      },
+      "1M": {
+       "flow_usd": -76735220,
+       "round_trip_usd": 0,
+       "funds_with_flow": 10,
+       "funds_complete": 8,
+       "funds_total": 12,
+       "coverage_assets_pct": 66.5,
+       "flow_pct": -0.45
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Communications",
+     "label": "Communications",
+     "slug": "communications",
+     "windows": {
+      "5D": {
+       "flow_usd": 104089813,
+       "round_trip_usd": 0,
+       "funds_with_flow": 4,
+       "funds_complete": 4,
+       "funds_total": 8,
+       "coverage_assets_pct": 76.2,
+       "flow_pct": 0.46
+      },
+      "1M": {
+       "flow_usd": -1218039691,
+       "round_trip_usd": 0,
+       "funds_with_flow": 5,
+       "funds_complete": 4,
+       "funds_total": 8,
+       "coverage_assets_pct": 76.5,
+       "flow_pct": -4.98
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Utilities",
+     "label": "Utilities",
+     "slug": "utilities",
+     "windows": {
+      "5D": {
+       "flow_usd": -125189376,
+       "round_trip_usd": 0,
+       "funds_with_flow": 6,
+       "funds_complete": 6,
+       "funds_total": 10,
+       "coverage_assets_pct": 69.5,
+       "flow_pct": -0.47
+      },
+      "1M": {
+       "flow_usd": -1154036440,
+       "round_trip_usd": 0,
+       "funds_with_flow": 6,
+       "funds_complete": 6,
+       "funds_total": 10,
+       "coverage_assets_pct": 69.5,
+       "flow_pct": -4.3
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Materials",
+     "label": "Materials",
+     "slug": "materials",
+     "windows": {
+      "5D": {
+       "flow_usd": -320675828,
+       "round_trip_usd": 0,
+       "funds_with_flow": 5,
+       "funds_complete": 5,
+       "funds_total": 8,
+       "coverage_assets_pct": 72.3,
+       "flow_pct": -3.34
+      },
+      "1M": {
+       "flow_usd": -366302322,
+       "round_trip_usd": 0,
+       "funds_with_flow": 5,
+       "funds_complete": 5,
+       "funds_total": 8,
+       "coverage_assets_pct": 72.3,
+       "flow_pct": -3.72
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. real estate",
+     "label": "U.S. real estate",
+     "slug": "real-estate",
+     "windows": {
+      "5D": {
+       "flow_usd": -122179588,
+       "round_trip_usd": 0,
+       "funds_with_flow": 16,
+       "funds_complete": 15,
+       "funds_total": 31,
+       "coverage_assets_pct": 34.6,
+       "flow_pct": -0.42
+      },
+      "1M": {
+       "flow_usd": -269924580,
+       "round_trip_usd": 0,
+       "funds_with_flow": 16,
+       "funds_complete": 16,
+       "funds_total": 31,
+       "coverage_assets_pct": 34.6,
+       "flow_pct": -0.95
+      }
+     }
+    }
+   ]
+  },
+  "bond_duration": {
+   "title": "Bonds by duration (government, shortest first)",
+   "rows": [
+    {
+     "segment": "Bonds / Cash and ultrashort",
+     "label": "Cash and ultrashort",
+     "slug": "cash-ultrashort",
+     "windows": {
+      "5D": {
+       "flow_usd": 3991931841,
+       "round_trip_usd": 0,
+       "funds_with_flow": 43,
+       "funds_complete": 38,
+       "funds_total": 79,
+       "coverage_assets_pct": 79.0,
+       "flow_pct": 1.15
+      },
+      "1M": {
+       "flow_usd": 2320035519,
+       "round_trip_usd": 0,
+       "funds_with_flow": 33,
+       "funds_complete": 29,
+       "funds_total": 79,
+       "coverage_assets_pct": 74.6,
+       "flow_pct": 0.66
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Short-term government",
+     "label": "Short-term government",
+     "slug": "government-short",
+     "windows": {
+      "5D": {
+       "flow_usd": 257472220,
+       "round_trip_usd": 0,
+       "funds_with_flow": 15,
+       "funds_complete": 15,
+       "funds_total": 21,
+       "coverage_assets_pct": 52.6,
+       "flow_pct": 0.44
+      },
+      "1M": {
+       "flow_usd": 209198866,
+       "round_trip_usd": 0,
+       "funds_with_flow": 12,
+       "funds_complete": 11,
+       "funds_total": 21,
+       "coverage_assets_pct": 51.7,
+       "flow_pct": 0.36
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Intermediate-term government",
+     "label": "Intermediate-term government",
+     "slug": "government-intermediate",
+     "windows": {
+      "5D": {
+       "flow_usd": 2839794366,
+       "round_trip_usd": 0,
+       "funds_with_flow": 14,
+       "funds_complete": 14,
+       "funds_total": 28,
+       "coverage_assets_pct": 64.3,
+       "flow_pct": 2.91
+      },
+      "1M": {
+       "flow_usd": 1187946466,
+       "round_trip_usd": 0,
+       "funds_with_flow": 14,
+       "funds_complete": 10,
+       "funds_total": 28,
+       "coverage_assets_pct": 63.7,
+       "flow_pct": 1.2
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Long-term government",
+     "label": "Long-term government",
+     "slug": "government-long",
+     "windows": {
+      "5D": {
+       "flow_usd": 1009919729,
+       "round_trip_usd": 0,
+       "funds_with_flow": 20,
+       "funds_complete": 20,
+       "funds_total": 26,
+       "coverage_assets_pct": 83.2,
+       "flow_pct": 1.3
+      },
+      "1M": {
+       "flow_usd": 3979101928,
+       "round_trip_usd": 0,
+       "funds_with_flow": 17,
+       "funds_complete": 14,
+       "funds_total": 26,
+       "coverage_assets_pct": 80.3,
+       "flow_pct": 5.45
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Short-term inflation-protected",
+     "label": "Short-term inflation-protected",
+     "slug": "inflation-protected-short",
+     "windows": {
+      "5D": {
+       "flow_usd": 95209863,
+       "round_trip_usd": 0,
+       "funds_with_flow": 10,
+       "funds_complete": 10,
+       "funds_total": 19,
+       "coverage_assets_pct": 41.8,
+       "flow_pct": 0.53
+      },
+      "1M": {
+       "flow_usd": 289680075,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 19,
+       "coverage_assets_pct": 41.4,
+       "flow_pct": 1.62
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Inflation-protected",
+     "label": "Inflation-protected",
+     "slug": "inflation-protected",
+     "windows": {
+      "5D": {
+       "flow_usd": -92584965,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 16,
+       "coverage_assets_pct": 49.8,
+       "flow_pct": -0.51
+      },
+      "1M": {
+       "flow_usd": -85065204,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 16,
+       "coverage_assets_pct": 49.8,
+       "flow_pct": -0.47
+      }
+     }
+    }
+   ]
+  },
+  "bond_credit": {
+   "title": "Bonds by credit",
+   "rows": [
+    {
+     "segment": "Bonds / Intermediate core bond",
+     "label": "Intermediate core bond",
+     "slug": "intermediate-core",
+     "windows": {
+      "5D": {
+       "flow_usd": 139022913,
+       "round_trip_usd": 0,
+       "funds_with_flow": 10,
+       "funds_complete": 9,
+       "funds_total": 34,
+       "coverage_assets_pct": 41.2,
+       "flow_pct": 0.08
+      },
+      "1M": {
+       "flow_usd": 242872851,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 34,
+       "coverage_assets_pct": 41.0,
+       "flow_pct": 0.14
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Corporate bond",
+     "label": "Corporate bond",
+     "slug": "corporate",
+     "windows": {
+      "5D": {
+       "flow_usd": -217951975,
+       "round_trip_usd": 0,
+       "funds_with_flow": 35,
+       "funds_complete": 33,
+       "funds_total": 72,
+       "coverage_assets_pct": 48.4,
+       "flow_pct": -0.24
+      },
+      "1M": {
+       "flow_usd": 3766975897,
+       "round_trip_usd": 0,
+       "funds_with_flow": 34,
+       "funds_complete": 29,
+       "funds_total": 72,
+       "coverage_assets_pct": 48.3,
+       "flow_pct": 4.31
+      }
+     }
+    },
+    {
+     "segment": "Bonds / High yield",
+     "label": "High yield",
+     "slug": "high-yield",
+     "windows": {
+      "5D": {
+       "flow_usd": 14894906,
+       "round_trip_usd": 0,
+       "funds_with_flow": 62,
+       "funds_complete": 60,
+       "funds_total": 100,
+       "coverage_assets_pct": 87.5,
+       "flow_pct": 0.01
+      },
+      "1M": {
+       "flow_usd": 3245636616,
+       "round_trip_usd": 0,
+       "funds_with_flow": 55,
+       "funds_complete": 51,
+       "funds_total": 100,
+       "coverage_assets_pct": 85.7,
+       "flow_pct": 3.15
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Bank loans",
+     "label": "Bank loans",
+     "slug": "bank-loan",
+     "windows": {
+      "5D": {
+       "flow_usd": -539519415,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 15,
+       "coverage_assets_pct": 80.4,
+       "flow_pct": -3.38
+      },
+      "1M": {
+       "flow_usd": -687098562,
+       "round_trip_usd": 0,
+       "funds_with_flow": 8,
+       "funds_complete": 8,
+       "funds_total": 15,
+       "coverage_assets_pct": 78.8,
+       "flow_pct": -4.38
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Emerging-markets bond",
+     "label": "Emerging-markets bond",
+     "slug": "emerging-markets-bond",
+     "windows": {
+      "5D": {
+       "flow_usd": -218071647,
+       "round_trip_usd": 0,
+       "funds_with_flow": 10,
+       "funds_complete": 9,
+       "funds_total": 18,
+       "coverage_assets_pct": 69.9,
+       "flow_pct": -1.45
+      },
+      "1M": {
+       "flow_usd": 439522178,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 7,
+       "funds_total": 18,
+       "coverage_assets_pct": 67.4,
+       "flow_pct": 2.79
+      }
+     }
+    },
+    {
+     "segment": "Bonds / Municipal, national, intermediate",
+     "label": "Municipal, national, intermediate",
+     "slug": "muni-national-intermediate",
+     "windows": {
+      "5D": {
+       "flow_usd": 147305641,
+       "round_trip_usd": 0,
+       "funds_with_flow": 13,
+       "funds_complete": 12,
+       "funds_total": 27,
+       "coverage_assets_pct": 16.8,
+       "flow_pct": 3.54
+      },
+      "1M": {
+       "flow_usd": 277463793,
+       "round_trip_usd": 0,
+       "funds_with_flow": 10,
+       "funds_complete": 10,
+       "funds_total": 27,
+       "coverage_assets_pct": 9.1,
+       "flow_pct": 13.43
+      }
+     }
+    }
+   ]
+  },
+  "size_style": {
+   "title": "Size and style (U.S.)",
+   "rows": [
+    {
+     "segment": "Stocks / U.S. large-cap value",
+     "label": "U.S. large-cap value",
+     "slug": "us-large-value",
+     "size": "large",
+     "style": "value",
+     "windows": {
+      "5D": {
+       "flow_usd": 1986490264,
+       "round_trip_usd": 112588937,
+       "funds_with_flow": 68,
+       "funds_complete": 64,
+       "funds_total": 156,
+       "coverage_assets_pct": 43.2,
+       "flow_pct": 0.44
+      },
+      "1M": {
+       "flow_usd": 1334212131,
+       "round_trip_usd": 106781353,
+       "funds_with_flow": 61,
+       "funds_complete": 57,
+       "funds_total": 156,
+       "coverage_assets_pct": 42.7,
+       "flow_pct": 0.31
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. large-cap blend",
+     "label": "U.S. large-cap blend",
+     "slug": "us-large-blend",
+     "size": "large",
+     "style": "blend",
+     "windows": {
+      "5D": {
+       "flow_usd": -2192062164,
+       "round_trip_usd": 107852000,
+       "funds_with_flow": 129,
+       "funds_complete": 122,
+       "funds_total": 358,
+       "coverage_assets_pct": 56.2,
+       "flow_pct": -0.06
+      },
+      "1M": {
+       "flow_usd": 52070759555,
+       "round_trip_usd": 107852000,
+       "funds_with_flow": 118,
+       "funds_complete": 105,
+       "funds_total": 358,
+       "coverage_assets_pct": 56.0,
+       "flow_pct": 1.59
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. large-cap growth",
+     "label": "U.S. large-cap growth",
+     "slug": "us-large-growth",
+     "size": "large",
+     "style": "growth",
+     "windows": {
+      "5D": {
+       "flow_usd": 970131061,
+       "round_trip_usd": 12678500,
+       "funds_with_flow": 43,
+       "funds_complete": 40,
+       "funds_total": 137,
+       "coverage_assets_pct": 39.8,
+       "flow_pct": 0.3
+      },
+      "1M": {
+       "flow_usd": 1988923308,
+       "round_trip_usd": 12678500,
+       "funds_with_flow": 35,
+       "funds_complete": 32,
+       "funds_total": 137,
+       "coverage_assets_pct": 39.6,
+       "flow_pct": 0.59
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. mid-cap value",
+     "label": "U.S. mid-cap value",
+     "slug": "us-mid-value",
+     "size": "mid",
+     "style": "value",
+     "windows": {
+      "5D": {
+       "flow_usd": -220351398,
+       "round_trip_usd": 0,
+       "funds_with_flow": 58,
+       "funds_complete": 54,
+       "funds_total": 106,
+       "coverage_assets_pct": 85.3,
+       "flow_pct": -0.09
+      },
+      "1M": {
+       "flow_usd": 3180490625,
+       "round_trip_usd": -31187930,
+       "funds_with_flow": 56,
+       "funds_complete": 52,
+       "funds_total": 106,
+       "coverage_assets_pct": 83.7,
+       "flow_pct": 1.34
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. mid-cap blend",
+     "label": "U.S. mid-cap blend",
+     "slug": "us-mid-blend",
+     "size": "mid",
+     "style": "blend",
+     "windows": {
+      "5D": {
+       "flow_usd": -25225038,
+       "round_trip_usd": 0,
+       "funds_with_flow": 55,
+       "funds_complete": 54,
+       "funds_total": 117,
+       "coverage_assets_pct": 62.0,
+       "flow_pct": -0.01
+      },
+      "1M": {
+       "flow_usd": 901852101,
+       "round_trip_usd": 0,
+       "funds_with_flow": 50,
+       "funds_complete": 48,
+       "funds_total": 117,
+       "coverage_assets_pct": 61.2,
+       "flow_pct": 0.29
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. mid-cap growth",
+     "label": "U.S. mid-cap growth",
+     "slug": "us-mid-growth",
+     "size": "mid",
+     "style": "growth",
+     "windows": {
+      "5D": {
+       "flow_usd": -52118735,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 31,
+       "coverage_assets_pct": 47.9,
+       "flow_pct": -0.25
+      },
+      "1M": {
+       "flow_usd": -59075861,
+       "round_trip_usd": 0,
+       "funds_with_flow": 6,
+       "funds_complete": 6,
+       "funds_total": 31,
+       "coverage_assets_pct": 47.6,
+       "flow_pct": -0.27
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. small-cap value",
+     "label": "U.S. small-cap value",
+     "slug": "us-small-value",
+     "size": "small",
+     "style": "value",
+     "windows": {
+      "5D": {
+       "flow_usd": 564987628,
+       "round_trip_usd": 0,
+       "funds_with_flow": 23,
+       "funds_complete": 22,
+       "funds_total": 56,
+       "coverage_assets_pct": 55.0,
+       "flow_pct": 0.84
+      },
+      "1M": {
+       "flow_usd": 1111074549,
+       "round_trip_usd": 0,
+       "funds_with_flow": 25,
+       "funds_complete": 20,
+       "funds_total": 56,
+       "coverage_assets_pct": 55.9,
+       "flow_pct": 1.63
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. small-cap blend",
+     "label": "U.S. small-cap blend",
+     "slug": "us-small-blend",
+     "size": "small",
+     "style": "blend",
+     "windows": {
+      "5D": {
+       "flow_usd": 391777881,
+       "round_trip_usd": 0,
+       "funds_with_flow": 41,
+       "funds_complete": 40,
+       "funds_total": 91,
+       "coverage_assets_pct": 58.6,
+       "flow_pct": 0.16
+      },
+      "1M": {
+       "flow_usd": 2921303531,
+       "round_trip_usd": 0,
+       "funds_with_flow": 40,
+       "funds_complete": 36,
+       "funds_total": 91,
+       "coverage_assets_pct": 58.8,
+       "flow_pct": 1.21
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. small-cap growth",
+     "label": "U.S. small-cap growth",
+     "slug": "us-small-growth",
+     "size": "small",
+     "style": "growth",
+     "windows": {
+      "5D": {
+       "flow_usd": 69518565,
+       "round_trip_usd": 0,
+       "funds_with_flow": 7,
+       "funds_complete": 6,
+       "funds_total": 21,
+       "coverage_assets_pct": 37.4,
+       "flow_pct": 0.48
+      },
+      "1M": {
+       "flow_usd": 121845853,
+       "round_trip_usd": 0,
+       "funds_with_flow": 7,
+       "funds_complete": 6,
+       "funds_total": 21,
+       "coverage_assets_pct": 36.5,
+       "flow_pct": 0.84
+      }
+     }
+    }
+   ]
+  },
+  "regions": {
+   "title": "Regions",
+   "buckets": [
+    {
+     "id": "us",
+     "label": "U.S.",
+     "segments": [
+      "Stocks / U.S. large-cap value",
+      "Stocks / U.S. large-cap blend",
+      "Stocks / U.S. large-cap growth",
+      "Stocks / U.S. mid-cap value",
+      "Stocks / U.S. mid-cap blend",
+      "Stocks / U.S. mid-cap growth",
+      "Stocks / U.S. small-cap value",
+      "Stocks / U.S. small-cap blend",
+      "Stocks / U.S. small-cap growth"
+     ],
+     "windows": {
+      "5D": {
+       "flow_usd": 1493148064,
+       "funds_with_flow": 433,
+       "segments_with_data": 9
+      },
+      "1M": {
+       "flow_usd": 63571385792,
+       "funds_with_flow": 398,
+       "segments_with_data": 9
+      }
+     }
+    },
+    {
+     "id": "developed_international",
+     "label": "Developed international",
+     "segments": [
+      "Stocks / International large-cap value",
+      "Stocks / International large-cap blend",
+      "Stocks / International large-cap growth",
+      "Stocks / International small and mid-cap value",
+      "Stocks / International small and mid-cap blend",
+      "Stocks / International small and mid-cap growth",
+      "Stocks / Europe",
+      "Stocks / Japan"
+     ],
+     "windows": {
+      "5D": {
+       "flow_usd": 2507657456,
+       "funds_with_flow": 135,
+       "segments_with_data": 8
+      },
+      "1M": {
+       "flow_usd": 13709231500,
+       "funds_with_flow": 129,
+       "segments_with_data": 8
+      }
+     }
+    },
+    {
+     "id": "emerging_markets",
+     "label": "Emerging markets",
+     "segments": [
+      "Stocks / Emerging markets",
+      "Stocks / China region",
+      "Stocks / India",
+      "Stocks / Latin America"
+     ],
+     "windows": {
+      "5D": {
+       "flow_usd": 374092893,
+       "funds_with_flow": 83,
+       "segments_with_data": 4
+      },
+      "1M": {
+       "flow_usd": -958888344,
+       "funds_with_flow": 81,
+       "segments_with_data": 4
+      }
+     }
+    }
+   ],
+   "rows": [
+    {
+     "segment": "Stocks / U.S. large-cap value",
+     "label": "U.S. large-cap value",
+     "slug": "us-large-value",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": 1986490264,
+       "round_trip_usd": 112588937,
+       "funds_with_flow": 68,
+       "funds_complete": 64,
+       "funds_total": 156,
+       "coverage_assets_pct": 43.2,
+       "flow_pct": 0.44
+      },
+      "1M": {
+       "flow_usd": 1334212131,
+       "round_trip_usd": 106781353,
+       "funds_with_flow": 61,
+       "funds_complete": 57,
+       "funds_total": 156,
+       "coverage_assets_pct": 42.7,
+       "flow_pct": 0.31
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. large-cap blend",
+     "label": "U.S. large-cap blend",
+     "slug": "us-large-blend",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": -2192062164,
+       "round_trip_usd": 107852000,
+       "funds_with_flow": 129,
+       "funds_complete": 122,
+       "funds_total": 358,
+       "coverage_assets_pct": 56.2,
+       "flow_pct": -0.06
+      },
+      "1M": {
+       "flow_usd": 52070759555,
+       "round_trip_usd": 107852000,
+       "funds_with_flow": 118,
+       "funds_complete": 105,
+       "funds_total": 358,
+       "coverage_assets_pct": 56.0,
+       "flow_pct": 1.59
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. large-cap growth",
+     "label": "U.S. large-cap growth",
+     "slug": "us-large-growth",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": 970131061,
+       "round_trip_usd": 12678500,
+       "funds_with_flow": 43,
+       "funds_complete": 40,
+       "funds_total": 137,
+       "coverage_assets_pct": 39.8,
+       "flow_pct": 0.3
+      },
+      "1M": {
+       "flow_usd": 1988923308,
+       "round_trip_usd": 12678500,
+       "funds_with_flow": 35,
+       "funds_complete": 32,
+       "funds_total": 137,
+       "coverage_assets_pct": 39.6,
+       "flow_pct": 0.59
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. mid-cap value",
+     "label": "U.S. mid-cap value",
+     "slug": "us-mid-value",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": -220351398,
+       "round_trip_usd": 0,
+       "funds_with_flow": 58,
+       "funds_complete": 54,
+       "funds_total": 106,
+       "coverage_assets_pct": 85.3,
+       "flow_pct": -0.09
+      },
+      "1M": {
+       "flow_usd": 3180490625,
+       "round_trip_usd": -31187930,
+       "funds_with_flow": 56,
+       "funds_complete": 52,
+       "funds_total": 106,
+       "coverage_assets_pct": 83.7,
+       "flow_pct": 1.34
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. mid-cap blend",
+     "label": "U.S. mid-cap blend",
+     "slug": "us-mid-blend",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": -25225038,
+       "round_trip_usd": 0,
+       "funds_with_flow": 55,
+       "funds_complete": 54,
+       "funds_total": 117,
+       "coverage_assets_pct": 62.0,
+       "flow_pct": -0.01
+      },
+      "1M": {
+       "flow_usd": 901852101,
+       "round_trip_usd": 0,
+       "funds_with_flow": 50,
+       "funds_complete": 48,
+       "funds_total": 117,
+       "coverage_assets_pct": 61.2,
+       "flow_pct": 0.29
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. mid-cap growth",
+     "label": "U.S. mid-cap growth",
+     "slug": "us-mid-growth",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": -52118735,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 9,
+       "funds_total": 31,
+       "coverage_assets_pct": 47.9,
+       "flow_pct": -0.25
+      },
+      "1M": {
+       "flow_usd": -59075861,
+       "round_trip_usd": 0,
+       "funds_with_flow": 6,
+       "funds_complete": 6,
+       "funds_total": 31,
+       "coverage_assets_pct": 47.6,
+       "flow_pct": -0.27
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. small-cap value",
+     "label": "U.S. small-cap value",
+     "slug": "us-small-value",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": 564987628,
+       "round_trip_usd": 0,
+       "funds_with_flow": 23,
+       "funds_complete": 22,
+       "funds_total": 56,
+       "coverage_assets_pct": 55.0,
+       "flow_pct": 0.84
+      },
+      "1M": {
+       "flow_usd": 1111074549,
+       "round_trip_usd": 0,
+       "funds_with_flow": 25,
+       "funds_complete": 20,
+       "funds_total": 56,
+       "coverage_assets_pct": 55.9,
+       "flow_pct": 1.63
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. small-cap blend",
+     "label": "U.S. small-cap blend",
+     "slug": "us-small-blend",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": 391777881,
+       "round_trip_usd": 0,
+       "funds_with_flow": 41,
+       "funds_complete": 40,
+       "funds_total": 91,
+       "coverage_assets_pct": 58.6,
+       "flow_pct": 0.16
+      },
+      "1M": {
+       "flow_usd": 2921303531,
+       "round_trip_usd": 0,
+       "funds_with_flow": 40,
+       "funds_complete": 36,
+       "funds_total": 91,
+       "coverage_assets_pct": 58.8,
+       "flow_pct": 1.21
+      }
+     }
+    },
+    {
+     "segment": "Stocks / U.S. small-cap growth",
+     "label": "U.S. small-cap growth",
+     "slug": "us-small-growth",
+     "bucket": "us",
+     "windows": {
+      "5D": {
+       "flow_usd": 69518565,
+       "round_trip_usd": 0,
+       "funds_with_flow": 7,
+       "funds_complete": 6,
+       "funds_total": 21,
+       "coverage_assets_pct": 37.4,
+       "flow_pct": 0.48
+      },
+      "1M": {
+       "flow_usd": 121845853,
+       "round_trip_usd": 0,
+       "funds_with_flow": 7,
+       "funds_complete": 6,
+       "funds_total": 21,
+       "coverage_assets_pct": 36.5,
+       "flow_pct": 0.84
+      }
+     }
+    },
+    {
+     "segment": "Stocks / International large-cap value",
+     "label": "International large-cap value",
+     "slug": "foreign-large-value",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": 394193185,
+       "round_trip_usd": 0,
+       "funds_with_flow": 20,
+       "funds_complete": 20,
+       "funds_total": 51,
+       "coverage_assets_pct": 38.1,
+       "flow_pct": 0.56
+      },
+      "1M": {
+       "flow_usd": 1529030085,
+       "round_trip_usd": 12962000,
+       "funds_with_flow": 16,
+       "funds_complete": 16,
+       "funds_total": 51,
+       "coverage_assets_pct": 36.7,
+       "flow_pct": 2.23
+      }
+     }
+    },
+    {
+     "segment": "Stocks / International large-cap blend",
+     "label": "International large-cap blend",
+     "slug": "foreign-large-blend",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": 1729062441,
+       "round_trip_usd": 0,
+       "funds_with_flow": 45,
+       "funds_complete": 43,
+       "funds_total": 114,
+       "coverage_assets_pct": 43.4,
+       "flow_pct": 0.35
+      },
+      "1M": {
+       "flow_usd": 9244467713,
+       "round_trip_usd": 74183860,
+       "funds_with_flow": 43,
+       "funds_complete": 41,
+       "funds_total": 114,
+       "coverage_assets_pct": 43.0,
+       "flow_pct": 1.85
+      }
+     }
+    },
+    {
+     "segment": "Stocks / International large-cap growth",
+     "label": "International large-cap growth",
+     "slug": "foreign-large-growth",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": -156120520,
+       "round_trip_usd": 0,
+       "funds_with_flow": 10,
+       "funds_complete": 9,
+       "funds_total": 22,
+       "coverage_assets_pct": 78.5,
+       "flow_pct": -0.91
+      },
+      "1M": {
+       "flow_usd": -646658852,
+       "round_trip_usd": 0,
+       "funds_with_flow": 9,
+       "funds_complete": 8,
+       "funds_total": 22,
+       "coverage_assets_pct": 79.5,
+       "flow_pct": -3.5
+      }
+     }
+    },
+    {
+     "segment": "Stocks / International small and mid-cap value",
+     "label": "International small and mid-cap value",
+     "slug": "foreign-smid-value",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": -100238866,
+       "round_trip_usd": 0,
+       "funds_with_flow": 7,
+       "funds_complete": 7,
+       "funds_total": 14,
+       "coverage_assets_pct": 66.7,
+       "flow_pct": -0.47
+      },
+      "1M": {
+       "flow_usd": -73719768,
+       "round_trip_usd": 0,
+       "funds_with_flow": 5,
+       "funds_complete": 5,
+       "funds_total": 14,
+       "coverage_assets_pct": 65.6,
+       "flow_pct": -0.33
+      }
+     }
+    },
+    {
+     "segment": "Stocks / International small and mid-cap blend",
+     "label": "International small and mid-cap blend",
+     "slug": "foreign-smid-blend",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": -39515751,
+       "round_trip_usd": 0,
+       "funds_with_flow": 5,
+       "funds_complete": 5,
+       "funds_total": 15,
+       "coverage_assets_pct": 37.2,
+       "flow_pct": -0.27
+      },
+      "1M": {
+       "flow_usd": 110285271,
+       "round_trip_usd": 0,
+       "funds_with_flow": 4,
+       "funds_complete": 4,
+       "funds_total": 15,
+       "coverage_assets_pct": 36.7,
+       "flow_pct": 0.76
+      }
+     }
+    },
+    {
+     "segment": "Stocks / International small and mid-cap growth",
+     "label": "International small and mid-cap growth",
+     "slug": "foreign-smid-growth",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": null,
+       "round_trip_usd": null,
+       "funds_with_flow": 0,
+       "funds_complete": 0,
+       "funds_total": 1,
+       "coverage_assets_pct": 0.0,
+       "flow_pct": null
+      },
+      "1M": {
+       "flow_usd": null,
+       "round_trip_usd": null,
+       "funds_with_flow": 0,
+       "funds_complete": 0,
+       "funds_total": 1,
+       "coverage_assets_pct": 0.0,
+       "flow_pct": null
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Europe",
+     "label": "Europe",
+     "slug": "europe",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": 598428788,
+       "round_trip_usd": 0,
+       "funds_with_flow": 40,
+       "funds_complete": 39,
+       "funds_total": 71,
+       "coverage_assets_pct": 65.7,
+       "flow_pct": 0.89
+      },
+      "1M": {
+       "flow_usd": 2240031640,
+       "round_trip_usd": 0,
+       "funds_with_flow": 44,
+       "funds_complete": 40,
+       "funds_total": 71,
+       "coverage_assets_pct": 66.4,
+       "flow_pct": 3.42
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Japan",
+     "label": "Japan",
+     "slug": "japan",
+     "bucket": "developed_international",
+     "windows": {
+      "5D": {
+       "flow_usd": 81848179,
+       "round_trip_usd": 0,
+       "funds_with_flow": 8,
+       "funds_complete": 8,
+       "funds_total": 20,
+       "coverage_assets_pct": 78.2,
+       "flow_pct": 0.19
+      },
+      "1M": {
+       "flow_usd": 1305795411,
+       "round_trip_usd": 0,
+       "funds_with_flow": 8,
+       "funds_complete": 8,
+       "funds_total": 20,
+       "coverage_assets_pct": 78.2,
+       "flow_pct": 2.89
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Emerging markets",
+     "label": "Emerging markets",
+     "slug": "emerging-markets",
+     "bucket": "emerging_markets",
+     "windows": {
+      "5D": {
+       "flow_usd": 307603681,
+       "round_trip_usd": 0,
+       "funds_with_flow": 45,
+       "funds_complete": 43,
+       "funds_total": 105,
+       "coverage_assets_pct": 56.0,
+       "flow_pct": 0.12
+      },
+      "1M": {
+       "flow_usd": 1463769912,
+       "round_trip_usd": 0,
+       "funds_with_flow": 46,
+       "funds_complete": 41,
+       "funds_total": 105,
+       "coverage_assets_pct": 56.0,
+       "flow_pct": 0.54
+      }
+     }
+    },
+    {
+     "segment": "Stocks / China region",
+     "label": "China region",
+     "slug": "china-region",
+     "bucket": "emerging_markets",
+     "windows": {
+      "5D": {
+       "flow_usd": -122934042,
+       "round_trip_usd": 0,
+       "funds_with_flow": 20,
+       "funds_complete": 20,
+       "funds_total": 28,
+       "coverage_assets_pct": 83.0,
+       "flow_pct": -0.52
+      },
+      "1M": {
+       "flow_usd": -1292593512,
+       "round_trip_usd": 0,
+       "funds_with_flow": 16,
+       "funds_complete": 15,
+       "funds_total": 28,
+       "coverage_assets_pct": 82.2,
+       "flow_pct": -4.9
+      }
+     }
+    },
+    {
+     "segment": "Stocks / India",
+     "label": "India",
+     "slug": "india",
+     "bucket": "emerging_markets",
+     "windows": {
+      "5D": {
+       "flow_usd": 297141475,
+       "round_trip_usd": 0,
+       "funds_with_flow": 11,
+       "funds_complete": 11,
+       "funds_total": 18,
+       "coverage_assets_pct": 62.6,
+       "flow_pct": 3.47
+      },
+      "1M": {
+       "flow_usd": 971617056,
+       "round_trip_usd": 0,
+       "funds_with_flow": 11,
+       "funds_complete": 9,
+       "funds_total": 18,
+       "coverage_assets_pct": 62.9,
+       "flow_pct": 13.57
+      }
+     }
+    },
+    {
+     "segment": "Stocks / Latin America",
+     "label": "Latin America",
+     "slug": "latin-america",
+     "bucket": "emerging_markets",
+     "windows": {
+      "5D": {
+       "flow_usd": -107718221,
+       "round_trip_usd": 0,
+       "funds_with_flow": 7,
+       "funds_complete": 7,
+       "funds_total": 12,
+       "coverage_assets_pct": 93.9,
+       "flow_pct": -0.77
+      },
+      "1M": {
+       "flow_usd": -2101681800,
+       "round_trip_usd": 0,
+       "funds_with_flow": 8,
+       "funds_complete": 6,
+       "funds_total": 12,
+       "coverage_assets_pct": 95.1,
+       "flow_pct": -9.99
+      }
+     }
+    }
+   ]
+  }
+ },
+ "top_movers": {
+  "1D": {
+   "excluded": [],
+   "inflows": [
+    {
+     "rank": 1,
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust, Series 1",
+     "issuer": "Invesco",
+     "desk": "core",
+     "flow_usd": 2902657116,
+     "flow_pct": 0.65,
+     "complete": true,
+     "page": "https://etfiq.com/funds/qqq"
+    },
+    {
+     "rank": 2,
+     "ticker": "RSP",
+     "name": "Invesco S&P 500 Equal Weight ETF",
+     "issuer": "Invesco",
+     "desk": "core",
+     "flow_usd": 812841827,
+     "flow_pct": 0.81,
+     "complete": true,
+     "page": "https://etfiq.com/funds/rsp"
+    },
+    {
+     "rank": 3,
+     "ticker": "EFA",
+     "name": "iShares MSCI EAFE ETF",
+     "issuer": "iShares",
+     "desk": "core",
+     "flow_usd": 591675330,
+     "flow_pct": 0.81,
+     "complete": true,
+     "page": "https://etfiq.com/funds/efa"
+    },
+    {
+     "rank": 4,
+     "ticker": "SGOV",
+     "name": "iShares 0-3 Month Treasury Bond ETF",
+     "issuer": "iShares",
+     "desk": "core",
+     "flow_usd": 543525584,
+     "flow_pct": 0.45,
+     "complete": true,
+     "page": "https://etfiq.com/funds/sgov"
+    }
+   ],
+   "outflows": [
+    {
+     "rank": 1,
+     "ticker": "SPY",
+     "name": "SPDR S&P 500 ETF Trust",
+     "issuer": "State Street",
+     "desk": "core",
+     "flow_usd": -4814040718,
+     "flow_pct": -0.63,
+     "complete": true,
+     "page": "https://etfiq.com/funds/spy"
+    },
+    {
+     "rank": 2,
+     "ticker": "SOXX",
+     "name": "iShares Semiconductor ETF",
+     "issuer": "iShares",
+     "desk": "themes",
+     "flow_usd": -829604973,
+     "flow_pct": -2.41,
+     "complete": true,
+     "page": "https://etfiq.com/funds/soxx"
+    },
+    {
+     "rank": 3,
+     "ticker": "XLV",
+     "name": "State Street Health Care Select Sector SPDR ETF",
+     "issuer": "State Street",
+     "desk": "core",
+     "flow_usd": -627736706,
+     "flow_pct": -1.29,
+     "complete": true,
+     "page": "https://etfiq.com/funds/xlv"
+    },
+    {
+     "rank": 4,
+     "ticker": "IWM",
+     "name": "iShares Russell 2000 ETF",
+     "issuer": "iShares",
+     "desk": "core",
+     "flow_usd": -574297772,
+     "flow_pct": -0.76,
+     "complete": true,
+     "page": "https://etfiq.com/funds/iwm"
+    }
+   ]
+  },
+  "5D": {
+   "excluded": [
+    {
+     "ticker": "TCAF",
+     "side": "outflows",
+     "reason": "round_trip",
+     "round_trip_usd": 107852000
+    }
+   ],
+   "inflows": [
+    {
+     "rank": 1,
+     "ticker": "SOXL",
+     "name": "Direxion Daily Semiconductor Bull 3X ETF",
+     "issuer": "Direxion",
+     "desk": "leverage",
+     "flow_usd": 3992835500,
+     "flow_pct": 25.47,
+     "complete": true,
+     "page": "https://etfiq.com/funds/soxl"
+    },
+    {
+     "rank": 2,
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust, Series 1",
+     "issuer": "Invesco",
+     "desk": "core",
+     "flow_usd": 3061257155,
+     "flow_pct": 0.67,
+     "complete": true,
+     "page": "https://etfiq.com/funds/qqq"
+    },
+    {
+     "rank": 3,
+     "ticker": "SGOV",
+     "name": "iShares 0-3 Month Treasury Bond ETF",
+     "issuer": "iShares",
+     "desk": "core",
+     "flow_usd": 2394645490,
+     "flow_pct": 2.03,
+     "complete": true,
+     "page": "https://etfiq.com/funds/sgov"
+    },
+    {
+     "rank": 4,
+     "ticker": "IEF",
+     "name": "iShares 7-10 Year Treasury Bond ETF",
+     "issuer": "iShares",
+     "desk": "core",
+     "flow_usd": 2117488144,
+     "flow_pct": 4.93,
+     "complete": true,
+     "page": "https://etfiq.com/funds/ief"
+    }
+   ],
+   "outflows": [
+    {
+     "rank": 1,
+     "ticker": "SPY",
+     "name": "SPDR S&P 500 ETF Trust",
+     "issuer": "State Street",
+     "desk": "core",
+     "flow_usd": -6263095166,
+     "flow_pct": -0.8,
+     "complete": true,
+     "page": "https://etfiq.com/funds/spy"
+    },
+    {
+     "rank": 2,
+     "ticker": "GLD",
+     "name": "SPDR Gold Shares",
+     "issuer": "State Street",
+     "desk": "core",
+     "flow_usd": -1929021464,
+     "flow_pct": -1.53,
+     "complete": true,
+     "page": "https://etfiq.com/funds/gld"
+    },
+    {
+     "rank": 3,
+     "ticker": "IBIT",
+     "name": "iShares Bitcoin Trust ETF",
+     "issuer": null,
+     "desk": "crypto",
+     "flow_usd": -1919111304,
+     "flow_pct": -3.93,
+     "complete": true,
+     "page": "https://etfiq.com/funds/ibit"
+    },
+    {
+     "rank": 4,
+     "ticker": "XLV",
+     "name": "State Street Health Care Select Sector SPDR ETF",
+     "issuer": "State Street",
+     "desk": "core",
+     "flow_usd": -1243415622,
+     "flow_pct": -2.58,
+     "complete": true,
+     "page": "https://etfiq.com/funds/xlv"
+    }
+   ]
+  }
+ },
+ "signals": {
+  "unusual": {
+   "rule": {
+    "lookback_sessions": 250,
+    "top_share": 0.01,
+    "how": "the latest day, and the latest five trading days summed, ranked among the fund's own last 250 trading days (and every five-day run ending on one of them), round trips left out; only funds with a flow on every one of those days; listed where the rank is in the top 1% either way"
+   },
+   "day": [
+    {
+     "ticker": "XLB",
+     "name": "State Street Materials Select Sector SPDR ETF",
+     "date": "2026-11-25",
+     "flow_usd": -210747579,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "USRT",
+     "name": "iShares Core U.S. REIT ETF",
+     "date": "2026-11-25",
+     "flow_usd": -93942190,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "POWR",
+     "name": "iShares U.S. Power Infrastructure ETF",
+     "date": "2026-11-25",
+     "flow_usd": -26147130,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "CMBS",
+     "name": "iShares CMBS ETF",
+     "date": "2026-11-25",
+     "flow_usd": 7170203,
+     "side": "in",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "XLV",
+     "name": "State Street Health Care Select Sector SPDR ETF",
+     "date": "2026-11-25",
+     "flow_usd": -627736706,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "ACWI",
+     "name": "iShares MSCI ACWI ETF",
+     "date": "2026-11-25",
+     "flow_usd": 473460192,
+     "side": "in",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "IVE",
+     "name": "iShares S&P 500 Value ETF",
+     "date": "2026-11-25",
+     "flow_usd": 363248723,
+     "side": "in",
+     "rank": 2,
+     "of": 248
+    },
+    {
+     "ticker": "IHI",
+     "name": "iShares U.S. Medical Devices ETF",
+     "date": "2026-11-25",
+     "flow_usd": -229758420,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "JXI",
+     "name": "iShares Global Utilities ETF",
+     "date": "2026-11-25",
+     "flow_usd": -16548120,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "ALLW",
+     "name": "State Street Bridgewater All Weather ETF",
+     "date": "2026-11-25",
+     "flow_usd": -13794936,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "IEO",
+     "name": "iShares U.S. Oil & Gas Exploration & Production ETF",
+     "date": "2026-11-25",
+     "flow_usd": -12565263,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    }
+   ],
+   "week": [
+    {
+     "ticker": "IEF",
+     "name": "iShares 7-10 Year Treasury Bond ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 2117488144,
+     "side": "in",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "IYC",
+     "name": "iShares U.S. Consumer Discretionary ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -198254109,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "ISVL",
+     "name": "iShares International Developed Small Cap Value Factor ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -190961866,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "AOA",
+     "name": "iShares Core 80/20 Aggressive Allocation ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 87848452,
+     "side": "in",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "AGGM",
+     "name": "iShares 1-10 Year U.S. Aggregate Bond ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 50473337,
+     "side": "in",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "ISCF",
+     "name": "iShares International Small-Cap Equity Factor ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -41179246,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "IBTM",
+     "name": "iShares iBonds Dec 2032 Term Treasury ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -28721993,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "NYF",
+     "name": "iShares New York Muni Bond ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -28481881,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "EMHC",
+     "name": "State Street SPDR Bloomberg Emerging Markets USD Bond ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -23737118,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "IBMO",
+     "name": "iShares iBonds Dec 2026 Term Muni Bond ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -23081125,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "POWR",
+     "name": "iShares U.S. Power Infrastructure ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -22550749,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "IDNA",
+     "name": "iShares Genomics Immunology and Healthcare ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -14840072,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "EMXF",
+     "name": "iShares ESG Advanced MSCI EM ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 9942123,
+     "side": "in",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "XJR",
+     "name": "iShares ESG Select Screened S&P Small-Cap ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -9610683,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "CMDY",
+     "name": "iShares Bloomberg Roll Select Commodity Strategy ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -8577101,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "CMBS",
+     "name": "iShares CMBS ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 7170203,
+     "side": "in",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "EMIF",
+     "name": "iShares Emerging Markets Infrastructure ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -3936979,
+     "side": "out",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "EUIG",
+     "name": "iShares Euro Investment Grade Corporate Bond USD Hedged ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 984355,
+     "side": "in",
+     "rank": 1,
+     "of": 250
+    },
+    {
+     "ticker": "IBIT",
+     "name": "iShares Bitcoin Trust ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -1919111304,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "XLV",
+     "name": "State Street Health Care Select Sector SPDR ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -1243415622,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "IVE",
+     "name": "iShares S&P 500 Value ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 443255723,
+     "side": "in",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "IYH",
+     "name": "iShares U.S. Healthcare ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": -239178840,
+     "side": "out",
+     "rank": 2,
+     "of": 250
+    },
+    {
+     "ticker": "IVVB",
+     "name": "iShares Large Cap Deep Quarterly Laddered ETF",
+     "from": "2026-11-19",
+     "to": "2026-11-25",
+     "flow_usd": 20375570,
+     "side": "in",
+     "rank": 2,
+     "of": 250
+    }
+   ]
+  },
+  "streaks": {
+   "rule": {
+    "min_days": 5,
+    "how": "daily data back from the fund's last point with a flow the same way; a round-trip leg is passed over and named; a zero, a day not read, a missing session or a flow the other way ends the run; a number covering several sessions counts once, and the run states the trading days it reaches"
+   },
+   "counts": {
+    "all": {
+     "in": 28,
+     "out": 17,
+     "on_run": 917
+    }
+   },
+   "longest_in": [
+    {
+     "ticker": "IALT",
+     "name": "iShares Systematic Alternatives Active ETF",
+     "side": "in",
+     "days": 59,
+     "sessions": 59,
+     "from": "2026-09-03",
+     "to": "2026-11-25",
+     "flow_usd": 2379597702,
+     "page": "https://etfiq.com/funds/ialt"
+    },
+    {
+     "ticker": "IUSG",
+     "name": "iShares Core S&P U.S. Growth ETF",
+     "side": "in",
+     "days": 19,
+     "sessions": 19,
+     "from": "2026-10-30",
+     "to": "2026-11-25",
+     "flow_usd": 688252524,
+     "page": "https://etfiq.com/funds/iusg"
+    },
+    {
+     "ticker": "CORO",
+     "name": "iShares International Country Rotation Active ETF",
+     "side": "in",
+     "days": 18,
+     "sessions": 18,
+     "from": "2026-10-29",
+     "to": "2026-11-25",
+     "flow_usd": 3608400071,
+     "page": "https://etfiq.com/funds/coro"
+    }
+   ],
+   "longest_out": [
+    {
+     "ticker": "PPA",
+     "name": "Invesco Aerospace & Defense ETF",
+     "side": "out",
+     "days": 17,
+     "sessions": 18,
+     "from": "2026-11-03",
+     "to": "2026-11-25",
+     "flow_usd": -180300478,
+     "page": "https://etfiq.com/funds/ppa"
+    },
+    {
+     "ticker": "DRAM",
+     "name": "Roundhill Memory ETF",
+     "side": "out",
+     "days": 14,
+     "sessions": 14,
+     "from": "2026-11-06",
+     "to": "2026-11-25",
+     "flow_usd": -1678491000,
+     "page": "https://etfiq.com/funds/dram"
+    },
+    {
+     "ticker": "SCO",
+     "name": "ProShares UltraShort Bloomberg Crude Oil",
+     "side": "out",
+     "days": 13,
+     "sessions": 17,
+     "from": "2026-11-04",
+     "to": "2026-11-25",
+     "flow_usd": -348674344,
+     "page": "https://etfiq.com/funds/sco"
+    }
+   ]
+  }
+ },
+ "barometer": {
+  "funds": [
+   {
+    "group": "U.S. core",
+    "ticker": "SPY",
+    "name": "SPDR S&P 500 ETF Trust",
+    "issuer": "State Street",
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": -4814040718,
+     "round_trip_usd": 0,
+     "flow_pct": -0.63
+    },
+    "windows": {
+     "5D": {
+      "flow_usd": -6263095166,
+      "round_trip_usd": 0,
+      "sessions_with_data": 5,
+      "sessions_in_window": 5,
+      "complete": true,
+      "flow_pct": -0.8
+     },
+     "1M": {
+      "flow_usd": 490320937,
+      "round_trip_usd": 0,
+      "sessions_with_data": 23,
+      "sessions_in_window": 23,
+      "complete": true,
+      "flow_pct": 0.06
+     }
+    },
+    "streak": {
+     "side": "out",
+     "days": 1,
+     "sessions": 1,
+     "from": "2026-11-25",
+     "to": "2026-11-25",
+     "flow_usd": -4814040718
+    },
+    "unusual": {
+     "day": {
+      "rank": 24,
+      "of": 250,
+      "side": "out"
+     },
+     "week": {
+      "rank": 46,
+      "of": 250,
+      "side": "out"
+     }
+    },
+    "fund_file": true,
+    "page": "https://etfiq.com/funds/spy"
+   },
+   {
+    "group": "U.S. core",
+    "ticker": "IVV",
+    "name": "iShares Core S&P 500 ETF",
+    "issuer": "iShares",
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": 72169282,
+     "round_trip_usd": 0,
+     "flow_pct": 0.01
+    },
+    "windows": {
+     "5D": {
+      "flow_usd": -977415396,
+      "round_trip_usd": 0,
+      "sessions_with_data": 5,
+      "sessions_in_window": 5,
+      "complete": true,
+      "flow_pct": -0.11
+     },
+     "1M": {
+      "flow_usd": 9953712652,
+      "round_trip_usd": 0,
+      "sessions_with_data": 23,
+      "sessions_in_window": 23,
+      "complete": true,
+      "flow_pct": 1.14
+     }
+    },
+    "streak": {
+     "side": "in",
+     "days": 1,
+     "sessions": 1,
+     "from": "2026-11-25",
+     "to": "2026-11-25",
+     "flow_usd": 72169282
+    },
+    "unusual": {
+     "day": {
+      "rank": 104,
+      "of": 250,
+      "side": "in"
+     },
+     "week": {
+      "rank": 117,
+      "of": 250,
+      "side": "out"
+     }
+    },
+    "fund_file": true,
+    "page": "https://etfiq.com/funds/ivv"
+   },
+   {
+    "group": "U.S. core",
+    "ticker": "QQQ",
+    "name": "Invesco QQQ Trust, Series 1",
+    "issuer": "Invesco",
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": 2902657116,
+     "round_trip_usd": 0,
+     "flow_pct": 0.65
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/qqq"
+   },
+   {
+    "group": "Sectors",
+    "ticker": "XLV",
+    "name": "State Street Health Care Select Sector SPDR ETF",
+    "issuer": "State Street",
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": -627736706,
+     "round_trip_usd": 0,
+     "flow_pct": -1.29
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/xlv"
+   },
+   {
+    "group": "Bonds",
+    "ticker": "IEF",
+    "name": "iShares 7-10 Year Treasury Bond ETF",
+    "issuer": "iShares",
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": 412303901,
+     "round_trip_usd": 0,
+     "flow_pct": 0.91
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/ief"
+   },
+   {
+    "group": "Spot crypto",
+    "ticker": "IBIT",
+    "name": "iShares Bitcoin Trust ETF",
+    "issuer": null,
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": -175298781,
+     "round_trip_usd": 0,
+     "flow_pct": -0.39
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/ibit"
+   },
+   {
+    "group": "Spot crypto",
+    "ticker": "BITB",
+    "name": null,
+    "issuer": null,
+    "status": "not_in_edition",
+    "why": "no row in this edition",
+    "day": {
+     "flow_usd": null,
+     "round_trip_usd": null,
+     "flow_pct": null
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/bitb"
+   },
+   {
+    "group": "Leveraged",
+    "ticker": "TQQQ",
+    "name": "ProShares UltraPro QQQ",
+    "issuer": "ProShares",
+    "status": "spans-sessions",
+    "why": "the count covers 2 sessions, so it is not a one-day flow",
+    "day": {
+     "flow_usd": null,
+     "round_trip_usd": null,
+     "flow_pct": null
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/tqqq"
+   }
+  ],
+  "dropped": [],
+  "proxies": [
+   {
+    "for": "VOO",
+    "use": [
+     "IVV",
+     "SPY"
+    ],
+    "note": "IVV and SPY in place of VOO (Vanguard reports monthly only)"
+   },
+   {
+    "for": "VTI",
+    "use": [],
+    "note": "VTI (Vanguard) is not covered daily; no stand-in"
+   },
+   {
+    "for": "BND",
+    "use": [
+     "AGG"
+    ],
+    "note": "AGG in place of BND (Vanguard reports monthly only)"
+   }
+  ]
+ },
+ "crypto": {
+  "label": "Covers IBIT, ETHA, BITB only; excludes FBTC, GBTC, BTC, ARKB, BRRR, FETH, ETHE and other spot funds ETFIQ does not cover daily",
+  "excluded": [
+   "FBTC",
+   "GBTC",
+   "BTC",
+   "ARKB",
+   "BRRR",
+   "FETH",
+   "ETHE"
+  ],
+  "funds": [
+   {
+    "ticker": "IBIT",
+    "name": "iShares Bitcoin Trust ETF",
+    "issuer": null,
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": -175298781,
+     "round_trip_usd": 0,
+     "flow_pct": -0.39
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/ibit"
+   },
+   {
+    "ticker": "ETHA",
+    "name": "iShares Ethereum Trust ETF",
+    "issuer": null,
+    "status": "ok",
+    "why": null,
+    "day": {
+     "flow_usd": -37795610,
+     "round_trip_usd": 0,
+     "flow_pct": -0.87
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/etha"
+   },
+   {
+    "ticker": "BITB",
+    "name": null,
+    "issuer": null,
+    "status": "not_in_edition",
+    "why": "no row in this edition",
+    "day": {
+     "flow_usd": null,
+     "round_trip_usd": null,
+     "flow_pct": null
+    },
+    "windows": {
+     "5D": null,
+     "1M": null
+    },
+    "streak": null,
+    "unusual": null,
+    "fund_file": false,
+    "page": "https://etfiq.com/funds/bitb"
+   }
+  ],
+  "desk_total": {
+   "label": "ETFIQ crypto desk, daily-covered funds only",
+   "daily_coverage_assets_pct": 57.6,
+   "windows": {
+    "1D": {
+     "flow_usd": -244618272,
+     "round_trip_usd": 0,
+     "funds_with_flow": 22,
+     "funds_complete": 22,
+     "funds_total": 70,
+     "coverage_assets_pct": 53.9,
+     "flow_pct": -0.47
+    },
+    "5D": {
+     "flow_usd": -2323808697,
+     "round_trip_usd": 0,
+     "funds_with_flow": 22,
+     "funds_complete": 17,
+     "funds_total": 70,
+     "coverage_assets_pct": 55.5,
+     "flow_pct": -3.98
+    },
+    "1M": {
+     "flow_usd": -5801412855,
+     "round_trip_usd": 0,
+     "funds_with_flow": 13,
+     "funds_complete": 8,
+     "funds_total": 70,
+     "coverage_assets_pct": 54.0,
+     "flow_pct": -7.5
+    }
+   }
+  }
+ }
+}

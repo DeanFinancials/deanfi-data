@@ -314,7 +314,12 @@ With gzip compression (automatic with most CDNs): typically **~150–350 KB**
 
 ## Market Pulse Input (`market_pulse_input.json`)
 
-Schema: `dailycombined/market_pulse_input.schema.json`. Besides `core` and `optional_context`, two blocks matter for publishing:
+**`optional_context.fund_flows`** (built by `dailycombined/fund_flows.py` from the ETFIQ file `etf-fund-flows/etf_flows_latest.json`, or `daily/<as_of>.json` for the newest edition on or before the market date):
+- A compact block: `as_of` (ETFIQ flow date) and `order_date` (the session whose orders it holds), `source` (ETFIQ url and `cite_as`), `coverage` (`statement`, `short` caveat, `excluded_issuers`), `headline` 1D/5D covered totals, `categories` and `desks` 1D/5D, `rotation_top` (3 largest 5D sector, region or bond-duration moves by flow %), `top_movers` (3 in and 3 out, 1D and 5D), `unusual` (ETFIQ unusual flags among the barometer and crypto funds, or any of $2B+), `crypto` and `relevance`
+- `included` only when the edition's `order_date` is the market date or at most 2 NYSE sessions earlier (otherwise `omitted_stale`) and at least one threshold in `FUND_FLOW_THRESHOLDS` is met (otherwise `omitted_low_relevance`). `relevance.triggers` lists the thresholds met in priority order (headline, category or desk, rotation, single fund, crypto); `relevance.lead` is the one the writer leads with
+- Covered funds only (~57% of US ETF assets): never call the total "US ETF flows". Null means no data, never 0. The schema requires the block's shape when `included`, and the validator requires an etfiq.com source link
+
+Schema: `dailycombined/market_pulse_input.schema.json`. Besides `core` and `optional_context`, two more blocks matter for publishing:
 
 **`catalysts`** (built from `daily-news/market_catalysts.json`):
 - `status`: `ready`, `incomplete`, `load_error`, or `phase_2_pending`

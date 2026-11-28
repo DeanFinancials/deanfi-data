@@ -13,6 +13,7 @@ Daily Snapshot Sources:
 - implied-volatility/*_snapshot.json - Implied volatility data
 - daily-news/*.json - Market news
 - economy-breadth/*.json - Economic indicators
+- etf-fund-flows/etf_flows_latest.json - ETFIQ covered ETF flows (compact Market Pulse block, see fund_flows.py)
 
 Output: market_snapshot.json - Combined snapshot with all daily data
 """
@@ -24,6 +25,7 @@ from typing import Dict, Any, Optional, Callable
 
 import catalyst_integration
 import catalyst_ranker
+import fund_flows
 
 
 def is_empty_value(value: Any) -> bool:
@@ -337,25 +339,6 @@ def is_stale_for_market_date(last_updated: Any, market_date: Optional[str]) -> b
     if not parsed:
         return False
     return parsed.date().isoformat() < market_date
-
-
-def has_meaningful_fund_flow_signal(fund_flows: Dict[str, Any]) -> bool:
-    for payload in fund_flows.values():
-        if not isinstance(payload, dict):
-            continue
-        daily_rows = ((payload.get('data') or {}).get('daily')) if isinstance(payload.get('data'), dict) else None
-        if not isinstance(daily_rows, list):
-            continue
-        for row in daily_rows:
-            groups = row.get('groups') if isinstance(row, dict) else None
-            if not isinstance(groups, dict):
-                continue
-            for group in groups.values():
-                if not isinstance(group, dict):
-                    continue
-                if group.get('flow_nav') is not None or group.get('flow_close') is not None:
-                    return True
-    return False
 
 
 def get_whale_trade_count(payload: Dict[str, Any]) -> int:
@@ -1124,57 +1107,33 @@ def combine_snapshots(data_dir: Path) -> Dict[str, Any]:
 
     # ==================== OPTIONAL MARKET PULSE CONTEXT ====================
     print("\n🧭 Loading optional Market Pulse context...")
-    market_month = session_market_date[:7] if session_market_date else datetime.now(timezone.utc).strftime('%Y-%m')
-
-    fund_flow_files = {
-        'asset_class': f'etf_fund_flows_agg_asset_class_{market_month}.json',
-        'category': f'etf_fund_flows_agg_category_{market_month}.json',
-        'subcategory': f'etf_fund_flows_agg_subcategory_{market_month}.json',
-    }
-    fund_flows: Dict[str, Any] = {}
-    fund_flow_last_updated: Optional[str] = None
-    for key, filename in fund_flow_files.items():
-        payload = load_json_file(data_dir / 'etf-fund-flows' / filename)
-        if not payload:
-            continue
-        fund_flows[key] = payload
-        last_updated = payload.get('metadata', {}).get('generated_at')
-        if isinstance(last_updated, str):
-            fund_flow_last_updated = last_updated
+    flow_sessions = (
+        get_last_trading_dates_from_us_major_history(
+            data_dir,
+            session_market_date,
+            count=fund_flows.FUND_FLOW_THRESHOLDS['max_order_lag_sessions'] + 1,
+        )
+        if session_market_date
+        else []
+    )
+    flow_result = fund_flows.evaluate(data_dir, session_market_date, flow_sessions)
+    if flow_result['block'] is not None:
+        combined['data']['fund_flows'] = flow_result['block']
         combined['metadata']['data_sources'].append({
-            'category': f'fund_flows_{key}',
-            'source': f'etf-fund-flows/{filename}',
-            'last_updated': last_updated or 'N/A',
+            'category': 'fund_flows',
+            'source': flow_result['source'],
+            'last_updated': flow_result['last_updated'] or 'N/A',
         })
-        print(f"   ✓ ETF fund flows loaded ({key})")
-
-    if fund_flows:
-        combined['data']['fund_flows'] = fund_flows
-        fund_flow_status = 'ok'
-        fund_flow_reason = None
-        if is_stale_for_market_date(fund_flow_last_updated, session_market_date):
-            fund_flow_status = 'stale'
-            fund_flow_reason = 'Fund flow data is older than the market date'
-        elif not has_meaningful_fund_flow_signal(fund_flows):
-            fund_flow_status = 'low_relevance'
-            fund_flow_reason = 'Fund flow files loaded but contain no measured flow values'
-        set_block_status(
-            combined,
-            'fund_flows',
-            status=fund_flow_status,
-            reason=fund_flow_reason,
-            source='etf-fund-flows/etf_fund_flows_agg_*_YYYY-MM.json',
-            last_updated=fund_flow_last_updated,
-            record_count=len(fund_flows),
-        )
-    else:
-        set_block_status(
-            combined,
-            'fund_flows',
-            status='missing',
-            reason='No ETF fund flow aggregate files loaded for market month',
-            source='etf-fund-flows/etf_fund_flows_agg_*_YYYY-MM.json',
-        )
+        print(f"   ✓ ETF fund flows loaded (ETFIQ as_of {flow_result['block']['as_of']}, {flow_result['status']})")
+    set_block_status(
+        combined,
+        'fund_flows',
+        status=flow_result['status'],
+        reason=flow_result['reason'],
+        source=flow_result['source'],
+        last_updated=flow_result['last_updated'],
+        record_count=len(flow_result['block']['relevance']['triggers']) if flow_result['block'] else None,
+    )
 
     options_whales = load_json_file(data_dir / 'options-whales' / 'options_whale_summary.json')
     if options_whales:

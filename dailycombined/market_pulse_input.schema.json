@@ -55,6 +55,27 @@
     },
     "optional_context": {
       "type": "object",
+      "properties": {
+        "fund_flows": {
+          "type": "object",
+          "if": {"properties": {"status": {"const": "included"}}, "required": ["status"]},
+          "then": {
+            "required": ["data"],
+            "properties": {
+              "data": {
+                "allOf": [
+                  {"$ref": "#/$defs/fund_flows_block"},
+                  {
+                    "properties": {
+                      "relevance": {"properties": {"newsworthy": {"const": true}, "triggers": {"minItems": 1}}}
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
       "additionalProperties": {
         "type": "object",
         "required": ["status"],
@@ -85,6 +106,243 @@
     "sources": {
       "type": "object",
       "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "fund_flows_block": {
+      "description": "Compact ETFIQ covered-flows block built by dailycombined/fund_flows.py. Covered funds only (never 'US ETF flows'); as_of is the flow date, order_date the session whose orders it holds; null means no data.",
+      "type": "object",
+      "required": [
+        "as_of",
+        "order_date",
+        "source",
+        "coverage",
+        "headline",
+        "categories",
+        "desks",
+        "rotation_top",
+        "top_movers",
+        "unusual",
+        "crypto",
+        "relevance"
+      ],
+      "properties": {
+        "as_of": {"type": "string", "format": "date"},
+        "order_date": {"type": "string", "format": "date"},
+        "source": {
+          "type": "object",
+          "required": ["publisher", "url", "cite_as"],
+          "properties": {
+            "publisher": {"type": "string"},
+            "url": {"type": "string"},
+            "license_url": {"type": ["string", "null"]},
+            "cite_as": {"type": "string"},
+            "file": {"type": "string"}
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "required": ["daily_assets_pct", "excluded_issuers", "statement", "short"],
+          "properties": {
+            "daily_assets_pct": {"type": ["number", "null"]},
+            "daily_funds": {"type": ["integer", "null"]},
+            "excluded_issuers": {"type": "array", "items": {"type": ["string", "null"]}},
+            "statement": {"type": ["string", "null"]},
+            "short": {"type": "string"}
+          }
+        },
+        "headline": {
+          "type": "object",
+          "required": ["1D", "5D"],
+          "properties": {
+            "1D": {
+              "type": ["object", "null"],
+              "required": ["flow_usd", "flow_pct"],
+              "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
+            },
+            "5D": {
+              "type": ["object", "null"],
+              "required": ["flow_usd", "flow_pct"],
+              "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
+            }
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "1D", "5D"],
+            "properties": {
+              "id": {"type": ["string", "null"]},
+              "label": {"type": ["string", "null"]},
+              "1D": {
+                "type": ["object", "null"],
+                "required": ["flow_usd", "flow_pct"],
+                "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
+              },
+              "5D": {
+                "type": ["object", "null"],
+                "required": ["flow_usd", "flow_pct"],
+                "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
+              }
+            }
+          }
+        },
+        "desks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "1D", "5D"],
+            "properties": {
+              "id": {"type": ["string", "null"]},
+              "label": {"type": ["string", "null"]},
+              "1D": {
+                "type": ["object", "null"],
+                "required": ["flow_usd", "flow_pct"],
+                "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
+              },
+              "5D": {
+                "type": ["object", "null"],
+                "required": ["flow_usd", "flow_pct"],
+                "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
+              }
+            }
+          }
+        },
+        "rotation_top": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["panel", "label", "flow_usd", "flow_pct"],
+            "properties": {
+              "panel": {"enum": ["sectors", "regions", "bond_duration"]},
+              "label": {"type": ["string", "null"]},
+              "flow_usd": {"type": "number"},
+              "flow_pct": {"type": "number"}
+            }
+          }
+        },
+        "top_movers": {
+          "type": "object",
+          "required": ["1D", "5D"],
+          "properties": {
+            "1D": {
+              "type": "object",
+              "required": ["inflows", "outflows"],
+              "properties": {
+                "inflows": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["ticker", "flow_usd"],
+                    "properties": {
+                      "ticker": {"type": ["string", "null"]},
+                      "name": {"type": ["string", "null"]},
+                      "flow_usd": {"type": ["number", "null"]},
+                      "flow_pct": {"type": ["number", "null"]}
+                    }
+                  }
+                },
+                "outflows": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["ticker", "flow_usd"],
+                    "properties": {
+                      "ticker": {"type": ["string", "null"]},
+                      "name": {"type": ["string", "null"]},
+                      "flow_usd": {"type": ["number", "null"]},
+                      "flow_pct": {"type": ["number", "null"]}
+                    }
+                  }
+                }
+              }
+            },
+            "5D": {
+              "type": "object",
+              "required": ["inflows", "outflows"],
+              "properties": {
+                "inflows": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["ticker", "flow_usd"],
+                    "properties": {
+                      "ticker": {"type": ["string", "null"]},
+                      "name": {"type": ["string", "null"]},
+                      "flow_usd": {"type": ["number", "null"]},
+                      "flow_pct": {"type": ["number", "null"]}
+                    }
+                  }
+                },
+                "outflows": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["ticker", "flow_usd"],
+                    "properties": {
+                      "ticker": {"type": ["string", "null"]},
+                      "name": {"type": ["string", "null"]},
+                      "flow_usd": {"type": ["number", "null"]},
+                      "flow_pct": {"type": ["number", "null"]}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "unusual": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["ticker", "window", "flow_usd", "rank", "of"],
+            "properties": {"window": {"enum": ["1D", "5D"]}, "flow_usd": {"type": "number"}}
+          }
+        },
+        "crypto": {"type": "object", "required": ["label", "desk_1D", "desk_5D", "funds"]},
+        "relevance": {
+          "type": "object",
+          "required": ["newsworthy", "lead", "triggers"],
+          "properties": {
+            "newsworthy": {"type": "boolean"},
+            "lead": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": ["kind", "window", "detail"],
+                  "properties": {
+                    "kind": {"enum": ["headline", "group", "rotation", "unusual_fund", "crypto"]},
+                    "window": {"type": "string"},
+                    "detail": {"type": "string"},
+                    "strength": {"type": "number"}
+                  }
+                },
+                {"type": "null"}
+              ]
+            },
+            "triggers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["kind", "window", "detail"],
+                "properties": {
+                  "kind": {"enum": ["headline", "group", "rotation", "unusual_fund", "crypto"]},
+                  "window": {"type": "string"},
+                  "detail": {"type": "string"},
+                  "strength": {"type": "number"}
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -30,6 +30,7 @@ Automated market data collection updated by the [deanfi-collectors](https://gith
 | **Economy Indicators** | [`economy-breadth/`](economy-breadth/) | Twice daily (8am & 12pm ET) | See metadata |
 | **Options Whales** | [`options-whales/`](options-whales/) | Twice daily (12pm & 9pm ET) | See metadata |
 | **Stock Whales** | [`stock-whales/`](stock-whales/) | Twice daily (12pm & 9pm ET) | See metadata |
+| **ETF Fund Flows** | `etf-fund-flows/etf_flows_latest.json`, `etf_flows_history.json`, `daily/` | Nightly when ETFIQ publishes a new edition (data: [ETFIQ](https://etfiq.com/flows/), covered funds only; schema in deanfi-collectors `etffundflows/README.md`) | See metadata |
 | **Support / Resistence** | [`supportresistence/support_resistence.json`](supportresistence/support_resistence.json) | Daily (weekdays) | See metadata |
 
 ## 🚀 Quick Start
@@ -340,7 +341,7 @@ The R2 sync workflow (`.github/workflows/sync-to-r2.yml`) runs `scripts/r2_mirro
 - **Exclusions**: `cache/`, test fixtures (any path containing `/tests/`) and combine's own outputs are never uploaded
 - **Protected keys**: never deleted: `marketpulse/` and `defaults/` (deanfi-website), `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json` and `dailycombined/archive/` (combine-daily-snapshots.yml)
 - **Fallback**: Manual trigger without inputs uploads every tracked JSON file (same exclusions, no deletions)
-- **Combine outputs**: `combine-daily-snapshots.yml` uploads `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json` (only after validation) and `dailycombined/archive/<market_date>/market_pulse_input.json` to R2 itself, so the mirror never uploads them and cannot overwrite a validated input
+- **Combine outputs**: `combine-daily-snapshots.yml` commits with `GITHUB_TOKEN`, which does not trigger this workflow, and uploads `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json` (only after validation) and `dailycombined/archive/<market_date>/market_pulse_input.json` to R2 itself, so the mirror never uploads them and cannot overwrite a validated input
 
 ### R2 Reconcile (orphan cleanup)
 
