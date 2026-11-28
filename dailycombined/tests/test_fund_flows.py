@@ -63,11 +63,15 @@ def test_block_from_live_sample_is_compact_and_attributed():
     )
     assert block["coverage"]["statement"].startswith("Covered funds only")
     assert block["headline"]["1D"]["flow_usd"] == 4723262315
-    assert block["headline"]["5D"]["flow_pct"] == 0.15
+    assert block["headline"]["1W"]["flow_pct"] == 0.15
     assert [row["id"] for row in block["categories"]] == ["Stocks", "Bonds", "Commodities", "Allocation"]
     assert len(block["rotation_top"]) == 3
     assert all(row["panel"] in fund_flows.ROTATION_PANELS for row in block["rotation_top"])
-    for window in ("1D", "5D"):
+    segments = [row["label"] for row in block["rotation_top"]]
+    assert len(segments) == len(set(segments))  # US sectors also sit in the US region bucket
+    assert all("round_trip_usd" in row for row in block["top_movers"]["1W"]["inflows"])
+    assert block["headline"]["1W"]["sessions"] == 5
+    for window in ("1D", "1W"):
         assert len(block["top_movers"][window]["inflows"]) == 3
         assert len(block["top_movers"][window]["outflows"]) == 3
     # The writer has a token budget.
@@ -80,7 +84,7 @@ def test_null_stays_null_never_zero():
 
     assert bitb["status"] == "not_in_edition"
     assert bitb["1D_flow_usd"] is None
-    assert bitb["5D_flow_usd"] is None
+    assert bitb["1W_flow_usd"] is None
 
 
 def test_triggers_from_live_sample_lead_with_strongest_of_highest_priority():
@@ -90,11 +94,11 @@ def test_triggers_from_live_sample_lead_with_strongest_of_highest_priority():
 
     assert block["relevance"]["newsworthy"] is True
     assert block["relevance"]["lead"] == triggers[0]
-    assert triggers[0]["detail"] == "Crypto desk 5D flow -3.98% of assets (-$2.3B)"
+    assert triggers[0]["detail"] == "Crypto desk past-week flow -3.98% of assets (-$2.3B)"
     assert kinds == sorted(kinds, key=fund_flows.TRIGGER_PRIORITY.index)
-    assert "headline" not in kinds  # 1D $4.7B and 5D $13.1B are below the bars
+    assert "headline" not in kinds  # 1D $4.7B and 1W $13.1B are below the bars
     assert {"group", "rotation", "unusual_fund", "crypto"} <= set(kinds)
-    assert any(t["detail"].startswith("IEF 5D flow +$2.1B") for t in triggers)
+    assert any(t["detail"].startswith("IEF past-week flow +$2.1B") for t in triggers)
     assert max(kinds.count(kind) for kind in set(kinds)) <= fund_flows.TRIGGERS_PER_KIND
 
 
@@ -106,7 +110,7 @@ def test_quiet_edition_meets_no_threshold():
 
 @pytest.mark.parametrize(
     "window,flow,triggered",
-    [("1D", 9.9e9, False), ("1D", -10e9, True), ("5D", 29e9, False), ("5D", 30e9, True)],
+    [("1D", 9.9e9, False), ("1D", -10e9, True), ("1W", 29e9, False), ("1W", 30e9, True)],
 )
 def test_headline_thresholds(window, flow, triggered):
     payload = quiet(edition())
@@ -119,14 +123,14 @@ def test_headline_thresholds(window, flow, triggered):
 def test_volatile_desks_need_two_percent_and_rotation_needs_coverage():
     payload = quiet(edition())
     leverage = next(d for d in payload["desks"] if d["id"] == "leverage")
-    leverage["windows"]["5D"]["flow_pct"] = 1.5
+    leverage["windows"]["1W"]["flow_pct"] = 1.5
     sector = payload["rotation"]["sectors"]["rows"][0]
-    sector["windows"]["5D"]["flow_pct"] = 3.0
-    sector["windows"]["5D"]["coverage_assets_pct"] = 30.0
+    sector["windows"]["1W"]["flow_pct"] = 3.0
+    sector["windows"]["1W"]["coverage_assets_pct"] = 30.0
     assert fund_flows.build_fund_flows_block(payload, "x")["relevance"]["triggers"] == []
 
-    leverage["windows"]["5D"]["flow_pct"] = 2.0
-    sector["windows"]["5D"]["coverage_assets_pct"] = 45.0
+    leverage["windows"]["1W"]["flow_pct"] = 2.0
+    sector["windows"]["1W"]["coverage_assets_pct"] = 45.0
     kinds = [t["kind"] for t in fund_flows.build_fund_flows_block(payload, "x")["relevance"]["triggers"]]
     assert kinds == ["group", "rotation"]
 
@@ -272,6 +276,6 @@ def test_validator_requires_etfiq_link_and_order_date_before_as_of():
 
 def test_thresholds_live_in_one_named_place():
     assert set(fund_flows.FUND_FLOW_THRESHOLDS) >= {
-        "headline_1d_usd", "headline_5d_usd", "group_5d_pct", "volatile_group_5d_pct",
-        "rotation_5d_pct", "unusual_fund_usd", "crypto_streak_days", "crypto_5d_usd", "max_order_lag_sessions",
+        "headline_1d_usd", "headline_1w_usd", "group_1w_pct", "volatile_group_1w_pct",
+        "rotation_1w_pct", "unusual_fund_usd", "crypto_streak_days", "crypto_1w_usd", "max_order_lag_sessions",
     }

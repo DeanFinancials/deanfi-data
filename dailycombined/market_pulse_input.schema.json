@@ -153,14 +153,14 @@
         },
         "headline": {
           "type": "object",
-          "required": ["1D", "5D"],
+          "required": ["1D", "1W"],
           "properties": {
             "1D": {
               "type": ["object", "null"],
               "required": ["flow_usd", "flow_pct"],
               "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
             },
-            "5D": {
+            "1W": {
               "type": ["object", "null"],
               "required": ["flow_usd", "flow_pct"],
               "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
@@ -171,7 +171,7 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "label", "1D", "5D"],
+            "required": ["id", "label", "1D", "1W"],
             "properties": {
               "id": {"type": ["string", "null"]},
               "label": {"type": ["string", "null"]},
@@ -180,7 +180,7 @@
                 "required": ["flow_usd", "flow_pct"],
                 "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
               },
-              "5D": {
+              "1W": {
                 "type": ["object", "null"],
                 "required": ["flow_usd", "flow_pct"],
                 "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
@@ -192,7 +192,7 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "label", "1D", "5D"],
+            "required": ["id", "label", "1D", "1W"],
             "properties": {
               "id": {"type": ["string", "null"]},
               "label": {"type": ["string", "null"]},
@@ -201,7 +201,7 @@
                 "required": ["flow_usd", "flow_pct"],
                 "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
               },
-              "5D": {
+              "1W": {
                 "type": ["object", "null"],
                 "required": ["flow_usd", "flow_pct"],
                 "properties": {"flow_usd": {"type": ["number", "null"]}, "flow_pct": {"type": ["number", "null"]}}
@@ -225,7 +225,7 @@
         },
         "top_movers": {
           "type": "object",
-          "required": ["1D", "5D"],
+          "required": ["1D", "1W"],
           "properties": {
             "1D": {
               "type": "object",
@@ -261,7 +261,7 @@
                 }
               }
             },
-            "5D": {
+            "1W": {
               "type": "object",
               "required": ["inflows", "outflows"],
               "properties": {
@@ -303,10 +303,10 @@
           "items": {
             "type": "object",
             "required": ["ticker", "window", "flow_usd", "rank", "of"],
-            "properties": {"window": {"enum": ["1D", "5D"]}, "flow_usd": {"type": "number"}}
+            "properties": {"window": {"enum": ["1D", "1W"]}, "flow_usd": {"type": "number"}}
           }
         },
-        "crypto": {"type": "object", "required": ["label", "desk_1D", "desk_5D", "funds"]},
+        "crypto": {"type": "object", "required": ["label", "desk_1D", "desk_1W", "funds"]},
         "relevance": {
           "type": "object",
           "required": ["newsworthy", "lead", "triggers"],

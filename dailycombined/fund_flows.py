@@ -26,21 +26,21 @@ from typing import Any, Dict, Iterable, List, Optional
 # ~63 days of covered totals while coverage was changing: recalibrate after 60+ days of
 # stable coverage.
 FUND_FLOW_THRESHOLDS: Dict[str, Any] = {
-    # |covered 1D total| or |covered 5D total|, USD
+    # |covered 1D total| or |covered 1W total|, USD
     'headline_1d_usd': 10e9,
-    'headline_5d_usd': 30e9,
-    # |5D flow_pct| for a category or desk; the volatile desks use the higher bar
-    'group_5d_pct': 1.0,
-    'volatile_group_5d_pct': 2.0,
+    'headline_1w_usd': 30e9,
+    # |1W flow_pct| for a category or desk; the volatile desks use the higher bar
+    'group_1w_pct': 1.0,
+    'volatile_group_1w_pct': 2.0,
     'volatile_desks': ('crypto', 'leverage', 'themes'),
-    # |5D flow_pct| for a sector, region or bond-duration segment, with enough asset coverage
-    'rotation_5d_pct': 1.5,
+    # |1W flow_pct| for a sector, region or bond-duration segment, with enough asset coverage
+    'rotation_1w_pct': 1.5,
     'rotation_min_coverage_pct': 40.0,
     # a fund in ETFIQ's unusual list (top 1% against its own year) with |flow| at least this
     'unusual_fund_usd': 2e9,
-    # crypto box: a current streak of at least this many days, or |5D crypto desk flow|
+    # crypto box: a current streak of at least this many days, or |1W crypto desk flow|
     'crypto_streak_days': 5,
-    'crypto_5d_usd': 1e9,
+    'crypto_1w_usd': 1e9,
     # an edition is fresh if its order_date is the market date or at most this many
     # NYSE sessions earlier (ETFIQ lags 1-2 sessions)
     'max_order_lag_sessions': 2,
@@ -141,17 +141,25 @@ def _group_rows(groups: Any) -> List[Dict[str, Any]]:
             'id': group.get('id'),
             'label': group.get('label'),
             '1D': _window(windows.get('1D')),
-            '5D': _window(windows.get('5D'), ('flow_usd', 'flow_pct', 'coverage_assets_pct')),
+            '1W': _window(windows.get('1W'), ('flow_usd', 'flow_pct', 'coverage_assets_pct')),
         })
     return rows
 
 
 def _rotation_candidates(rotation: Dict[str, Any]) -> List[Dict[str, Any]]:
+    # A segment can sit in two panels (the US region bucket holds the US sector segments),
+    # so each segment counts once, under the first panel that lists it.
     out = []
+    seen: set[str] = set()
     for panel in ROTATION_PANELS:
         block = _dict(rotation.get(panel))
         for row in _list(block.get('rows')):
-            win = _dict(_dict(row.get('windows')).get('5D'))
+            segment = row.get('segment') if isinstance(row, dict) else None
+            if segment in seen:
+                continue
+            if segment:
+                seen.add(segment)
+            win = _dict(_dict(row.get('windows')).get('1W'))
             pct = _num(win.get('flow_pct'))
             if pct is None or _num(win.get('flow_usd')) is None:
                 continue
@@ -169,11 +177,11 @@ def _rotation_candidates(rotation: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def _movers(top_movers: Dict[str, Any]) -> Dict[str, Any]:
     out: Dict[str, Any] = {}
-    for window in ('1D', '5D'):
+    for window in ('1D', '1W'):
         block = _dict(top_movers.get(window))
         out[window] = {
             side: [
-                {key: row.get(key) for key in ('ticker', 'name', 'flow_usd', 'flow_pct')}
+                {key: row.get(key) for key in ('ticker', 'name', 'flow_usd', 'flow_pct', 'round_trip_usd')}
                 for row in _list(block.get(side))[:TOP_N]
                 if isinstance(row, dict)
             ]
@@ -195,7 +203,7 @@ def _unusual(signals: Dict[str, Any], well_known: set[str]) -> List[Dict[str, An
             rows.append({
                 'ticker': row.get('ticker'),
                 'name': row.get('name'),
-                'window': '1D' if window == 'day' else '5D',
+                'window': '1D' if window == 'day' else '1W',
                 'flow_usd': row.get('flow_usd'),
                 'rank': row.get('rank'),
                 'of': row.get('of'),
@@ -211,18 +219,18 @@ def _crypto(crypto: Dict[str, Any]) -> Dict[str, Any]:
         if not isinstance(fund, dict):
             continue
         streak = _dict(fund.get('streak'))
-        five = _dict(_dict(fund.get('windows')).get('5D'))
+        week = _dict(_dict(fund.get('windows')).get('1W'))
         funds.append({
             'ticker': fund.get('ticker'),
             'status': fund.get('status'),
             '1D_flow_usd': _dict(fund.get('day')).get('flow_usd'),
-            '5D_flow_usd': five.get('flow_usd') if five else None,
+            '1W_flow_usd': week.get('flow_usd') if week else None,
             'streak': {k: streak.get(k) for k in ('side', 'days', 'flow_usd')} if streak else None,
         })
     return {
         'label': crypto.get('label'),
         'desk_1D': _window(desk.get('1D')),
-        'desk_5D': _window(desk.get('5D')),
+        'desk_1W': _window(desk.get('1W')),
         'funds': funds,
     }
 
@@ -240,35 +248,35 @@ def find_triggers(block: Dict[str, Any], rotation_all: List[Dict[str, Any]], unu
     t = FUND_FLOW_THRESHOLDS
     triggers: List[Dict[str, Any]] = []
     headline = block['headline']
-    for window, key in (('1D', 'headline_1d_usd'), ('5D', 'headline_5d_usd')):
+    for window, key, label in (('1D', 'headline_1d_usd', 'one-day'), ('1W', 'headline_1w_usd', 'past-week')):
         flow = _num(_dict(headline.get(window)).get('flow_usd'))
         if flow is not None and abs(flow) >= t[key]:
             triggers.append({'kind': 'headline', 'window': window, 'strength': abs(flow) / t[key],
-                             'detail': f'covered {window} net flow {_fmt_usd(flow)}'})
+                             'detail': f'covered {label} net flow {_fmt_usd(flow)}'})
 
     for kind, rows in (('category', block['categories']), ('desk', block['desks'])):
         for row in rows:
-            pct = _num(_dict(row.get('5D')).get('flow_pct'))
+            pct = _num(_dict(row.get('1W')).get('flow_pct'))
             if pct is None:
                 continue
-            bar = t['volatile_group_5d_pct'] if kind == 'desk' and row.get('id') in t['volatile_desks'] else t['group_5d_pct']
+            bar = t['volatile_group_1w_pct'] if kind == 'desk' and row.get('id') in t['volatile_desks'] else t['group_1w_pct']
             if abs(pct) >= bar:
-                detail = f"{row.get('label')} {kind} 5D flow {pct:+.2f}% of assets"
-                flow = _num(row['5D'].get('flow_usd'))
+                detail = f"{row.get('label')} {kind} past-week flow {pct:+.2f}% of assets"
+                flow = _num(row['1W'].get('flow_usd'))
                 if flow is not None:
                     detail += f' ({_fmt_usd(flow)})'
-                triggers.append({'kind': 'group', 'window': '5D', 'strength': abs(pct) / bar, 'detail': detail})
+                triggers.append({'kind': 'group', 'window': '1W', 'strength': abs(pct) / bar, 'detail': detail})
 
     for row in rotation_all:
         coverage = _num(row.get('coverage_assets_pct'))
-        if abs(row['flow_pct']) >= t['rotation_5d_pct'] and coverage is not None and coverage >= t['rotation_min_coverage_pct']:
-            triggers.append({'kind': 'rotation', 'window': '5D', 'strength': abs(row['flow_pct']) / t['rotation_5d_pct'],
-                             'detail': f"{row['label']} ({row['panel']}) 5D flow {row['flow_pct']:+.2f}% of assets ({_fmt_usd(row['flow_usd'])})"})
+        if abs(row['flow_pct']) >= t['rotation_1w_pct'] and coverage is not None and coverage >= t['rotation_min_coverage_pct']:
+            triggers.append({'kind': 'rotation', 'window': '1W', 'strength': abs(row['flow_pct']) / t['rotation_1w_pct'],
+                             'detail': f"{row['label']} ({row['panel']}) past-week flow {row['flow_pct']:+.2f}% of assets ({_fmt_usd(row['flow_usd'])})"})
 
     for row in unusual_all:
         if abs(row['flow_usd']) >= t['unusual_fund_usd']:
             triggers.append({'kind': 'unusual_fund', 'window': row['window'], 'strength': abs(row['flow_usd']) / t['unusual_fund_usd'],
-                             'detail': f"{row['ticker']} {row['window']} flow {_fmt_usd(row['flow_usd'])}, "
+                             'detail': f"{row['ticker']} {'one-day' if row['window'] == '1D' else 'past-week'} flow {_fmt_usd(row['flow_usd'])}, "
                                        f"rank {row['rank']} of {row['of']} against its own year"})
 
     crypto = block['crypto']
@@ -278,10 +286,10 @@ def find_triggers(block: Dict[str, Any], rotation_all: List[Dict[str, Any]], unu
         if days is not None and days >= t['crypto_streak_days']:
             triggers.append({'kind': 'crypto', 'window': 'streak', 'strength': days / t['crypto_streak_days'],
                              'detail': f"{fund['ticker']} {int(days)}-day {streak.get('side')}flow streak"})
-    desk_5d = _num(_dict(crypto.get('desk_5D')).get('flow_usd'))
-    if desk_5d is not None and abs(desk_5d) >= t['crypto_5d_usd']:
-        triggers.append({'kind': 'crypto', 'window': '5D', 'strength': abs(desk_5d) / t['crypto_5d_usd'],
-                         'detail': f'covered crypto desk 5D flow {_fmt_usd(desk_5d)}'})
+    desk_1w = _num(_dict(crypto.get('desk_1W')).get('flow_usd'))
+    if desk_1w is not None and abs(desk_1w) >= t['crypto_1w_usd']:
+        triggers.append({'kind': 'crypto', 'window': '1W', 'strength': abs(desk_1w) / t['crypto_1w_usd'],
+                         'detail': f'covered crypto desk past-week flow {_fmt_usd(desk_1w)}'})
 
     # Priority order first, then how far past its bar each trigger is (strength = value / bar).
     triggers.sort(key=lambda trig: (TRIGGER_PRIORITY.index(trig['kind']), -trig['strength']))
@@ -336,8 +344,8 @@ def build_fund_flows_block(edition: Dict[str, Any], source_path: str) -> Dict[st
             'short': coverage_short(coverage),
         },
         'headline': {
-            window: _window(windows.get(window), ('flow_usd', 'flow_pct', 'funds_with_flow', 'coverage_assets_pct', 'from', 'to'))
-            for window in ('1D', '5D')
+            window: _window(windows.get(window), ('flow_usd', 'flow_pct', 'funds_with_flow', 'coverage_assets_pct', 'from', 'to', 'sessions'))
+            for window in ('1D', '1W')
         },
         'categories': _group_rows(edition.get('categories')),
         'desks': _group_rows(edition.get('desks')),
