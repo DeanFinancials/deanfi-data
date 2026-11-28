@@ -1190,6 +1190,14 @@ def combine_snapshots(data_dir: Path) -> Dict[str, Any]:
         if is_stale_for_market_date(options_last_updated, session_market_date):
             options_status = 'stale'
             options_reason = 'Options whale summary is older than the market date'
+        elif session_market_date and options_whales.get('metadata', {}).get('lookback_end') != session_market_date:
+            # The collector's window ends at the last completed session; a summary whose
+            # window ends earlier describes a different day than the article.
+            options_status = 'stale'
+            options_reason = (
+                f"Options whale window ends {options_whales.get('metadata', {}).get('lookback_end') or 'unknown'}, "
+                f"not the market date {session_market_date}"
+            )
         elif get_whale_trade_count(options_whales) <= 0:
             options_status = 'low_relevance'
             options_reason = 'Options whale summary contains no whale trades'

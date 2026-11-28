@@ -497,3 +497,31 @@ def test_market_pulse_input_reports_implausible_iv_as_warning_not_failure():
     assert iv[1]['average_iv'] is None
     assert any('DIA' in w for w in package['validation']['warnings'])
     assert not any('implied_volatility' in f for f in package['validation']['blocking_failures'])
+
+
+def _write_options_case(tmp_path, lookback_end):
+    (tmp_path / "advance-decline").mkdir()
+    (tmp_path / "options-whales").mkdir()
+    (tmp_path / "advance-decline" / "daily_breadth.json").write_text(json.dumps({
+        "metadata": {"generated_at": "2026-11-27T21:45:00Z"},
+        "data": {"date": "2026-11-27", "advances_declines": {}, "volume_metrics": {},
+                 "new_highs_lows": {}, "moving_averages": {}},
+    }))
+    (tmp_path / "options-whales" / "options_whale_summary.json").write_text(json.dumps({
+        "metadata": {"generated_at": "2026-11-28T00:10:00Z", "lookback_end": lookback_end},
+        "summary": {"total_whale_trades": 5},
+    }))
+
+
+def test_options_whales_window_ending_before_market_date_is_stale(tmp_path):
+    _write_options_case(tmp_path, "2026-11-25")
+    combined = combine_daily_snapshots.combine_snapshots(tmp_path)
+    block = combined["metadata"]["blocks"]["options_whales"]
+    assert block["status"] == "stale"
+    assert "2026-11-25" in block["reason"]
+
+
+def test_options_whales_window_ending_on_market_date_is_not_stale(tmp_path):
+    _write_options_case(tmp_path, "2026-11-27")
+    combined = combine_daily_snapshots.combine_snapshots(tmp_path)
+    assert combined["metadata"]["blocks"]["options_whales"]["status"] != "stale"

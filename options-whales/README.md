@@ -6,14 +6,14 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 
 | File | Description | Update Frequency |
 |------|-------------|------------------|
-| `options_whale_summary.json` | Aggregate sentiment and sector analysis | Daily @ 9 PM ET |
-| `options_whale_trades.json` | Per-ticker whale trades with full details | Daily @ 9 PM ET |
+| `options_whale_summary.json` | Aggregate sentiment and sector analysis | Weekdays @ 23:00 UTC (after the close) |
+| `options_whale_trades.json` | Per-ticker whale trades with full details | Weekdays @ 23:00 UTC (after the close) |
 
 ## Data Source
 
 - **Provider**: Alpaca Markets Options API
 - **Coverage**: S&P 500 constituents
-- **Lookback**: 5 trading days (excluding weekends/holidays)
+- **Lookback**: last 5 completed NYSE sessions, first session's open to last session's close (contracts that expired inside the window included)
 
 ## Summary JSON Structure
 
@@ -69,35 +69,31 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 
 | Direction | Meaning |
 |-----------|---------|
-| BULLISH | More call premium than put premium |
-| BEARISH | More put premium than call premium |
-| NEUTRAL | Roughly equal call/put premium |
+| BULLISH | call_put_ratio > 1.25, or call premium with no put premium |
+| BEARISH | call_put_ratio < 0.8 |
+| NEUTRAL | call_put_ratio 0.8–1.25 inclusive, or no premium |
 
 ### Call/Put Ratio
 
-- **> 2.0**: Strongly bullish sentiment
-- **1.5 - 2.0**: Bullish sentiment
-- **1.0 - 1.5**: Slightly bullish
-- **0.5 - 1.0**: Slightly bearish
-- **< 0.5**: Strongly bearish sentiment
+`call_put_ratio` = call premium / put premium; null when there is no put premium. Above 1.25 is bullish, below 0.8 bearish, otherwise neutral. The same rule applies to overall, big whale (premium >= $250K), sector, per-ticker and sweep sentiment.
 
 ### Trade Tiers
 
 | Tier | Premium | Significance |
 |------|---------|--------------|
-| Notable | $10K-$50K | Worth watching |
-| Unusual | $50K-$100K | Real money |
-| Whale | $100K-$250K | Institutional size |
-| Strong Whale | $250K-$1M | Large conviction |
-| Headline | $1M+ | Major institutional |
+| Notable | $100K-$250K | Worth watching |
+| Unusual | $250K-$500K | Real money |
+| Whale | $500K-$1M | Institutional size |
+| Strong Whale | $1M-$2M | Large conviction |
+| Headline | $2M+ | Major institutional |
 
 ## Usage Notes
 
 1. **Sweep Detection**: Trades marked with `is_sweep: true` are part of rapid multi-leg orders, often indicating aggressive institutional positioning.
 
-2. **Dynamic Thresholds**: Each ticker has an `effective_threshold` that was applied. Mega-cap names have higher thresholds.
+2. **Dynamic Thresholds**: Each ticker has an `effective_threshold` that was applied. All tickers use the same tiers (no size multiplier).
 
-3. **OTM Focus**: Only out-of-the-money options are included (more directional, less hedging noise).
+3. **OTM Focus**: Only out-of-the-money options (more than 1% out of the money) are included (more directional, less hedging noise).
 
 4. **Sector Analysis**: Use sector_sentiment in summary JSON for sector rotation signals.
 
