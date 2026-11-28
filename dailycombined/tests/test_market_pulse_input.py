@@ -432,8 +432,46 @@ def test_r2_sync_workflow_has_no_cron_and_diffs_whole_push():
     assert "${{ github.event.before }}" in workflow
     assert "${{ github.sha }}" in workflow
     assert "HEAD^ HEAD" in workflow  # fallback when the before SHA is unusable
-    assert "grep -v '^cache/'" in workflow
     assert "permissions:\n  contents: read" in workflow
+
+
+def test_r2_sync_workflow_propagates_deletions_with_shared_filter():
+    workflow = (REPO_ROOT / ".github" / "workflows" / "sync-to-r2.yml").read_text()
+
+    # Renames must show as delete + add so the old key is removed.
+    assert "git diff --name-only --no-renames --diff-filter=d $RANGE | python3 scripts/r2_mirror.py filter >" in workflow
+    assert "git diff --name-only --no-renames --diff-filter=D $RANGE | python3 scripts/r2_mirror.py filter --deletions >" in workflow
+    assert 'wrangler r2 object delete "$R2_BUCKET_NAME/$key" --remote' in workflow
+    # The sync-all path uses the same exclusions and deletes nothing.
+    assert "git ls-files '*.json' | python3 scripts/r2_mirror.py filter > upload_files.txt" in workflow
+
+
+def test_r2_sync_workflow_caps_deletions_unless_dispatch_allows():
+    workflow = (REPO_ROOT / ".github" / "workflows" / "sync-to-r2.yml").read_text()
+
+    assert 'MAX_DELETES: "200"' in workflow
+    assert "allow_large_delete:" in workflow
+    assert '[ "$DELETE_COUNT" -gt "$MAX_DELETES" ] && [ "$ALLOW_LARGE_DELETE" != "true" ]' in workflow
+    # Dispatch inputs reach the script through env, never interpolated into it.
+    run_blocks = workflow.split("run: |")[1:]
+    assert not any("${{ inputs." in block.split("\n      - name:")[0] for block in run_blocks)
+
+
+def test_r2_reconcile_workflow_is_dispatch_only_and_dry_run_by_default():
+    import yaml
+
+    workflow_text = (REPO_ROOT / ".github" / "workflows" / "r2-reconcile.yml").read_text()
+    workflow = yaml.safe_load(workflow_text)
+    triggers = workflow[True]  # YAML 1.1 reads the bare key `on` as True
+
+    assert list(triggers) == ["workflow_dispatch"]
+    assert triggers["workflow_dispatch"]["inputs"]["apply"]["default"] is False
+    assert workflow["jobs"]["reconcile"]["concurrency"]["group"] == "r2-sync"
+    assert "python3 scripts/r2_mirror.py plan --out r2-reconcile-plan" in workflow_text
+    assert 'MAX_DELETES: "500"' in workflow_text
+    assert '[ "$CONFIRM_LARGE_DELETE" != "true" ]' in workflow_text
+    delete_step = next(s for s in workflow["jobs"]["reconcile"]["steps"] if s["name"] == "Delete orphans")
+    assert delete_step["if"].startswith("inputs.apply")
 
 
 def test_maybe_ai_rerank_records_skip_when_api_key_missing():

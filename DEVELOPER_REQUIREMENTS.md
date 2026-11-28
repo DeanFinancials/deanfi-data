@@ -44,7 +44,11 @@ This repository serves as a centralized data store for financial market data col
 deanfi-data/
 ├── .github/
 │   └── workflows/
-│       └── sync-to-r2.yml          # Auto-sync changed files to R2
+│       ├── combine-daily-snapshots.yml  # Builds and uploads dailycombined outputs
+│       ├── r2-reconcile.yml        # Manual: find/delete orphaned JSON in R2
+│       └── sync-to-r2.yml          # Mirror changed and deleted JSON to R2
+├── scripts/
+│   └── r2_mirror.py                # Mirror rules, protected prefixes, orphan plan
 ├── advance-decline/
 │   ├── ad_line_historical.json
 │   ├── daily_breadth.json
@@ -110,13 +114,34 @@ All JSON files follow a consistent structure:
 
 ### sync-to-r2.yml
 
-**Trigger**: On push to `main` branch when `*.json` files change (no schedule; `combine-daily-snapshots.yml` uploads its own outputs)  
-**Purpose**: Upload the JSON files changed across the whole push (`before..sha`) to Cloudflare R2 bucket  
-**Concurrency**: Single sync at a time to prevent conflicts
+**Trigger**: On push to `main` when `*.json` files change (no schedule; `combine-daily-snapshots.yml` uploads its own outputs); manual dispatch  
+**Purpose**: Mirror the push (`before..sha`, `git diff --no-renames`) to R2: upload added/changed JSON and delete the keys of deleted JSON. Only paths deleted in git are deleted  
+**Exclusions**: `cache/` and any path containing `/tests/`; protected keys (see below) are never deleted. Rules: `scripts/r2_mirror.py filter`  
+**Delete guard**: more than `MAX_DELETES` (200) deletions in one push fails the job without deleting. Re-run by hand with `replay_from_sha=<push before SHA>` and `allow_large_delete=true`  
+**Manual dispatch without inputs**: uploads every tracked JSON file; deletes nothing  
+**Not found**: wrangler 4 treats a 404 on delete as success, so any non-zero exit counts as a failure and fails the job  
+**Concurrency**: Single sync at a time (`r2-sync` group, shared with `r2-reconcile.yml`)
+
+### r2-reconcile.yml
+
+**Trigger**: Manual dispatch on `main` only. Inputs: `apply` (default false = dry run), `confirm_large_delete` (needed to delete more than 500)  
+**Purpose**: List the bucket (`GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects`, `per_page=1000`, following `result_info.cursor` while `is_truncated`) and delete orphans  
+**Orphan**: a `.json` key whose first segment is a top-level directory tracked here (or a top-level `.json` key), not in the repo's desired set (tracked JSON minus exclusions), and not protected. Excluded files (e.g. test fixtures) left in R2 are orphans  
+**Report only**: unowned keys (outside repo-owned prefixes), protected keys, non-JSON keys, and repo JSON missing from R2  
+**Output**: job summary plus the `r2-reconcile-plan` artifact (`orphans.txt`, `report.json`, `summary.md`)
+
+### Protected R2 keys (other writers)
+
+Listed in `PROTECTED_PREFIXES` in `scripts/r2_mirror.py`; neither workflow deletes them:
+- `marketpulse/` — deanfi-website `market-pulse-daily.yml` and `market-pulse-card-upload.yml` write `marketpulse/cards/<date>.png`
+- `defaults/` — deanfi-website default images
+- `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json`, `dailycombined/archive/` — `combine-daily-snapshots.yml`
+
+deanfi-collectors writes to R2 only by pushing to this repo. Add any new external writer's prefix to `PROTECTED_PREFIXES`.
 
 **Required Secrets** (Organization or Repository level):
 - `CLOUDFLARE_ACCOUNT_ID` - Cloudflare account ID
-- `CLOUDFLARE_API_TOKEN` - API token with R2 write permissions
+- `CLOUDFLARE_API_TOKEN` - API token with R2 read and write permissions (reconcile needs to list objects)
 - `R2_BUCKET_NAME` - Target R2 bucket name (e.g., `deanfi-data`)
 
 **Environment Variables**:
@@ -189,7 +214,10 @@ const data = await response.json();
 **Solution**: Verify `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` secrets are set correctly
 
 **Issue**: Some files not syncing to R2  
-**Solution**: Check if files actually changed in the commit (Git only syncs modified files)
+**Solution**: Check if files actually changed in the push (only changed files sync); `cache/` and `/tests/` paths are never mirrored
+
+**Issue**: R2 holds JSON that no longer exists in the repo  
+**Solution**: Run `r2-reconcile.yml` as a dry run, review the plan, then run it with `apply`
 
 **Issue**: R2 bucket not accessible publicly  
 **Solution**: Enable public access in R2 bucket settings

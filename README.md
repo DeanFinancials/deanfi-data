@@ -329,14 +329,25 @@ cat daily-news/top_news.json
 
 ### R2 Sync Details
 
-The R2 sync workflow (`.github/workflows/sync-to-r2.yml`) intelligently uploads only changed files:
+The R2 sync workflow (`.github/workflows/sync-to-r2.yml`) mirrors only what changed:
 
 - **Trigger**: On push to `main` when `*.json` files change (no cron; see below)
-- **Detection**: Uses `git diff` across the whole push (`github.event.before..github.sha`), falling back to the last commit when the before SHA is unavailable; `cache/` is excluded
-- **Upload**: Only syncs files that actually changed (not entire directory)
-- **Efficiency**: Reduces upload time and R2 write operations
-- **Fallback**: Manual trigger available for full sync if needed
+- **Detection**: Uses `git diff --no-renames` across the whole push (`github.event.before..github.sha`), falling back to the last commit when the before SHA is unavailable
+- **Upload**: Uploads the JSON files added or changed in the push
+- **Delete**: Deletes the R2 keys of JSON files deleted in the push (a rename deletes the old key). Only paths deleted in git are deleted. A push that deletes more than 200 keys uploads but deletes nothing and fails; re-run the workflow manually with `replay_from_sha` (the push's before SHA) and `allow_large_delete` to apply it
+- **Exclusions**: `cache/` and test fixtures (any path containing `/tests/`) are never mirrored. Rules live in `scripts/r2_mirror.py`
+- **Protected keys**: Keys other systems write are never deleted: `marketpulse/` and `defaults/` (deanfi-website), `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json` and `dailycombined/archive/` (combine-daily-snapshots.yml)
+- **Fallback**: Manual trigger without inputs uploads every tracked JSON file (same exclusions, no deletions)
 - **Combine outputs**: `combine-daily-snapshots.yml` commits with `GITHUB_TOKEN`, which does not trigger this workflow, so it uploads `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json` (only after validation) and `dailycombined/archive/<market_date>/market_pulse_input.json` to R2 itself
+
+### R2 Reconcile (orphan cleanup)
+
+`.github/workflows/r2-reconcile.yml` (manual only) lists the whole bucket through the Cloudflare API and finds orphans: `.json` keys under a top-level directory tracked here (or at the bucket root) that are not in the repo and not protected. Non-JSON keys are never touched, and keys outside repo-owned prefixes are reported as "unowned" but never deleted.
+
+1. Actions → **R2 Reconcile** → Run workflow on `main` with `apply` unchecked (dry run). Read the job summary; the full plan is in the `r2-reconcile-plan` artifact (`orphans.txt`, `report.json`, `summary.md`).
+2. If the orphan list is right, run it again with `apply` checked. More than 500 orphans also needs `confirm_large_delete`.
+
+The API token must be able to list objects (R2 read) as well as write. A 403 on listing fails the run with that message.
 
 ### Cloudflare R2 Authentication (Important)
 

@@ -98,6 +98,20 @@ The Market Pulse article gained earnings, economy, and SPY-close content that de
 
 ---
 
+## [2026-11-28] - R2 Mirror Deletes Removed Files + Orphan Reconcile
+
+### Changed
+- `sync-to-r2.yml` diffs with `--no-renames` and deletes the R2 keys of JSON files deleted in the push, capped at 200 per push unless a manual replay sets `allow_large_delete`. Test fixtures (`/tests/`) are no longer mirrored; manual sync-all uploads tracked JSON with the same exclusions.
+
+### Added
+- `scripts/r2_mirror.py`: shared mirror filter, protected prefixes (`marketpulse/`, `defaults/`, combine's `dailycombined` outputs and archive) and the orphan plan.
+- `r2-reconcile.yml`: manual dry-run-first workflow that lists the bucket via the Cloudflare API and deletes orphaned JSON (cap 500 unless confirmed).
+
+### Rationale
+The push sync skipped deletions and renames, so R2 kept serving JSON that no longer existed in the repo.
+
+---
+
 ## [2025-12-08] - SP500 Growth Data Added
 
 ### Added

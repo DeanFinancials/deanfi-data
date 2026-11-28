@@ -1,0 +1,119 @@
+name: R2 Reconcile
+
+# Finds and (with apply=true) deletes orphaned JSON in the R2 bucket: keys under a
+# top-level directory tracked in this repo (or at the bucket root) that end in .json,
+# are no longer in the repo, and are not owned by another writer. Rules and the
+# protected prefixes live in scripts/r2_mirror.py. Non-JSON keys and keys outside
+# repo-owned prefixes are never deleted; the latter are reported as "unowned".
+#
+# Lists the bucket with the Cloudflare API
+# (GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects, cursor paginated),
+# so CLOUDFLARE_API_TOKEN needs R2 read (list) permission as well as write.
+#
+# Run it as a dry run first (apply=false, the default) and read the job summary.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Delete the orphans (false = dry run: report only)"
+        required: false
+        default: false
+        type: boolean
+      confirm_large_delete:
+        description: "Allow apply to delete more than MAX_DELETES orphans"
+        required: false
+        default: false
+        type: boolean
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  MAX_DELETES: "500"
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.ref == 'refs/heads/main'
+
+    # Same group as sync-to-r2.yml, so no sync uploads between our checkout and listing.
+    concurrency:
+      group: r2-sync
+      queue: max
+      cancel-in-progress: false
+
+    steps:
+      # ref: main, not the dispatch SHA: the run may wait in the concurrency queue
+      # while later pushes sync, and their files must count as desired.
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: List bucket and plan
+        id: plan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          python3 scripts/r2_mirror.py plan --out r2-reconcile-plan
+          cat r2-reconcile-plan/summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "orphan_count=$(wc -l < r2-reconcile-plan/orphans.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload plan artifact
+        if: always() && steps.plan.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: r2-reconcile-plan
+          path: r2-reconcile-plan/
+          if-no-files-found: ignore
+
+      - name: Setup Node.js
+        if: inputs.apply && steps.plan.outputs.orphan_count > 0
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with:
+          node-version: '24'
+
+      - name: Install Wrangler
+        if: inputs.apply && steps.plan.outputs.orphan_count > 0
+        run: npm install -g wrangler@4
+
+      - name: Delete orphans
+        if: inputs.apply && steps.plan.outputs.orphan_count > 0
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          ORPHAN_COUNT: ${{ steps.plan.outputs.orphan_count }}
+          CONFIRM_LARGE_DELETE: ${{ inputs.confirm_large_delete }}
+        run: |
+          if [ "$ORPHAN_COUNT" -gt "$MAX_DELETES" ] && [ "$CONFIRM_LARGE_DELETE" != "true" ]; then
+            echo "::error::$ORPHAN_COUNT orphans exceed MAX_DELETES=$MAX_DELETES. Review the plan, then re-run with confirm_large_delete=true. Nothing was deleted."
+            exit 1
+          fi
+          # wrangler 4 treats a 404 from the delete API as success (exit 0), so any
+          # non-zero exit is a real failure.
+          DELETED=0
+          FAIL_COUNT=0
+          while IFS= read -r key; do
+            [ -n "$key" ] || continue
+            if wrangler r2 object delete "$R2_BUCKET_NAME/$key" --remote; then
+              DELETED=$((DELETED + 1))
+            else
+              echo "❌ Failed to delete: $key"
+              FAIL_COUNT=$((FAIL_COUNT + 1))
+            fi
+          done < r2-reconcile-plan/orphans.txt
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Applied:** deleted $DELETED orphan(s), $FAIL_COUNT failed." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ $FAIL_COUNT -gt 0 ]; then
+            exit 1
+          fi
+
+      - name: Dry run note
+        if: ${{ !inputs.apply }}
+        run: echo "Dry run - nothing was deleted. Re-run with apply=true to delete the orphans listed in the summary." | tee -a "$GITHUB_STEP_SUMMARY"
