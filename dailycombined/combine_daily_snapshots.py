@@ -577,6 +577,7 @@ def build_market_pulse_input(
         },
         'sector_leaders': writer_ready.get('sector_leaders') or [],
         'sector_laggards': writer_ready.get('sector_laggards') or [],
+        'sector_counts': writer_ready.get('sector_counts') or {},
         'vix': volatility.get('vix') if isinstance(volatility.get('vix'), dict) else {},
         'five_session_vix_lookback': writer_ready.get('vix_table_5day') or {},
         'major_etf_implied_volatility': [],
@@ -1351,6 +1352,14 @@ def combine_snapshots(data_dir: Path) -> Dict[str, Any]:
         if sector_rows:
             writer_ready['sector_leaders'] = sector_rows[:5]
             writer_ready['sector_laggards'] = list(reversed(sector_rows[-5:]))
+            # Leaders and laggards show 10 of the 11 sectors; the counts cover all of them,
+            # so a summary like "7 of 11 sectors rose" never has to guess the missing one.
+            writer_ready['sector_counts'] = {
+                'total': len(sector_rows),
+                'up': sum(1 for r in sector_rows if r['change_percent'] > 0),
+                'down': sum(1 for r in sector_rows if r['change_percent'] < 0),
+                'flat': sum(1 for r in sector_rows if r['change_percent'] == 0),
+            }
 
     # 3) Volatility summary
     vol: Dict[str, Any] = {}

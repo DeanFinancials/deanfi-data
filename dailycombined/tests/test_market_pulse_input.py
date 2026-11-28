@@ -111,6 +111,7 @@ def test_market_pulse_input_core_contains_all_required_article_datasets():
         },
         "sector_leaders": [{"symbol": "XLK"}],
         "sector_laggards": [{"symbol": "XLE"}],
+        "sector_counts": {},
         "vix": {"close": 14.2},
         "five_session_vix_lookback": {"dates": ["2026-05-11"]},
         "major_etf_implied_volatility": [],
@@ -557,3 +558,12 @@ def test_options_whales_window_ending_on_market_date_is_not_stale(tmp_path):
     _write_options_case(tmp_path, "2026-11-27")
     combined = combine_daily_snapshots.combine_snapshots(tmp_path)
     assert combined["metadata"]["blocks"]["options_whales"]["status"] != "stale"
+
+
+def test_core_sector_counts_cover_all_sectors_not_just_leaders_and_laggards():
+    combined = combine_daily_snapshots.combine_snapshots(REPO_ROOT)
+    core = combine_daily_snapshots.build_market_pulse_input(combined)["core"]
+    counts = core["sector_counts"]
+    shown = len(core["sector_leaders"]) + len(core["sector_laggards"])
+    assert counts["total"] >= shown
+    assert counts["up"] + counts["down"] + counts["flat"] == counts["total"]
