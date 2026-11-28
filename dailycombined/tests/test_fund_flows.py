@@ -96,11 +96,11 @@ def test_triggers_from_live_sample_lead_with_strongest_of_highest_priority():
 
     assert block["relevance"]["newsworthy"] is True
     assert block["relevance"]["lead"] == triggers[0]
-    assert triggers[0]["detail"] == "Crypto desk past-week flow -3.98% of assets (-$2.3B)"
+    assert triggers[0]["detail"] == "Crypto desk flow -3.98% of assets (-$2.3B) over the past five trading days"
     assert kinds == sorted(kinds, key=fund_flows.TRIGGER_PRIORITY.index)
     assert "headline" not in kinds  # 1D $4.7B and 1W $13.1B are below the bars
     assert {"group", "rotation", "unusual_fund", "crypto"} <= set(kinds)
-    assert any(t["detail"].startswith("IEF past-week flow +$2.1B") for t in triggers)
+    assert any(t["detail"].startswith("IEF flow +$2.1B over the past five trading days") for t in triggers)
     assert any(t["detail"] == "IBIT 6-day outflow streak" for t in triggers)
     assert max(kinds.count(kind) for kind in set(kinds)) <= fund_flows.TRIGGERS_PER_KIND
 

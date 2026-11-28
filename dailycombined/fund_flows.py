@@ -52,6 +52,9 @@ ROTATION_PANELS = ('sectors', 'regions', 'bond_duration')
 TOP_N = 3
 UNUSUAL_LIMIT = 5
 TRIGGERS_PER_KIND = 2
+# ETFIQ's 1W is "the last five trading days" (https://etfiq.com/methodology/flows); 1M is the
+# trading days since the same date a month earlier.
+SPAN_1W = 'over the past five trading days'
 
 ETF_FLOWS_DIR = 'etf-fund-flows'
 LATEST_FILE = 'etf_flows_latest.json'
@@ -249,11 +252,11 @@ def find_triggers(block: Dict[str, Any], rotation_all: List[Dict[str, Any]], unu
     t = FUND_FLOW_THRESHOLDS
     triggers: List[Dict[str, Any]] = []
     headline = block['headline']
-    for window, key, label in (('1D', 'headline_1d_usd', 'one-day'), ('1W', 'headline_1w_usd', 'past-week')):
+    for window, key, span in (('1D', 'headline_1d_usd', 'on the day'), ('1W', 'headline_1w_usd', SPAN_1W)):
         flow = _num(_dict(headline.get(window)).get('flow_usd'))
         if flow is not None and abs(flow) >= t[key]:
             triggers.append({'kind': 'headline', 'window': window, 'strength': abs(flow) / t[key],
-                             'detail': f'covered {label} net flow {_fmt_usd(flow)}'})
+                             'detail': f'covered net flow {_fmt_usd(flow)} {span}'})
 
     for kind, rows in (('category', block['categories']), ('desk', block['desks'])):
         for row in rows:
@@ -262,22 +265,23 @@ def find_triggers(block: Dict[str, Any], rotation_all: List[Dict[str, Any]], unu
                 continue
             bar = t['volatile_group_1w_pct'] if kind == 'desk' and row.get('id') in t['volatile_desks'] else t['group_1w_pct']
             if abs(pct) >= bar:
-                detail = f"{row.get('label')} {kind} past-week flow {pct:+.2f}% of assets"
+                detail = f"{row.get('label')} {kind} flow {pct:+.2f}% of assets"
                 flow = _num(row['1W'].get('flow_usd'))
                 if flow is not None:
                     detail += f' ({_fmt_usd(flow)})'
+                detail += f' {SPAN_1W}'
                 triggers.append({'kind': 'group', 'window': '1W', 'strength': abs(pct) / bar, 'detail': detail})
 
     for row in rotation_all:
         coverage = _num(row.get('coverage_assets_pct'))
         if abs(row['flow_pct']) >= t['rotation_1w_pct'] and coverage is not None and coverage >= t['rotation_min_coverage_pct']:
             triggers.append({'kind': 'rotation', 'window': '1W', 'strength': abs(row['flow_pct']) / t['rotation_1w_pct'],
-                             'detail': f"{row['label']} ({row['panel']}) past-week flow {row['flow_pct']:+.2f}% of assets ({_fmt_usd(row['flow_usd'])})"})
+                             'detail': f"{row['label']} ({row['panel']}) flow {row['flow_pct']:+.2f}% of assets ({_fmt_usd(row['flow_usd'])}) {SPAN_1W}"})
 
     for row in unusual_all:
         if abs(row['flow_usd']) >= t['unusual_fund_usd']:
             triggers.append({'kind': 'unusual_fund', 'window': row['window'], 'strength': abs(row['flow_usd']) / t['unusual_fund_usd'],
-                             'detail': f"{row['ticker']} {'one-day' if row['window'] == '1D' else 'past-week'} flow {_fmt_usd(row['flow_usd'])}, "
+                             'detail': f"{row['ticker']} flow {_fmt_usd(row['flow_usd'])} {'on the day' if row['window'] == '1D' else SPAN_1W}, "
                                        f"rank {row['rank']} of {row['of']} against its own year"})
 
     crypto = block['crypto']
@@ -290,7 +294,7 @@ def find_triggers(block: Dict[str, Any], rotation_all: List[Dict[str, Any]], unu
     desk_1w = _num(_dict(crypto.get('desk_1W')).get('flow_usd'))
     if desk_1w is not None and abs(desk_1w) >= t['crypto_1w_usd']:
         triggers.append({'kind': 'crypto', 'window': '1W', 'strength': abs(desk_1w) / t['crypto_1w_usd'],
-                         'detail': f'covered crypto desk past-week flow {_fmt_usd(desk_1w)}'})
+                         'detail': f'covered crypto desk flow {_fmt_usd(desk_1w)} {SPAN_1W}'})
 
     # Priority order first, then how far past its bar each trigger is (strength = value / bar).
     triggers.sort(key=lambda trig: (TRIGGER_PRIORITY.index(trig['kind']), -trig['strength']))
