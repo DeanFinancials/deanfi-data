@@ -86,7 +86,13 @@
           },
           "reason": { "type": "string" },
           "source": { "type": "string" },
-          "record_count": { "type": "integer" }
+          "record_count": { "type": "integer" },
+          "last_reported": {
+            "type": "object",
+            "description": "fund_flows only: the ETFIQ edition the last article reported, carried forward while omitted",
+            "required": ["as_of", "market_date"],
+            "properties": { "as_of": { "type": "string", "format": "date" }, "market_date": { "type": "string", "format": "date" } }
+          }
         },
         "additionalProperties": true
       }

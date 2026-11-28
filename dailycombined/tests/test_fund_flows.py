@@ -19,7 +19,7 @@ import validate_market_pulse_input  # noqa: E402
 
 FIXTURE = Path(__file__).parent / "fixtures" / "etf-fund-flows" / "etf_flows_latest.json"
 # Trading days around the fixture edition (as_of 2026-11-25, orders of 2026-11-24).
-SESSIONS = ["2026-11-20", "2026-11-21", "2026-11-24", "2026-11-25", "2026-11-27", "2026-12-01"]
+SESSIONS = ["2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-01"]
 
 
 def edition():
@@ -154,21 +154,50 @@ def test_crypto_streak_triggers():
         ("2026-11-24", True),   # orders struck on the market date
         ("2026-11-25", True),   # one session later
         ("2026-11-27", True),   # two sessions later (Thanksgiving closed)
-        ("2026-12-01", False),  # three sessions later
-        ("2026-11-21", False),  # an edition from after the market date
+        ("2026-11-30", False),  # three sessions later: Nov 25, 27 and 30 are the last three
+        ("2026-12-01", False),  # four sessions later
+        ("2026-11-23", False),  # an edition from after the market date
     ],
 )
 def test_freshness_counts_nyse_sessions_from_order_date(market_date, fresh):
     assert fund_flows.is_fresh_edition("2026-11-24", market_date, sessions_to(market_date)) is fresh
 
 
-def test_freshness_falls_back_to_weekdays_without_history(tmp_path):
+def test_nyse_calendar_skips_thanksgiving():
+    assert fund_flows.nyse_sessions_ending("2026-11-27", 3) == ["2026-11-24", "2026-11-25", "2026-11-27"]
+    assert fund_flows.nyse_sessions_ending("2026-11-30", 3) == ["2026-11-25", "2026-11-27", "2026-11-30"]
+    assert fund_flows.nyse_sessions_ending("2027-01-04", 2) == ["2026-12-31", "2027-01-04"]
+
+
+@pytest.mark.parametrize(
+    "market_date,status",
+    [
+        ("2026-11-25", "ok"),  # one session after the Nov 24 orders
+        ("2026-11-27", "ok"),  # two sessions: Thanksgiving (Nov 26) is not a session
+        ("2026-11-30", "stale"),  # three sessions: Nov 25, 27 and 30
+    ],
+)
+def test_freshness_without_history_uses_the_nyse_calendar(tmp_path, market_date, status):
     flows_dir = tmp_path / "etf-fund-flows"
     flows_dir.mkdir()
     shutil.copy(FIXTURE, flows_dir / "etf_flows_latest.json")
 
-    assert fund_flows.evaluate(tmp_path, "2026-11-26", [])["status"] == "ok"
-    assert fund_flows.evaluate(tmp_path, "2026-11-30", [])["status"] == "stale"
+    assert fund_flows.evaluate(tmp_path, market_date, [])["status"] == status
+
+
+def test_history_that_stops_short_of_the_market_date_falls_back_to_the_calendar(tmp_path):
+    flows_dir = tmp_path / "etf-fund-flows"
+    flows_dir.mkdir()
+    shutil.copy(FIXTURE, flows_dir / "etf_flows_latest.json")
+
+    # History ends Nov 25, so it would wrongly make Nov 24 look two sessions before Nov 30.
+    assert fund_flows.evaluate(tmp_path, "2026-11-30", ["2026-11-23", "2026-11-24", "2026-11-25"])["status"] == "stale"
+
+
+@pytest.mark.parametrize("order_date", ["2026-11-26", "2026-11-22", "2026-11-00", "2026-11-24T00:00", None])
+def test_order_date_must_be_a_real_nyse_session(order_date):
+    sessions = fund_flows.nyse_sessions_ending("2026-11-27", 3)
+    assert fund_flows.is_fresh_edition(order_date, "2026-11-27", sessions) is False
 
 
 def test_load_edition_uses_newest_daily_file_on_or_before_market_date(tmp_path):
@@ -224,7 +253,7 @@ def test_combine_wires_fund_flows_into_market_pulse_input(tmp_path, market_date,
         assert module["data"]["relevance"]["lead"]["kind"] == "group"
     else:
         assert "data" not in module
-        assert "more than 2 sessions" in module["reason"]
+        assert "not one of the 3 NYSE sessions" in module["reason"]
     fund_flow_errors = [
         e for e in validate_market_pulse_input.collect_schema_errors(pulse_input) if "fund_flows" in e
     ] + validate_market_pulse_input.collect_fund_flow_errors(pulse_input)
@@ -307,6 +336,7 @@ def _write_previous_input(data_dir: Path, market_date: str, status: str, as_of: 
         ("2026-11-24", "included", "2026-11-24", "ok"),  # a new edition since
         ("2026-11-24", "omitted_low_relevance", "2026-11-25", "ok"),  # not reported last time
         ("2026-11-25", "included", "2026-11-25", "ok"),  # a rerun for the same market date
+        ("2026-11-00", "included", "2026-11-25", "ok"),  # a malformed previous date is ignored
     ],
 )
 def test_edition_already_reported_is_not_repeated(tmp_path, previous_date, previous_status, previous_as_of, status):
@@ -340,3 +370,39 @@ def test_combine_reads_previous_input_before_overwriting_it(tmp_path):
 
     assert module["status"] == "omitted_low_relevance"
     assert module["reason"].startswith("edition already reported")
+
+
+def test_rerun_after_a_suppressed_day_stays_suppressed(tmp_path):
+    """Nov 25 includes the edition, Nov 27 suppresses it, and a Nov 27 rerun (whose previous
+    input is the suppressed one) must still suppress it."""
+    _write_market_history(tmp_path, SESSIONS)
+    flows_dir = tmp_path / "etf-fund-flows"
+    flows_dir.mkdir()
+    shutil.copy(FIXTURE, flows_dir / "etf_flows_latest.json")
+    out_dir = tmp_path / "dailycombined"
+    out_dir.mkdir()
+
+    statuses = []
+    for market_date in ("2026-11-25", "2026-11-27", "2026-11-27"):
+        _write_breadth(tmp_path, market_date)
+        combined = combine_daily_snapshots.combine_snapshots(tmp_path)
+        combine_daily_snapshots.write_combined_outputs(combined, out_dir)
+        module = json.loads((out_dir / "market_pulse_input.json").read_text())["optional_context"]["fund_flows"]
+        statuses.append(module["status"])
+        assert module["last_reported"] == {"as_of": "2026-11-25", "market_date": "2026-11-25"}
+
+    assert statuses == ["included", "omitted_low_relevance", "omitted_low_relevance"]
+
+
+def test_last_reported_survives_a_missing_edition(tmp_path):
+    (tmp_path / "dailycombined").mkdir()
+    (tmp_path / "dailycombined" / "market_pulse_input.json").write_text(json.dumps({
+        "metadata": {"market_date": "2026-11-27"},
+        "optional_context": {"fund_flows": {"status": "omitted_low_relevance",
+                                            "last_reported": {"as_of": "2026-11-25", "market_date": "2026-11-25"}}},
+    }))
+
+    result = fund_flows.evaluate(tmp_path, "2026-11-30", [])
+
+    assert result["status"] == "missing"
+    assert result["last_reported"] == {"as_of": "2026-11-25", "market_date": "2026-11-25"}

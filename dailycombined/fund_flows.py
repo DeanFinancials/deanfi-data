@@ -105,29 +105,51 @@ def _read_json(path: Path) -> Optional[Dict[str, Any]]:
     return payload if isinstance(payload, dict) else None
 
 
-def recent_sessions_fallback(market_date: str, count: int) -> List[str]:
-    """Weekdays ending at market_date, for when no trading-day history is available."""
+# NYSE full-day closures (checked against pandas_market_calendars). Used only when the ^GSPC
+# trading-day history does not reach the market date. Add the next year before it runs out.
+NYSE_HOLIDAYS = frozenset({
+    '2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03',
+    '2026-09-07', '2026-11-26', '2026-12-25',
+    '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05',
+    '2027-09-06', '2027-11-25', '2027-12-24',
+})
+
+
+def iso_date(value: Any) -> Optional[str]:
+    """The value if it is a real YYYY-MM-DD date (so '2026-11-00' is rejected), else None."""
+    if not isinstance(value, str) or len(value) != 10 or value[4] != '-' or value[7] != '-':
+        return None
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return None
+
+
+def nyse_sessions_ending(market_date: str, count: int) -> List[str]:
+    """The last ``count`` NYSE sessions on or before market_date, from NYSE_HOLIDAYS."""
     out: List[str] = []
     day = date.fromisoformat(market_date)
     while len(out) < count:
-        if day.weekday() < 5:
+        if day.weekday() < 5 and day.isoformat() not in NYSE_HOLIDAYS:
             out.append(day.isoformat())
         day -= timedelta(days=1)
     return sorted(out)
 
 
 def is_fresh_edition(order_date: Optional[str], market_date: Optional[str], sessions: Iterable[str]) -> bool:
-    """True when order_date is the market date or one of the allowed earlier sessions.
+    """True when order_date is the market date or one of the allowed earlier NYSE sessions.
 
-    ``sessions`` are the NYSE sessions ending at market_date (oldest first), at least
-    ``max_order_lag_sessions + 1`` of them.
+    ``sessions`` are the NYSE sessions ending at market_date, at least
+    ``max_order_lag_sessions + 1`` of them. order_date must be one of them, so a holiday or a
+    malformed date is never fresh.
     """
     if not market_date:
         return True
-    if not isinstance(order_date, str) or order_date > market_date:
+    order_date = iso_date(order_date)
+    if order_date is None or order_date > market_date:
         return False
     window = sorted(sessions)[-(FUND_FLOW_THRESHOLDS['max_order_lag_sessions'] + 1):]
-    return bool(window) and order_date >= window[0]
+    return order_date in window
 
 
 def _window(win: Any, keys: Iterable[str] = ('flow_usd', 'flow_pct')) -> Optional[Dict[str, Any]]:
@@ -376,21 +398,27 @@ def build_fund_flows_block(edition: Dict[str, Any], source_path: str) -> Dict[st
     return block
 
 
-def reported_before(data_dir: Path, market_date: Optional[str], as_of: Optional[str]) -> Optional[str]:
-    """Market date of the previous Market Pulse input that already included this edition.
+def previous_last_reported(data_dir: Path) -> Optional[Dict[str, str]]:
+    """The edition the last Market Pulse input says was last reported, and on which market date.
 
     Reads the committed ``dailycombined/market_pulse_input.json`` (the last run's output, read
-    before this run overwrites it). ETFIQ can skip or lag editions, so without this check
-    consecutive articles would repeat the same flows.
+    before this run overwrites it). An included block reports its own ``as_of``; an omitted one
+    carries ``last_reported`` forward, so a rerun after a suppressed day still knows the edition
+    was reported. ETFIQ can skip or lag editions, so without this consecutive articles would
+    repeat the same flows.
     """
     previous = _read_json(data_dir / PREVIOUS_INPUT)
-    if not previous or not market_date or not as_of:
+    if not previous:
         return None
     module = _dict(_dict(previous.get('optional_context')).get('fund_flows'))
-    previous_date = _dict(previous.get('metadata')).get('market_date')
-    if module.get('status') != 'included' or not isinstance(previous_date, str) or previous_date >= market_date:
-        return None
-    return previous_date if _dict(module.get('data')).get('as_of') == as_of else None
+    if module.get('status') == 'included':
+        as_of = iso_date(_dict(module.get('data')).get('as_of'))
+        market_date = iso_date(_dict(previous.get('metadata')).get('market_date'))
+        if as_of and market_date:
+            return {'as_of': as_of, 'market_date': market_date}
+    carried = _dict(module.get('last_reported'))
+    as_of, market_date = iso_date(carried.get('as_of')), iso_date(carried.get('market_date'))
+    return {'as_of': as_of, 'market_date': market_date} if as_of and market_date else None
 
 
 def evaluate(data_dir: Path, market_date: Optional[str], sessions: List[str]) -> Dict[str, Any]:
@@ -401,24 +429,32 @@ def evaluate(data_dir: Path, market_date: Optional[str], sessions: List[str]) ->
     edition, source_path = load_edition(data_dir, market_date)
     if not edition or source_path is None:
         return {'status': 'missing', 'reason': 'No ETFIQ fund flow edition on or before the market date',
-                'block': None, 'source': f'{ETF_FLOWS_DIR}/{LATEST_FILE}', 'last_updated': None}
+                'block': None, 'source': f'{ETF_FLOWS_DIR}/{LATEST_FILE}', 'last_updated': None,
+                'last_reported': previous_last_reported(data_dir)}
 
     block = build_fund_flows_block(edition, source_path)
     last_updated = _dict(edition.get('meta')).get('generated_at')
     lag = FUND_FLOW_THRESHOLDS['max_order_lag_sessions']
-    if market_date and len(sessions) < lag + 1:
-        sessions = recent_sessions_fallback(market_date, lag + 1)
+    market_date = iso_date(market_date) if market_date else None
+    if market_date and (len(sessions) < lag + 1 or sorted(sessions)[-1] != market_date):
+        sessions = nyse_sessions_ending(market_date, lag + 1)
+    last_reported = previous_last_reported(data_dir)
+    as_of = iso_date(block['as_of'])
     if not is_fresh_edition(block['order_date'], market_date, sessions):
         status = 'stale'
         reason = (f"ETFIQ edition {block['as_of']} holds orders of {block['order_date']}, "
-                  f"more than {lag} sessions before the market date {market_date}")
-    elif (previous_date := reported_before(data_dir, market_date, block['as_of'])):
+                  f"not one of the {lag + 1} NYSE sessions ending on the market date {market_date}")
+    elif last_reported and market_date and last_reported['as_of'] == as_of and last_reported['market_date'] < market_date:
         status = 'low_relevance'
-        reason = f"edition already reported: ETFIQ edition {block['as_of']} was in the {previous_date} Market Pulse input"
+        reason = (f"edition already reported: ETFIQ edition {as_of} was in the "
+                  f"{last_reported['market_date']} Market Pulse input")
     elif not block['relevance']['newsworthy']:
         status = 'low_relevance'
         reason = 'No fund flow threshold met (see dailycombined/fund_flows.py FUND_FLOW_THRESHOLDS)'
     else:
         status = 'ok'
         reason = None
-    return {'status': status, 'reason': reason, 'block': block, 'source': source_path, 'last_updated': last_updated}
+    if status == 'ok' and as_of and market_date:
+        last_reported = {'as_of': as_of, 'market_date': market_date}
+    return {'status': status, 'reason': reason, 'block': block, 'source': source_path,
+            'last_updated': last_updated, 'last_reported': last_reported}

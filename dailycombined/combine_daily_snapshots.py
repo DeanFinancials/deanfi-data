@@ -376,7 +376,7 @@ def build_optional_context(combined: Dict[str, Any]) -> Dict[str, Any]:
             status = 'omitted_empty'
 
         payload: Dict[str, Any] = {'status': status}
-        for key in ['reason', 'source', 'last_updated', 'record_count']:
+        for key in ['reason', 'source', 'last_updated', 'record_count', 'last_reported']:
             if key in block:
                 payload[key] = block[key]
         if status == 'included':
@@ -1134,6 +1134,10 @@ def combine_snapshots(data_dir: Path) -> Dict[str, Any]:
         last_updated=flow_result['last_updated'],
         record_count=len(flow_result['block']['relevance']['triggers']) if flow_result['block'] else None,
     )
+    if flow_result.get('last_reported'):
+        # Carried forward even when the block is omitted, so a rerun after a suppressed day
+        # still knows which edition the last article reported.
+        combined['metadata']['blocks']['fund_flows']['last_reported'] = flow_result['last_reported']
 
     options_whales = load_json_file(data_dir / 'options-whales' / 'options_whale_summary.json')
     if options_whales:
