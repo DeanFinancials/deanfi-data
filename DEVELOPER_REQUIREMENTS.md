@@ -115,27 +115,39 @@ All JSON files follow a consistent structure:
 ### sync-to-r2.yml
 
 **Trigger**: On push to `main` when `*.json` files change (no schedule; `combine-daily-snapshots.yml` uploads its own outputs); manual dispatch  
-**Purpose**: Mirror the push (`before..sha`, `git diff --no-renames`) to R2: upload added/changed JSON and delete the keys of deleted JSON. Only paths deleted in git are deleted  
-**Exclusions**: `cache/` and any path containing `/tests/`; protected keys (see below) are never deleted. Rules: `scripts/r2_mirror.py filter`  
-**Delete guard**: more than `MAX_DELETES` (200) deletions in one push fails the job without deleting. Re-run by hand with `replay_from_sha=<push before SHA>` and `allow_large_delete=true`  
-**Manual dispatch without inputs**: uploads every tracked JSON file; deletes nothing  
-**Not found**: wrangler 4 treats a 404 on delete as success, so any non-zero exit counts as a failure and fails the job  
+**Runs**: `scripts/r2_mirror.py sync` — upload the push's added/changed JSON, then delete the keys of JSON deleted in it (`git diff -z --no-renames`, paths verbatim)  
+**Upload exclusions**: `cache/`, any path containing `/tests/`, and combine's outputs (`dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json`, `dailycombined/archive/`)  
+**Deletes only when**: every planned upload succeeded; the push's before SHA was verified (else upload-only with a warning); the key passes `guarded_delete` (below); the push deletes at most 200 keys  
+**Manual dispatch**: no inputs uploads every tracked JSON file and deletes nothing. `replay_from_sha` (full SHA, `main` only) replays one push; `allow_large_delete` lifts the 200 cap  
 **Concurrency**: Single sync at a time (`r2-sync` group, shared with `r2-reconcile.yml`)
 
 ### r2-reconcile.yml
 
 **Trigger**: Manual dispatch on `main` only. Inputs: `apply` (default false = dry run), `confirm_large_delete` (needed to delete more than 500)  
-**Purpose**: List the bucket (`GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects`, `per_page=1000`, following `result_info.cursor` while `is_truncated`) and delete orphans  
-**Orphan**: a `.json` key whose first segment is a top-level directory tracked here (or a top-level `.json` key), not in the repo's desired set (tracked JSON minus exclusions), and not protected. Excluded files (e.g. test fixtures) left in R2 are orphans  
-**Report only**: unowned keys (outside repo-owned prefixes), protected keys, non-JSON keys, and repo JSON missing from R2  
+**Plan** (`r2_mirror.py plan`): list the bucket (`GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects`, `per_page=1000`, following `result_info.cursor` while `is_truncated`) and record the planned `main` SHA  
+**Orphan**: a `.json` key under `OWNED_PREFIXES`/`RETIRED_PREFIXES` or in `OWNED_ROOT_KEYS`, not tracked in the repo, not protected, passing the safe-key allowlist  
+**Report only**: unowned keys, protected keys, "excluded but present" (tracked but not mirrored, e.g. test fixtures), allowlist refusals, non-JSON keys, and repo JSON missing from R2  
+**Apply** (`r2_mirror.py apply`): aborts if `origin/main` moved since the plan, then `guarded_delete`  
 **Output**: job summary plus the `r2-reconcile-plan` artifact (`orphans.txt`, `report.json`, `summary.md`)
 
-### Protected R2 keys (other writers)
+### Delete guards (`guarded_delete` in `scripts/r2_mirror.py`)
 
-Listed in `PROTECTED_PREFIXES` in `scripts/r2_mirror.py`; neither workflow deletes them:
-- `marketpulse/` — deanfi-website `market-pulse-daily.yml` and `market-pulse-card-upload.yml` write `marketpulse/cards/<date>.png`
-- `defaults/` — deanfi-website default images
-- `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json`, `dailycombined/archive/` — `combine-daily-snapshots.yml`
+The only code path that deletes, used by both workflows. A key is deleted only if it:
+- matches the safe-key allowlist: `/`-separated segments of `[A-Za-z0-9_-]` with single dots inside; no empty, `.` or `..` segment, whitespace, `%`, `?` or `#` (wrangler puts keys into the API URL unencoded);
+- ends in `.json`, is under a deanfi-data owned prefix and is not protected;
+- is not tracked in `origin/main`, fetched immediately before deleting (kept keys are logged);
+- is within the run's cap (200 for sync, 500 for reconcile) unless the dispatch input allows more.
+
+wrangler 4 treats a 404 on delete as success, so any non-zero exit is a real failure and fails the job.
+
+### Owned and protected R2 prefixes
+
+Both lists live in `scripts/r2_mirror.py`:
+- `OWNED_PREFIXES` / `OWNED_ROOT_KEYS`: the top-level data directories and root JSON files of this repo. **Adding a data directory**: add it to `OWNED_PREFIXES` (a test fails until you do). **Removing one**: move it to `RETIRED_PREFIXES` so reconcile can still clean its keys.
+- `PROTECTED_PREFIXES` (never uploaded over or deleted by the mirror):
+  - `marketpulse/` — deanfi-website `market-pulse-daily.yml` and `market-pulse-card-upload.yml` write `marketpulse/cards/<date>.png`
+  - `defaults/` — deanfi-website default images
+  - `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json`, `dailycombined/archive/` — `combine-daily-snapshots.yml`
 
 deanfi-collectors writes to R2 only by pushing to this repo. Add any new external writer's prefix to `PROTECTED_PREFIXES`.
 

@@ -1,13 +1,17 @@
 name: Sync to Cloudflare R2
 
-# Mirrors this repo's JSON to R2. On push it uploads the JSON files added or changed
-# across the whole push and deletes the keys of JSON files deleted in that push
-# (renames count as delete + add). Only paths deleted in git are ever deleted.
-#
-# Mirror rules live in scripts/r2_mirror.py (`filter`): cache/ and test fixtures
-# (any path containing /tests/) are never mirrored, and keys other writers own
-# (marketpulse/, defaults/, combine's dailycombined outputs and archive) are never
-# deleted. r2-reconcile.yml cleans up orphans left by earlier pushes.
+# Mirrors this repo's JSON to R2 with `scripts/r2_mirror.py sync`. On push it uploads
+# the JSON files added or changed across the whole push and deletes the keys of JSON
+# files deleted in that push (renames count as delete + add, git output is read
+# NUL-delimited). Only paths deleted in git are ever deleted, and only when:
+#   - every planned upload succeeded;
+#   - the push's before SHA was verified (otherwise it uploads only and warns);
+#   - the key passes the safe-key allowlist, is under a deanfi-data owned prefix
+#     and is not protected (marketpulse/, defaults/, combine's dailycombined outputs);
+#   - the key is not tracked in origin/main, re-fetched just before deleting;
+#   - the push deletes at most 200 keys (else replay by hand with allow_large_delete).
+# cache/, test fixtures (any path containing /tests/) and combine's own outputs are
+# never uploaded. r2-reconcile.yml cleans up orphans left by earlier pushes.
 #
 # No schedule trigger: combine-daily-snapshots.yml uploads its own outputs to R2
 # (market_pulse_input.json only after validation). A cron here only re-uploaded
@@ -23,19 +27,18 @@ on:
   workflow_dispatch:
     inputs:
       replay_from_sha:
-        description: "Optional commit SHA. Set it to replay one push (uploads and deletions from this SHA to main) instead of uploading every JSON file."
+        description: "Optional full commit SHA (main only). Replays one push: uploads and deletions from this SHA to main, instead of uploading every JSON file."
         required: false
         default: ''
         type: string
       allow_large_delete:
-        description: "Allow deleting more than MAX_DELETES keys in this run"
+        description: "Allow deleting more than 200 keys in this run"
         required: false
         default: false
         type: boolean
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  MAX_DELETES: "200"
 
 permissions:
   contents: read
@@ -55,170 +58,39 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
-          fetch-depth: 2  # HEAD^ fallback; the push's before SHA is fetched on demand below
-      
-      - name: Detect changed and deleted JSON files
-        id: changes
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PUSH_BEFORE: ${{ github.event.before }}
-          REPLAY_FROM_SHA: ${{ inputs.replay_from_sha }}
-          AFTER: ${{ github.sha }}
-        run: |
-          : > upload_files.txt
-          : > delete_files.txt
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -z "$REPLAY_FROM_SHA" ]; then
-            # Manual trigger: upload every tracked JSON file; delete nothing
-            echo "Manual trigger - uploading all tracked JSON files (cache/ and tests/ excluded)"
-            git ls-files '*.json' | python3 scripts/r2_mirror.py filter > upload_files.txt
-          else
-            # Diff the whole push (before..after), not just the last commit, so
-            # multi-commit pushes don't skip files. On push, fall back to HEAD^..HEAD
-            # when the before SHA is missing, all zeros (new branch) or unreachable
-            # (force push). Only the before commit is fetched (depth 1): a tree diff
-            # needs no history, and the full data-repo history is several GB.
-            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-              if ! echo "$REPLAY_FROM_SHA" | grep -qE '^[0-9a-f]{40}$'; then
-                echo "::error::replay_from_sha must be a full 40-character commit SHA"
-                exit 1
-              fi
-              BEFORE="$REPLAY_FROM_SHA"
-            else
-              BEFORE="$PUSH_BEFORE"
-            fi
-            if [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' \
-              && { git cat-file -e "${BEFORE}^{commit}" 2>/dev/null \
-                   || git fetch --no-tags --depth=1 origin "$BEFORE"; } \
-              && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
-              echo "Diffing range $BEFORE..$AFTER"
-              RANGE="$BEFORE $AFTER"
-            elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-              echo "::error::Could not fetch replay_from_sha $BEFORE"
-              exit 1
-            else
-              echo "Push before SHA unavailable ('$BEFORE') - diffing HEAD^..HEAD"
-              RANGE="HEAD^ HEAD"
-            fi
-            # --no-renames: a rename is a delete of the old path plus an add of the new one
-            git diff --name-only --no-renames --diff-filter=d $RANGE | python3 scripts/r2_mirror.py filter > upload_files.txt
-            git diff --name-only --no-renames --diff-filter=D $RANGE | python3 scripts/r2_mirror.py filter --deletions > delete_files.txt
-          fi
+          fetch-depth: 2  # HEAD^ fallback; the before SHA and main are fetched on demand
 
-          UPLOAD_COUNT=$(wc -l < upload_files.txt)
-          DELETE_COUNT=$(wc -l < delete_files.txt)
-          echo "upload_count=$UPLOAD_COUNT" >> "$GITHUB_OUTPUT"
-          echo "delete_count=$DELETE_COUNT" >> "$GITHUB_OUTPUT"
-          echo "Files to upload ($UPLOAD_COUNT):"
-          cat upload_files.txt
-          echo "Keys to delete ($DELETE_COUNT):"
-          cat delete_files.txt
-      
       - name: Setup Node.js
-        if: steps.changes.outputs.upload_count > 0 || steps.changes.outputs.delete_count > 0
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
         with:
           node-version: '24'
-      
+
       - name: Install Wrangler
-        if: steps.changes.outputs.upload_count > 0 || steps.changes.outputs.delete_count > 0
         run: npm install -g wrangler@4
-      
-      - name: Upload changed files to R2
-        if: steps.changes.outputs.upload_count > 0
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-        run: |
-          echo "🚀 Starting R2 sync for ${{ steps.changes.outputs.upload_count }} file(s) to bucket: $R2_BUCKET_NAME..."
-          
-          UPLOAD_COUNT=0
-          FAIL_COUNT=0
-          
-          while IFS= read -r file; do
-            if [ -f "$file" ]; then
-              echo "📤 Uploading: $file"
-              
-              # Upload to R2 maintaining directory structure
-              if wrangler r2 object put "$R2_BUCKET_NAME/$file" --file="$file" --remote; then
-                echo "✅ Successfully uploaded: $file"
-                UPLOAD_COUNT=$((UPLOAD_COUNT + 1))
-              else
-                echo "❌ Failed to upload: $file"
-                FAIL_COUNT=$((FAIL_COUNT + 1))
-              fi
-            else
-              echo "⚠️  File not found (may have been deleted): $file"
-            fi
-          done < upload_files.txt
-          
-          echo ""
-          echo "📊 Upload Summary:"
-          echo "   Total files: ${{ steps.changes.outputs.upload_count }}"
-          echo "   Successful: $UPLOAD_COUNT"
-          echo "   Failed: $FAIL_COUNT"
-          
-          if [ $FAIL_COUNT -gt 0 ]; then
-            echo "⚠️  Some uploads failed - check logs above"
-            exit 1
-          else
-            echo "✅ All files synced successfully to R2!"
-          fi
 
-      - name: Delete removed files from R2
-        if: steps.changes.outputs.delete_count > 0
+      - name: Sync changed and deleted JSON to R2
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-          DELETE_COUNT: ${{ steps.changes.outputs.delete_count }}
-          ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
+          EVENT_NAME: ${{ github.event_name }}
+          GIT_REF: ${{ github.ref }}
           PUSH_BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          REPLAY_FROM_SHA: ${{ inputs.replay_from_sha }}
+          ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
         run: |
-          # Guard: a bad push must not be able to wipe R2.
-          if [ "$DELETE_COUNT" -gt "$MAX_DELETES" ] && [ "$ALLOW_LARGE_DELETE" != "true" ]; then
-            {
-              echo "## ❌ R2 deletions refused"
-              echo ""
-              echo "This push deletes $DELETE_COUNT JSON keys, more than MAX_DELETES=$MAX_DELETES. Nothing was deleted."
-              echo "If the deletions are intended, run this workflow manually with replay_from_sha=\`$PUSH_BEFORE\` and allow_large_delete=true,"
-              echo "or run r2-reconcile.yml (dry run first)."
-            } | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-
-          # wrangler 4 treats a 404 from the delete API as success (prints
-          # "Delete complete." and exits 0), so an already-missing key passes and
-          # any non-zero exit is a real failure.
-          DELETED=0
-          FAIL_COUNT=0
-          while IFS= read -r key; do
-            [ -n "$key" ] || continue
-            if wrangler r2 object delete "$R2_BUCKET_NAME/$key" --remote; then
-              echo "🗑️  Deleted (or already absent): $key"
-              DELETED=$((DELETED + 1))
-            else
-              echo "❌ Failed to delete: $key"
-              FAIL_COUNT=$((FAIL_COUNT + 1))
-            fi
-          done < delete_files.txt
-
-          echo "📊 Delete Summary: $DELETED deleted, $FAIL_COUNT failed (of $DELETE_COUNT)"
-          if [ $FAIL_COUNT -gt 0 ]; then
-            exit 1
-          fi
-      
-      - name: No changes detected
-        if: steps.changes.outputs.upload_count == 0 && steps.changes.outputs.delete_count == 0
-        run: |
-          echo "ℹ️  No mirrored JSON files changed or deleted (cache/ and tests/ are excluded) - skipping R2 sync"
+          set -euo pipefail
+          python3 scripts/r2_mirror.py sync \
+            --event "$EVENT_NAME" --ref "$GIT_REF" \
+            --before "$PUSH_BEFORE" --after "$AFTER" \
+            --replay-from "$REPLAY_FROM_SHA" --allow-large-delete "${ALLOW_LARGE_DELETE:-false}"
 
       - name: Sync failure summary
         if: failure()
         run: |
           echo "## ❌ R2 Sync Failed" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The R2 sync failed. R2 may not match GitHub on r2.deanfi.com until it is re-run." >> $GITHUB_STEP_SUMMARY
+          echo "R2 may not match GitHub on r2.deanfi.com until this is re-run. A failed upload means no deletions were attempted." >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Possible causes: expired Cloudflare API token, Wrangler version issue, R2 quota, or the deletion guard." >> $GITHUB_STEP_SUMMARY
-          echo "Check the upload and delete steps above for details." >> $GITHUB_STEP_SUMMARY
+          echo "Possible causes: expired Cloudflare API token, Wrangler version issue, R2 quota, or a delete guard (see the sync step log)." >> $GITHUB_STEP_SUMMARY

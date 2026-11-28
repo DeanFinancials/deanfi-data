@@ -1,10 +1,13 @@
 name: R2 Reconcile
 
-# Finds and (with apply=true) deletes orphaned JSON in the R2 bucket: keys under a
-# top-level directory tracked in this repo (or at the bucket root) that end in .json,
-# are no longer in the repo, and are not owned by another writer. Rules and the
-# protected prefixes live in scripts/r2_mirror.py. Non-JSON keys and keys outside
-# repo-owned prefixes are never deleted; the latter are reported as "unowned".
+# Finds and (with apply=true) deletes orphaned JSON in the R2 bucket: .json keys under
+# a prefix deanfi-data owns (OWNED_PREFIXES / OWNED_ROOT_KEYS in scripts/r2_mirror.py)
+# that are not tracked in the repo and not protected. Non-JSON keys are never deleted;
+# keys outside the owned list are reported as "unowned"; tracked files excluded from
+# the mirror (test fixtures) are reported as "excluded but present".
+#
+# Apply re-fetches origin/main, aborts if main moved since the plan, and keeps any
+# key tracked there (scripts/r2_mirror.py guarded_delete, shared with sync-to-r2.yml).
 #
 # Lists the bucket with the Cloudflare API
 # (GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects, cursor paginated),
@@ -20,14 +23,13 @@ on:
         default: false
         type: boolean
       confirm_large_delete:
-        description: "Allow apply to delete more than MAX_DELETES orphans"
+        description: "Allow apply to delete more than 500 orphans"
         required: false
         default: false
         type: boolean
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  MAX_DELETES: "500"
 
 permissions:
   contents: read
@@ -60,6 +62,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
         run: |
+          set -euo pipefail
           python3 scripts/r2_mirror.py plan --out r2-reconcile-plan
           cat r2-reconcile-plan/summary.md >> "$GITHUB_STEP_SUMMARY"
           echo "orphan_count=$(wc -l < r2-reconcile-plan/orphans.txt)" >> "$GITHUB_OUTPUT"
@@ -88,31 +91,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-          ORPHAN_COUNT: ${{ steps.plan.outputs.orphan_count }}
           CONFIRM_LARGE_DELETE: ${{ inputs.confirm_large_delete }}
         run: |
-          if [ "$ORPHAN_COUNT" -gt "$MAX_DELETES" ] && [ "$CONFIRM_LARGE_DELETE" != "true" ]; then
-            echo "::error::$ORPHAN_COUNT orphans exceed MAX_DELETES=$MAX_DELETES. Review the plan, then re-run with confirm_large_delete=true. Nothing was deleted."
-            exit 1
-          fi
-          # wrangler 4 treats a 404 from the delete API as success (exit 0), so any
-          # non-zero exit is a real failure.
-          DELETED=0
-          FAIL_COUNT=0
-          while IFS= read -r key; do
-            [ -n "$key" ] || continue
-            if wrangler r2 object delete "$R2_BUCKET_NAME/$key" --remote; then
-              DELETED=$((DELETED + 1))
-            else
-              echo "❌ Failed to delete: $key"
-              FAIL_COUNT=$((FAIL_COUNT + 1))
-            fi
-          done < r2-reconcile-plan/orphans.txt
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "**Applied:** deleted $DELETED orphan(s), $FAIL_COUNT failed." | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ $FAIL_COUNT -gt 0 ]; then
-            exit 1
-          fi
+          set -euo pipefail
+          python3 scripts/r2_mirror.py apply --plan r2-reconcile-plan --confirm-large-delete "$CONFIRM_LARGE_DELETE"
 
       - name: Dry run note
         if: ${{ !inputs.apply }}

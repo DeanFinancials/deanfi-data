@@ -15,6 +15,7 @@ import r2_mirror  # noqa: E402
 
 TRACKED = [
     "metadata.json",
+    "data_freshness.json",
     "daily-news/top_news.json",
     "daily-news/README.md",
     "dailycombined/market_snapshot.json",
@@ -50,22 +51,58 @@ def keys(entries):
     return [e["key"] for e in entries]
 
 
-def test_filter_excludes_cache_tests_and_non_json():
-    paths = [
-        "daily-news/top_news.json\n",
-        "cache/prices.json\n",
-        "dailycombined/tests/fixtures/sample.json\n",
-        "tests/x.json\n",
-        "dailycombined/README.md\n",
-        "metadata.json\n",
-    ]
-    assert r2_mirror.filter_paths(paths) == ["daily-news/top_news.json", "metadata.json"]
+def test_upload_rules_exclude_cache_tests_combine_outputs_and_non_json():
+    assert r2_mirror.is_upload_path("daily-news/top_news.json")
+    assert r2_mirror.is_upload_path("metadata.json")
+    for path in [
+        "cache/prices.json",
+        "dailycombined/tests/fixtures/sample.json",
+        "tests/x.json",
+        "dailycombined/README.md",
+        "dailycombined/market_snapshot.json",
+        "dailycombined/market_pulse_input.json",
+        "dailycombined/archive/2026-11-27/market_pulse_input.json",
+    ]:
+        assert not r2_mirror.is_upload_path(path), path
+    # The schema is repo data, not a combine output, so it still mirrors.
+    assert r2_mirror.is_upload_path("dailycombined/market_pulse_input.schema.json")
 
 
-def test_filter_deletions_drops_protected_keys():
-    paths = ["dailycombined/market_pulse_input.json", "daily-news/old.json"]
-    assert r2_mirror.filter_paths(paths, deletions=True) == ["daily-news/old.json"]
-    assert r2_mirror.filter_paths(paths) == paths
+@pytest.mark.parametrize("key", [
+    "daily-news/top_news.json", "metadata.json", "etf-fund-flows/a_b-c.v2.json",
+])
+def test_safe_keys(key):
+    assert r2_mirror.is_safe_key(key)
+
+
+@pytest.mark.parametrize("key", [
+    " metadata.json", "metadata.json ", "daily-news/./x.json", "daily-news/../metadata.json",
+    "daily-news//x.json", "/daily-news/x.json", "daily-news/x.json/", ".hidden.json",
+    "daily-news/x..json", "daily-news/a%2Fb.json", "daily-news/a?.json", "daily-news/a#.json",
+    "daily-news/a b.json", "daily-news/a\nb.json", "daily-news/\u00e9.json", "",
+])
+def test_unsafe_keys(key):
+    assert not r2_mirror.is_safe_key(key)
+    assert r2_mirror.delete_refusal(key)
+
+
+def test_delete_refusal_requires_owned_unprotected_json():
+    assert r2_mirror.delete_refusal("daily-news/old.json") is None
+    assert r2_mirror.delete_refusal("metadata.json") is None
+    assert "owned" in r2_mirror.delete_refusal("stray.json")
+    assert "owned" in r2_mirror.delete_refusal("other-system/x.json")
+    assert "json" in r2_mirror.delete_refusal("daily-news/image.png")
+    for key in ["dailycombined/market_snapshot.json", "dailycombined/market_pulse_input.json",
+                "dailycombined/archive/2026-11-27/market_pulse_input.json", "marketpulse/x.json", "defaults/x.json"]:
+        assert "protected" in r2_mirror.delete_refusal(key), key
+
+
+def test_owned_prefixes_cover_every_tracked_data_directory():
+    tracked = r2_mirror.nul_split(r2_mirror.git(REPO_ROOT, "ls-files", "-z", "--", "*.json"))
+    dirs = {p.split("/", 1)[0] + "/" for p in tracked if "/" in p and r2_mirror.is_upload_path(p)}
+    roots = {p for p in tracked if "/" not in p}
+    assert dirs <= set(r2_mirror.OWNED_PREFIXES), dirs - set(r2_mirror.OWNED_PREFIXES)
+    assert roots <= set(r2_mirror.OWNED_ROOT_KEYS)
 
 
 def test_listing_follows_cursor_until_not_truncated():
@@ -98,11 +135,12 @@ def test_protected_prefixes_are_never_orphans():
     result = plan([
         "dailycombined/archive/2026-11-27/market_pulse_input.json",
         "dailycombined/market_pulse_input.json",
+        "dailycombined/market_snapshot.json",
         "marketpulse/cards/2026-11-27.json",
         "defaults/x.json",
     ])
     assert result["orphans"] == []
-    assert len(result["protected"]) == 4
+    assert len(result["protected"]) == 5
 
 
 def test_non_json_keys_are_ignored():
@@ -111,24 +149,28 @@ def test_non_json_keys_are_ignored():
     assert result["non_json_owned_count"] == 2
 
 
-def test_excluded_fixtures_in_r2_count_as_orphans():
+def test_tracked_excluded_fixtures_are_reported_not_deleted():
     result = plan(["dailycombined/tests/fixtures/sample.json", "cache/x.json"])
-    assert keys(result["orphans"]) == ["dailycombined/tests/fixtures/sample.json"]
-    # cache/ is not a tracked directory, so it is unowned: reported, not deleted
+    assert result["orphans"] == []
+    assert keys(result["excluded_present"]) == ["dailycombined/tests/fixtures/sample.json"]
     assert keys(result["unowned"]) == ["cache/x.json"]
 
 
+def test_untracked_fixture_left_in_r2_is_an_orphan():
+    result = plan(["dailycombined/tests/fixtures/removed.json"])
+    assert keys(result["orphans"]) == ["dailycombined/tests/fixtures/removed.json"]
+
+
 def test_unowned_keys_are_reported_only():
-    result = plan(["other-system/data.json", "root-image.png", "stray.json"])
-    assert keys(result["unowned"]) == ["other-system/data.json", "root-image.png"]
-    # A top-level .json key is repo-owned; untracked, it is an orphan
-    assert keys(result["orphans"]) == ["stray.json"]
+    result = plan(["other-system/data.json", "root-image.png", "stray.json", "data_freshness.json", "old-root.json"])
+    assert keys(result["unowned"]) == ["old-root.json", "other-system/data.json", "root-image.png", "stray.json"]
+    assert result["orphans"] == []
 
 
 def test_keys_with_unusual_characters_are_not_deleted():
-    result = plan(["daily-news/bad name?.json"])
+    result = plan(["daily-news/bad name?.json", "daily-news/./x.json", "daily-news/../metadata2.json"])
     assert result["orphans"] == []
-    assert keys(result["unsafe_orphans"]) == ["daily-news/bad name?.json"]
+    assert len(result["unsafe_orphans"]) == 3
 
 
 def test_missing_desired_files_are_reported():
@@ -138,17 +180,30 @@ def test_missing_desired_files_are_reported():
 
 
 def test_run_plan_writes_outputs(tmp_path):
-    result = r2_mirror.run_plan(fake_pages(["daily-news/gone.json", "x/y.json"]), TRACKED, tmp_path)
-    assert (tmp_path / "orphans.txt").read_text() == "daily-news/gone.json\n"
-    assert json.loads((tmp_path / "report.json").read_text())["orphans"] == result["orphans"]
-    summary = (tmp_path / "summary.md").read_text()
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    for path in TRACKED:
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text("{}")
+    for args in (["init", "-q"], ["add", "-A"], ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]):
+        r2_mirror.git(repo, *args)
+    out = tmp_path / "plan"
+    result = r2_mirror.run_plan(fake_pages(["daily-news/gone.json", "x/y.json"]), repo, out)
+    assert (out / "orphans.txt").read_text() == "daily-news/gone.json\n"
+    report = json.loads((out / "report.json").read_text())
+    assert report["orphans"] == result["orphans"]
+    assert report["planned_main_sha"] == r2_mirror.git(repo, "rev-parse", "HEAD").decode().strip()
+    summary = (out / "summary.md").read_text()
     assert "Orphans to delete: 1" in summary
     assert "x/y.json" in summary
 
 
 def test_run_plan_refuses_empty_checkout(tmp_path):
+    r2_mirror.git(tmp_path, "init", "-q")
+    (tmp_path / "README.md").write_text("x")
+    r2_mirror.git(tmp_path, "add", "README.md")
     with pytest.raises(RuntimeError, match="empty checkout"):
-        r2_mirror.run_plan(fake_pages([]), ["README.md"], tmp_path)
+        r2_mirror.run_plan(fake_pages([]), tmp_path, tmp_path / "plan")
 
 
 def test_403_raises_list_permission_error(monkeypatch):

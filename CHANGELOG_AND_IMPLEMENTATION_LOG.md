@@ -101,15 +101,15 @@ The Market Pulse article gained earnings, economy, and SPY-close content that de
 ## [2026-11-28] - R2 Mirror Deletes Removed Files + Orphan Reconcile
 
 ### Changed
-- `sync-to-r2.yml` diffs with `--no-renames` and deletes the R2 keys of JSON files deleted in the push, capped at 200 per push unless a manual replay sets `allow_large_delete`. Test fixtures (`/tests/`) are no longer mirrored; manual sync-all uploads tracked JSON with the same exclusions.
+- `sync-to-r2.yml` now runs `scripts/r2_mirror.py sync`: it diffs with `-z --no-renames` and deletes the R2 keys of JSON files deleted in the push. Deletes need a verified before SHA and successful uploads, and are capped at 200 per push unless a manual replay on `main` sets `allow_large_delete`.
+- Test fixtures (`/tests/`) and combine's own outputs are no longer uploaded by the mirror.
 
 ### Added
-- `scripts/r2_mirror.py`: shared mirror filter, protected prefixes (`marketpulse/`, `defaults/`, combine's `dailycombined` outputs and archive) and the orphan plan.
-- `r2-reconcile.yml`: manual dry-run-first workflow that lists the bucket via the Cloudflare API and deletes orphaned JSON (cap 500 unless confirmed).
+- `scripts/r2_mirror.py`: owned and protected prefixes, the safe-key allowlist, and `guarded_delete`, which re-fetches `origin/main` and keeps any key tracked there.
+- `r2-reconcile.yml`: manual dry-run-first workflow that lists the bucket via the Cloudflare API and deletes orphaned JSON (cap 500 unless confirmed; aborts if `main` moved since the plan).
 
 ### Rationale
 The push sync skipped deletions and renames, so R2 kept serving JSON that no longer existed in the repo.
-
 ---
 
 ## [2025-12-08] - SP500 Growth Data Added
