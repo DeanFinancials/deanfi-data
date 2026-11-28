@@ -55,6 +55,8 @@ class Repos:
         self.work = tmp_path / "work"
         self.ci = tmp_path / "ci"
         _git(tmp_path, "init", "-q", "--bare", "-b", "main", str(self.origin))
+        # GitHub serves fetches of any reachable SHA; file:// needs this to match.
+        _git(self.origin, "config", "uploadpack.allowReachableSHA1InWant", "true")
         _git(tmp_path, "init", "-q", "-b", "main", str(self.work))
         _git(self.work, "remote", "add", "origin", self.url)
 
@@ -75,6 +77,14 @@ class Repos:
         _git(self.work, "commit", "-qm", "c", "--allow-empty")
         _git(self.work, "push", "-q", "origin", "HEAD:main")
         return _git(self.work, "rev-parse", "HEAD")
+
+    def actions_checkout(self, sha, dest):
+        """Like actions/checkout on push: depth-2 fetch of sha into refs/remotes/origin/main."""
+        _git(self.origin.parent, "init", "-q", str(dest))
+        _git(dest, "remote", "add", "origin", self.url)
+        _git(dest, "fetch", "-q", "--no-tags", "--prune", "--depth=2", "origin", f"+{sha}:refs/remotes/origin/main")
+        _git(dest, "checkout", "-q", "--detach", "refs/remotes/origin/main")
+        return dest
 
     def checkout(self, sha):
         """The CI checkout: a clone of origin at sha (like actions/checkout)."""
@@ -300,3 +310,86 @@ def test_reconcile_apply_keeps_keys_tracked_on_main(repos, tmp_path):
 
     assert r2_mirror.run_apply(ci, plan, client, log=lambda _: None) == 0
     assert client.deletes == ["daily-news/gone.json"]
+
+
+def test_restore_pushed_mid_batch_stops_further_deletes(repos):
+    c1 = repos.commit({**BASE, "daily-news/a.json": "{}", "daily-news/b.json": "{}"})
+    c2 = repos.commit(delete=["daily-news/a.json", "daily-news/b.json"])
+    ci = repos.checkout(c2)
+
+    class RestoresAfterFirstDelete(StubR2):
+        def delete(self, key):
+            ok = super().delete(key)
+            if len(self.deletes) == 1:
+                repos.commit(files={"daily-news/b.json": '{"restored": true}'})
+            return ok
+
+    client = RestoresAfterFirstDelete(ci, allowed_deletes={"daily-news/a.json"})
+    logs = []
+
+    assert sync(repos, client, logs, before=c1, after=c2) == 1
+    assert client.deletes == ["daily-news/a.json"]
+    assert any("during the delete batch" in line and "Re-run r2-reconcile.yml" in line for line in logs)
+
+
+def test_plan_and_guard_from_a_subdirectory_keep_tracked_root_files(repos, tmp_path):
+    c1 = repos.commit(BASE)
+    ci = repos.checkout(c1)
+    sub = ci / "dailycombined"
+
+    pages = [{"success": True, "result": [{"key": "metadata.json", "size": 1}, {"key": "daily-news/gone.json", "size": 1}]}]
+    result = r2_mirror.run_plan(lambda cursor: pages[0], sub, tmp_path / "plan")
+    assert [e["key"] for e in result["orphans"]] == ["daily-news/gone.json"]
+    assert result["in_sync_count"] == 1
+
+    client = StubR2(ci, allowed_deletes={"daily-news/gone.json"})
+    deleted = r2_mirror.guarded_delete(sub, ["metadata.json", "daily-news/gone.json"], client, cap=10, log=lambda _: None)
+    assert deleted.vetoed == ["metadata.json"]
+    assert client.deletes == ["daily-news/gone.json"]
+
+
+def test_cli_sync_from_a_subdirectory_uses_the_repo_root(repos, monkeypatch):
+    c1 = repos.commit(BASE)
+    c2 = repos.commit(files={"daily-news/new.json": "{}"}, delete=["daily-news/one.json"])
+    ci = repos.checkout(c2)
+    client = StubR2(ci, allowed_deletes={"daily-news/one.json"})
+    monkeypatch.setattr(r2_mirror, "WranglerClient", lambda bucket: client)
+    for name in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "R2_BUCKET_NAME"):
+        monkeypatch.setenv(name, "x")
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.chdir(ci / "dailycombined")
+
+    assert r2_mirror.main(["sync", "--event", "push", "--ref", MAIN, "--before", c1, "--after", c2]) == 0
+    assert client.puts == ["daily-news/new.json"]
+    assert client.deletes == ["daily-news/one.json"]
+
+
+def test_actions_shaped_checkout_fetches_before_sha_and_main(repos, tmp_path):
+    c0 = repos.commit(BASE)
+    repos.commit(files={"daily-news/keep.json": '{"v": 1}'})
+    repos.commit(files={"daily-news/keep.json": '{"v": 2}'})
+    c3 = repos.commit(delete=["daily-news/one.json"])
+    ci = repos.actions_checkout(c3, tmp_path / "actions")
+    assert _git(ci, "rev-parse", "--is-shallow-repository") == "true"
+    assert not r2_mirror.has_commit(ci, c0)  # beyond depth 2: fetched on demand
+    client = StubR2(ci, allowed_deletes={"daily-news/one.json"})
+    logs = []
+
+    assert r2_mirror.run_sync(ci, client, event="push", ref=MAIN, before=c0, after=c3, log=logs.append) == 0
+    assert client.puts == ["daily-news/keep.json"]
+    assert client.deletes == ["daily-news/one.json"]
+
+
+def test_failed_main_fetch_with_stale_tracking_ref_deletes_nothing(repos, tmp_path):
+    c1 = repos.commit(BASE)
+    c2 = repos.commit(delete=["daily-news/one.json"])
+    ci = repos.actions_checkout(c2, tmp_path / "actions")
+    repos.commit(files={"daily-news/one.json": '{"restored": true}'})
+    # refs/remotes/origin/main still says c2, where the key is untracked; the fresh fetch fails.
+    _git(ci, "remote", "set-url", "origin", f"file://{tmp_path / 'missing.git'}")
+    client = StubR2(ci)
+    logs = []
+
+    assert r2_mirror.run_sync(ci, client, event="push", ref=MAIN, before=c1, after=c2, log=logs.append) == 1
+    assert client.deletes == []
+    assert any("could not fetch and read origin/main" in line for line in logs)

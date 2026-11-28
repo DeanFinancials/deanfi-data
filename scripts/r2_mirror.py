@@ -143,6 +143,11 @@ def git(repo: Path, *args: str) -> bytes:
     return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True).stdout
 
 
+def repo_root(path: Path) -> Path:
+    """The working tree root, so git paths are root-relative wherever we run from."""
+    return Path(git(path, "rev-parse", "--show-toplevel").decode().strip())
+
+
 def nul_split(output: bytes) -> list[str]:
     return [p for p in output.decode("utf-8", "surrogateescape").split("\0") if p]
 
@@ -173,6 +178,12 @@ def fetch_main(repo: Path, remote: str) -> str:
     """Fetch the current main tip into refs/remotes/<remote>/main; return its SHA."""
     git(repo, "fetch", "--no-tags", "--depth=1", remote, f"+refs/heads/main:refs/remotes/{remote}/main")
     return git(repo, "rev-parse", f"refs/remotes/{remote}/main").decode().strip()
+
+
+def remote_main_sha(repo: Path, remote: str) -> str:
+    """The SHA origin's main points at right now (no fetch)."""
+    out = git(repo, "ls-remote", remote, "refs/heads/main").decode().split()
+    return out[0] if out else ""
 
 
 # ---------------------------------------------------------------- R2 client
@@ -213,6 +224,7 @@ class DeleteResult:
     failed: list[str] = field(default_factory=list)
     refused: list[tuple[str, str]] = field(default_factory=list)
     vetoed: list[str] = field(default_factory=list)
+    stopped: str = ""
 
 
 def guarded_delete(
@@ -228,9 +240,12 @@ def guarded_delete(
 ) -> DeleteResult:
     """The only path to a delete, used by both workflows.
 
-    Raises DeleteRefused (nothing deleted) when origin/main moved since planning or
-    the remaining candidates exceed the cap.
+    Raises DeleteRefused (nothing deleted) when origin/main moved since planning, the
+    remaining candidates exceed the cap, or git fails. Before each delete it checks
+    origin's main with ls-remote; if main moved since the vetted snapshot it stops
+    and sets result.stopped (keys already deleted stay deleted).
     """
+    repo = repo_root(repo)
     result = DeleteResult()
     eligible = []
     for key in dict.fromkeys(candidates):
@@ -241,13 +256,16 @@ def guarded_delete(
         else:
             eligible.append(key)
 
-    main_sha = fetch_main(repo, remote)
+    try:
+        main_sha = fetch_main(repo, remote)
+        tracked_on_main = set(nul_split(git(repo, "ls-tree", "-r", "-z", "--full-tree", "--name-only", main_sha)))
+    except subprocess.CalledProcessError as error:
+        raise DeleteRefused(f"could not fetch and read origin/main ({error.stderr.decode(errors='replace').strip()}); nothing was deleted.") from error
     if expected_main_sha and main_sha != expected_main_sha:
         raise DeleteRefused(
             f"origin/main moved from {expected_main_sha} to {main_sha} since the plan was made; "
             "nothing was deleted. Re-run the workflow to plan against the current main."
         )
-    tracked_on_main = set(nul_split(git(repo, "ls-tree", "-r", "-z", "--name-only", main_sha)))
     remaining = []
     for key in eligible:
         if key in tracked_on_main:
@@ -259,7 +277,19 @@ def guarded_delete(
     if len(remaining) > cap and not allow_large:
         raise DeleteRefused(f"{len(remaining)} deletions exceed the cap of {cap}; nothing was deleted.")
 
-    for key in remaining:
+    for index, key in enumerate(remaining):
+        try:
+            current = remote_main_sha(repo, remote)
+        except subprocess.CalledProcessError:
+            current = "(ls-remote failed)"
+        if current != main_sha:
+            result.stopped = (
+                f"origin/main moved from {main_sha} to {current} during the delete batch; stopped after "
+                f"{len(result.deleted)} deletion(s), {len(remaining) - index} skipped. Re-run r2-reconcile.yml "
+                "(dry run first) to plan against the current main."
+            )
+            log(f"::error::{result.stopped}")
+            break
         if client.delete(key):
             result.deleted.append(key)
             log(f"deleted (or already absent): {key}")
@@ -280,6 +310,7 @@ class SyncPlan:
 
 
 def plan_sync(repo: Path, *, event: str, ref: str, before: str, after: str, replay_from: str, remote: str = "origin") -> SyncPlan:
+    repo = repo_root(repo)
     if event == "workflow_dispatch" and not replay_from:
         uploads = [p for p in nul_split(git(repo, "ls-files", "-z", "--", "*.json")) if is_upload_path(p)]
         return SyncPlan(uploads, [], [])
@@ -323,6 +354,7 @@ def run_sync(
     remote: str = "origin",
     log: Callable[[str], None] = print,
 ) -> int:
+    repo = repo_root(repo)
     try:
         plan = plan_sync(repo, event=event, ref=ref, before=before, after=after, replay_from=replay_from, remote=remote)
     except DeleteRefused as error:
@@ -362,7 +394,7 @@ def run_sync(
         f"Deleted {len(result.deleted)}, kept {len(result.vetoed)} tracked on main, "
         f"refused {len(result.refused)}, failed {len(result.failed)}"
     )
-    return 1 if result.failed else 0
+    return 1 if result.failed or result.stopped else 0
 
 
 # ---------------------------------------------------------------- reconcile
@@ -488,7 +520,8 @@ def render_summary(result: dict, max_rows: int = 200) -> str:
 
 
 def run_plan(fetch_page: Callable[[str | None], dict], repo: Path, out_dir: Path) -> dict:
-    tracked = nul_split(git(repo, "ls-files", "-z"))
+    repo = repo_root(repo)
+    tracked = nul_split(git(repo, "ls-files", "-z", "--full-name"))
     if not any(is_upload_path(p) for p in tracked):
         raise RuntimeError("No tracked JSON files found; refusing to plan against an empty checkout")
     result = classify(iter_objects(fetch_page), tracked)
@@ -529,7 +562,7 @@ def run_apply(
         f"Applied: deleted {len(result.deleted)}, kept {len(result.vetoed)} tracked on main, "
         f"refused {len(result.refused)}, failed {len(result.failed)}"
     )
-    return 1 if result.failed else 0
+    return 1 if result.failed or result.stopped else 0
 
 
 # ---------------------------------------------------------------- CLI
@@ -571,7 +604,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--plan", required=True, type=Path)
     a.add_argument("--confirm-large-delete", default="false")
     args = parser.parse_args(argv)
-    repo = Path(".")
+    repo = repo_root(Path("."))
 
     if args.command == "sync":
         env = _env("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "R2_BUCKET_NAME")

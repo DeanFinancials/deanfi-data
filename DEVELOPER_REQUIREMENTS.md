@@ -138,6 +138,8 @@ The only code path that deletes, used by both workflows. A key is deleted only i
 - is not tracked in `origin/main`, fetched immediately before deleting (kept keys are logged);
 - is within the run's cap (200 for sync, 500 for reconcile) unless the dispatch input allows more.
 
+Before each delete it checks `git ls-remote origin refs/heads/main`. If `main` moved since the vetted snapshot, it stops deleting, skips the rest and fails the job; re-run `r2-reconcile.yml` (dry run first). Git runs from the repository root (`git rev-parse --show-toplevel`), so the script works from any subdirectory.
+
 wrangler 4 treats a 404 on delete as success, so any non-zero exit is a real failure and fails the job.
 
 ### Owned and protected R2 prefixes
