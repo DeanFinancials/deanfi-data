@@ -47,6 +47,8 @@ def quiet(payload):
                     window["flow_pct"] = 0.2
     payload["signals"]["unusual"]["day"] = []
     payload["signals"]["unusual"]["week"] = []
+    for fund in payload["crypto"]["funds"]:
+        fund["streak"] = None
     return payload
 
 
@@ -59,7 +61,7 @@ def test_block_from_live_sample_is_compact_and_attributed():
     assert block["source"]["url"] == "https://etfiq.com/flows/"
     assert "data as of 2026-11-25" in block["source"]["cite_as"]
     assert block["coverage"]["short"] == (
-        "flows across ETFs with daily data (~57% of US ETF assets; Vanguard, Fidelity, Schwab and others not included)"
+        "flows across ETFs with daily data (~58% of US ETF assets; Vanguard, Fidelity, Schwab and others not included)"
     )
     assert block["coverage"]["statement"].startswith("Covered funds only")
     assert block["headline"]["1D"]["flow_usd"] == 4723262315
@@ -99,6 +101,7 @@ def test_triggers_from_live_sample_lead_with_strongest_of_highest_priority():
     assert "headline" not in kinds  # 1D $4.7B and 1W $13.1B are below the bars
     assert {"group", "rotation", "unusual_fund", "crypto"} <= set(kinds)
     assert any(t["detail"].startswith("IEF past-week flow +$2.1B") for t in triggers)
+    assert any(t["detail"] == "IBIT 6-day outflow streak" for t in triggers)
     assert max(kinds.count(kind) for kind in set(kinds)) <= fund_flows.TRIGGERS_PER_KIND
 
 
@@ -279,3 +282,61 @@ def test_thresholds_live_in_one_named_place():
         "headline_1d_usd", "headline_1w_usd", "group_1w_pct", "volatile_group_1w_pct",
         "rotation_1w_pct", "unusual_fund_usd", "crypto_streak_days", "crypto_1w_usd", "max_order_lag_sessions",
     }
+
+
+@pytest.mark.parametrize("pct,label", [(57.5, 58), (57.49, 57), (56.6, 57), (100.0, 100)])
+def test_coverage_rounds_to_nearest_whole_percent_halves_up(pct, label):
+    short = fund_flows.coverage_short({"daily_assets_pct": pct, "excluded_issuers": [{"issuer": "Vanguard"}]})
+
+    assert short == f"flows across ETFs with daily data (~{label}% of US ETF assets; Vanguard and others not included)"
+
+
+def _write_previous_input(data_dir: Path, market_date: str, status: str, as_of: str):
+    path = data_dir / "dailycombined" / "market_pulse_input.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    module = {"status": status}
+    if status == "included":
+        module["data"] = {"as_of": as_of}
+    path.write_text(json.dumps({"metadata": {"market_date": market_date}, "optional_context": {"fund_flows": module}}))
+
+
+@pytest.mark.parametrize(
+    "previous_date,previous_status,previous_as_of,status",
+    [
+        ("2026-11-24", "included", "2026-11-25", "low_relevance"),  # same edition already in an article
+        ("2026-11-24", "included", "2026-11-24", "ok"),  # a new edition since
+        ("2026-11-24", "omitted_low_relevance", "2026-11-25", "ok"),  # not reported last time
+        ("2026-11-25", "included", "2026-11-25", "ok"),  # a rerun for the same market date
+    ],
+)
+def test_edition_already_reported_is_not_repeated(tmp_path, previous_date, previous_status, previous_as_of, status):
+    flows_dir = tmp_path / "etf-fund-flows"
+    flows_dir.mkdir()
+    shutil.copy(FIXTURE, flows_dir / "etf_flows_latest.json")
+    _write_previous_input(tmp_path, previous_date, previous_status, previous_as_of)
+
+    result = fund_flows.evaluate(tmp_path, "2026-11-25", sessions_to("2026-11-25"))
+
+    assert result["status"] == status
+    if status == "low_relevance":
+        assert result["reason"].startswith("edition already reported")
+
+
+def test_combine_reads_previous_input_before_overwriting_it(tmp_path):
+    _write_market_history(tmp_path, SESSIONS)
+    _write_breadth(tmp_path, "2026-11-25")
+    flows_dir = tmp_path / "etf-fund-flows"
+    flows_dir.mkdir()
+    shutil.copy(FIXTURE, flows_dir / "etf_flows_latest.json")
+
+    first = combine_daily_snapshots.combine_snapshots(tmp_path)
+    (tmp_path / "dailycombined").mkdir()
+    combine_daily_snapshots.write_combined_outputs(first, tmp_path / "dailycombined")
+    assert first["metadata"]["blocks"]["fund_flows"]["status"] == "ok"
+
+    _write_breadth(tmp_path, "2026-11-27")
+    second = combine_daily_snapshots.combine_snapshots(tmp_path)
+    module = combine_daily_snapshots.build_market_pulse_input(second)["optional_context"]["fund_flows"]
+
+    assert module["status"] == "omitted_low_relevance"
+    assert module["reason"].startswith("edition already reported")

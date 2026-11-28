@@ -55,6 +55,7 @@ TRIGGERS_PER_KIND = 2
 
 ETF_FLOWS_DIR = 'etf-fund-flows'
 LATEST_FILE = 'etf_flows_latest.json'
+PREVIOUS_INPUT = Path('dailycombined') / 'market_pulse_input.json'
 
 
 def _num(value: Any) -> Optional[float]:
@@ -301,12 +302,17 @@ def find_triggers(block: Dict[str, Any], rotation_all: List[Dict[str, Any]], unu
     return kept
 
 
+def whole_pct(pct: float) -> int:
+    """Nearest whole percent, halves rounded up (57.5 -> 58), as the website's coverage label."""
+    return math.floor(pct + 0.5)
+
+
 def coverage_short(coverage: Dict[str, Any]) -> str:
     """Short coverage caveat for prose, from the file's coverage block."""
     pct = _num(coverage.get('daily_assets_pct'))
     issuers = [row.get('issuer') for row in _list(coverage.get('excluded_issuers')) if isinstance(row, dict) and row.get('issuer')]
     named = ', '.join(issuers[:3]) if issuers else 'several issuers'
-    share = f'~{math.floor(pct)}% of US ETF assets' if pct is not None else 'part of US ETF assets'
+    share = f'~{whole_pct(pct)}% of US ETF assets' if pct is not None else 'part of US ETF assets'
     return f'flows across ETFs with daily data ({share}; {named} and others not included)'
 
 
@@ -366,10 +372,27 @@ def build_fund_flows_block(edition: Dict[str, Any], source_path: str) -> Dict[st
     return block
 
 
+def reported_before(data_dir: Path, market_date: Optional[str], as_of: Optional[str]) -> Optional[str]:
+    """Market date of the previous Market Pulse input that already included this edition.
+
+    Reads the committed ``dailycombined/market_pulse_input.json`` (the last run's output, read
+    before this run overwrites it). ETFIQ can skip or lag editions, so without this check
+    consecutive articles would repeat the same flows.
+    """
+    previous = _read_json(data_dir / PREVIOUS_INPUT)
+    if not previous or not market_date or not as_of:
+        return None
+    module = _dict(_dict(previous.get('optional_context')).get('fund_flows'))
+    previous_date = _dict(previous.get('metadata')).get('market_date')
+    if module.get('status') != 'included' or not isinstance(previous_date, str) or previous_date >= market_date:
+        return None
+    return previous_date if _dict(module.get('data')).get('as_of') == as_of else None
+
+
 def evaluate(data_dir: Path, market_date: Optional[str], sessions: List[str]) -> Dict[str, Any]:
     """Load the edition for market_date and return status, reason and block.
 
-    status: ``ok`` (fresh and newsworthy), ``stale``, ``low_relevance`` or ``missing``.
+    status: ``ok`` (fresh, not yet reported and newsworthy), ``stale``, ``low_relevance`` or ``missing``.
     """
     edition, source_path = load_edition(data_dir, market_date)
     if not edition or source_path is None:
@@ -385,6 +408,9 @@ def evaluate(data_dir: Path, market_date: Optional[str], sessions: List[str]) ->
         status = 'stale'
         reason = (f"ETFIQ edition {block['as_of']} holds orders of {block['order_date']}, "
                   f"more than {lag} sessions before the market date {market_date}")
+    elif (previous_date := reported_before(data_dir, market_date, block['as_of'])):
+        status = 'low_relevance'
+        reason = f"edition already reported: ETFIQ edition {block['as_of']} was in the {previous_date} Market Pulse input"
     elif not block['relevance']['newsworthy']:
         status = 'low_relevance'
         reason = 'No fund flow threshold met (see dailycombined/fund_flows.py FUND_FLOW_THRESHOLDS)'
