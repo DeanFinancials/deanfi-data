@@ -11,7 +11,7 @@ The `market_snapshot.json` file combines all daily snapshot data from various ma
 - **Primary trigger:** deanfi-collectors `daily-news.yml` dispatches it after pushing the catalysts. The deanfi-actions-backstop Worker (deanfi-workers) starts daily-news from 21:00 ET on NYSE trading days once the evening collectors (market data close, options whales, ETF flows, earnings, stock whales) have finished; it waits for them until 22:30 ET, then dispatches anyway, and retries a failed daily-news run until 23:30 ET.
 - **Morning recovery:** On trading-day mornings the Worker dispatches combine at 04:30/05:30 ET when the public archive for the previous session is missing (HTTP 404) and no combine run is active and none created at or after 04:00 ET that morning has failed; it also re-runs daily-news at 04:00/04:45 ET first when needed (Friday's session is recovered Monday).
 - **Fallback:** cron `10 5 * * 2-6` (00:10 EST / 01:10 EDT). The market date comes from `advance-decline/daily_breadth.json`, so a run after midnight still builds the session it follows. A scheduled run skips (no upload, no website dispatch) when that session has not closed (16:00 ET, conservative on early-close days), when the public archive already holds its `market_pulse_input.json` (HTTP 200), or, if R2 is unreachable, when the committed `dailycombined/market_pulse_input.json` is valid for it (`dailycombined/scheduled_skip.py`).
-- **Fallback stats:** whenever the core numbers are valid for the market date (S&P 500 close and change, breadth for that date, sector counts), every build uploads `dailycombined/archive/<market_date>/fallback_stats.json` (`schema: fallback-stats-v1`; `dailycombined/fallback_stats.py`), even when catalysts or other checks block the main input.
+- **Fallback stats:** whenever the core numbers are valid for the market date (S&P 500 close and change, breadth for that date, sector counts), every build uploads `dailycombined/archive/<market_date>/fallback_stats.json` (`schema: fallback-stats-v1`; `dailycombined/fallback_stats.py`), even when catalysts or other checks block the main input. Its `today_events` holds the next session's releases (`catalysts.events.scheduled` dated `next_market_date`) and `before_open_earnings` as `{market_date, scheduled, before_open_earnings}`, or null when `catalysts.events` is missing or `unavailable`.
 - **Weekends and holidays:** no new session, so no new article input
 
 ## Data Included
@@ -325,7 +325,9 @@ With gzip compression (automatic with most CDNs): typically **~150–350 KB**
 
 **`optional_context.options_whales` / `stock_whales`**: `omitted_stale` when the summary's `metadata.lookback_end` is not the market date (the window describes another session)
 
-Schema: `dailycombined/market_pulse_input.schema.json`. Besides `core` and `optional_context`, two more blocks matter for publishing:
+Schema: `dailycombined/market_pulse_input.schema.json`. Besides `core` and `optional_context`, these blocks matter for publishing:
+
+**`metadata.next_market_date` / `next_market_close_et`**: the next NYSE session after the market date (the pre-market post day; weekends and `NYSE_HOLIDAYS` skipped) and its close, `16:00` or `13:00` on the early-close sessions in `NYSE_EARLY_CLOSES` (`fund_flows.py`; add each new year's holidays and early closes there, and the year to `NYSE_CALENDAR_YEARS`). Both are null, with a validation warning, when the next session would fall in a year outside `NYSE_CALENDAR_YEARS`. Optional in the schema, so older archives stay valid
 
 **`catalysts`** (built from `daily-news/market_catalysts.json`):
 - `status`: `ready`, `incomplete`, `load_error`, or `phase_2_pending`
@@ -333,12 +335,22 @@ Schema: `dailycombined/market_pulse_input.schema.json`. Besides `core` and `opti
 - `ranked`, `ranking_method` (`deterministic` or `ai`), `official_release_today`, `official_release_kinds`, `completeness`
 - `ranker_outcome` *(when present)*: what the optional AI ranker did, with `model` and `status`: `ai` (model order applied; `ranked_by_model` / `omitted_by_model` counts), `fallback` (deterministic order kept; `reason` says why), or `skipped` (`reason`, e.g. `OPENAI_API_KEY not set`)
 - `stale_demoted_count` *(when present)*: how many stale catalysts were moved to the end of `ranked` (items are demoted, never removed)
+- `events` (every status): the post day's calendar, built by `build_catalyst_events` in `combine_daily_snapshots.py`. It never blocks publication
+  - `status`: `ready`, or `unavailable` when the schedule cannot be computed (no next session, or a year missing from the macro release calendar), with empty lists and a note
+  - `next_market_date`, `week_end_date` (the Friday of that week)
+  - `scheduled`: macro releases from `catalyst_integration.py`'s calendar dated `next_market_date` through `week_end_date`, sorted by date then time, each `{date, time_et, kind, name, source, source_url}`: CPI, PPI and Jobs report (NFP) from BLS at 08:30, GDP and PCE inflation from BEA at 08:30 (same day), Fed decision (FOMC) at 14:00 ET
+  - `before_open_earnings`: up to 5 S&P 500 reporters with `hour` `bmo` on `next_market_date` from `earnings-calendar/earnings_calendar.json` (read whether or not `optional_context.earnings` is included; empty when the calendar is stale, see `notes`), largest `revenueEstimate` first and nulls last, each `{symbol, company_name, date, revenue_estimate, eps_estimate}`; `company_name` is the symbol when `companyName` is missing
+  - `notes`: `earnings calendar unavailable` when the calendar is missing or empty; `earnings calendar stale` when its `metadata.date_range.to` is before `next_market_date`, or its `metadata.generated_at` (UTC) is more than 3 calendar days before the market date, or either is missing (combine keeps both in the calendar's `metadata.data_sources` entry as `last_updated` and `date_range`). Either way `status` stays `ready` and the schedule still publishes. When `status` is `unavailable` its note is also added to `validation.warnings`
+  - Scheduled releases can fall on NYSE holidays inside the window (a Friday-holiday jobs report still moves markets), so `scheduled` is not filtered to trading sessions
 
 **`validation`**:
 - `is_valid` / `blocking_failures`: any blocking failure stops the R2 upload and the website dispatch
 - `warnings`: non-blocking notes that still publish, currently:
   - implausible major-ETF implied volatility values that were marked missing
   - `macro release calendar ends YYYY-12-31; add YYYY+1 dates ...` within 60 days of the end of the last year in `catalyst_integration.py`'s macro release calendar. A market date in a year the calendar does not cover is a blocking failure (`macro release calendar stale`), so add the next year's FOMC/BLS/BEA dates when this warning appears
+  - `NYSE holiday calendar ends YYYY-12-31; add YYYY+1 holidays and early closes ...` within 60 days of the end of the last year in `fund_flows.py`'s `NYSE_CALENDAR_YEARS`
+  - `next_market_date and next_market_close_et are null: ...` when the next session falls outside the NYSE calendar
+  - the `catalysts.events` note when `events.status` is `unavailable`
 
 ## Data Freshness
 

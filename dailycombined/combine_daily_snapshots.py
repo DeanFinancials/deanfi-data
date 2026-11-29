@@ -20,8 +20,9 @@ Output: market_snapshot.json - Combined snapshot with all daily data
 import json
 import os
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Dict, Any, Optional, Callable
+from zoneinfo import ZoneInfo
 
 import catalyst_integration
 import catalyst_ranker
@@ -536,6 +537,136 @@ def build_spy_close(data: Dict[str, Any], market_date: Optional[str]) -> Optiona
     }
 
 
+BEFORE_OPEN_EARNINGS_LIMIT = 5
+
+
+def _earnings_number(value: Any) -> Optional[float]:
+    return value if is_number(value) and not isinstance(value, bool) else None
+
+
+def build_before_open_earnings(rows: list, session_date: str) -> list[Dict[str, Any]]:
+    """S&P 500 reporters before the open on session_date, largest revenueEstimate first (nulls last)."""
+    picked = [
+        row for row in rows
+        if isinstance(row, dict) and row.get('date') == session_date and row.get('hour') == 'bmo'
+        and isinstance(row.get('symbol'), str) and row['symbol']
+    ]
+    picked.sort(key=lambda row: (
+        _earnings_number(row.get('revenueEstimate')) is None,
+        -(_earnings_number(row.get('revenueEstimate')) or 0),
+        row['symbol'],
+    ))
+    out = []
+    for row in picked[:BEFORE_OPEN_EARNINGS_LIMIT]:
+        name = row.get('companyName')
+        out.append({
+            'symbol': row['symbol'],
+            'company_name': name.strip() if isinstance(name, str) and name.strip() else row['symbol'],
+            'date': session_date,
+            'revenue_estimate': _earnings_number(row.get('revenueEstimate')),
+            'eps_estimate': _earnings_number(row.get('epsEstimate')),
+        })
+    return out
+
+
+EARNINGS_CALENDAR_SOURCE_CATEGORY = 'weekly_earnings_calendar'
+# The earnings calendar is stale when generated more than this many calendar days before the market date.
+EARNINGS_CALENDAR_MAX_AGE_DAYS = 3
+
+
+def earnings_calendar_source(metadata: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The earnings calendar's ``metadata.data_sources`` entry (its ``last_updated`` and ``date_range``), or None."""
+    for source in metadata.get('data_sources') or []:
+        if isinstance(source, dict) and source.get('category') == EARNINGS_CALENDAR_SOURCE_CATEGORY:
+            return source
+    return None
+
+
+def earnings_calendar_stale_reason(
+    source: Optional[Dict[str, Any]], market_date: Optional[str], next_market_date: str
+) -> Optional[str]:
+    """Why the earnings calendar cannot vouch for next_market_date's reporters, or None when it can.
+
+    Stale when its ``date_range.to`` is before next_market_date, or its
+    ``last_updated`` (the payload's ``generated_at``, "%Y-%m-%d %H:%M:%S" in
+    UTC) is more than EARNINGS_CALENDAR_MAX_AGE_DAYS calendar days (New York)
+    before market_date. Missing or unparseable metadata counts as stale, since
+    freshness cannot be shown.
+    """
+    if not isinstance(source, dict):
+        return 'no earnings calendar metadata'
+    date_range = source.get('date_range') if isinstance(source.get('date_range'), dict) else {}
+    range_end = fund_flows.iso_date(date_range.get('to'))
+    if range_end is None:
+        return 'earnings calendar date_range.to missing'
+    if range_end < next_market_date:
+        return f'earnings calendar ends {range_end}, before {next_market_date}'
+    try:
+        generated = datetime.strptime(str(source.get('last_updated')), '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
+        market_day = datetime.strptime(str(market_date), '%Y-%m-%d').date()
+    except ValueError:
+        return 'earnings calendar generated_at or market date unreadable'
+    generated_day = generated.astimezone(ZoneInfo('America/New_York')).date()
+    if (market_day - generated_day).days > EARNINGS_CALENDAR_MAX_AGE_DAYS:
+        return f'earnings calendar generated {generated_day.isoformat()}, more than {EARNINGS_CALENDAR_MAX_AGE_DAYS} days before {market_date}'
+    return None
+
+
+def build_catalyst_events(
+    data: Dict[str, Any],
+    next_market_date: Optional[str],
+    *,
+    market_date: Optional[str] = None,
+    earnings_source: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """``catalysts.events``: scheduled macro releases for the post day's week and its before-open earnings.
+
+    Never raises: anything that stops the macro schedule from being computed
+    gives ``status: unavailable`` with empty lists and a note, so the input is
+    never blocked. A missing earnings calendar, or a stale one (see
+    :func:`earnings_calendar_stale_reason`; ``earnings_source`` is its
+    ``metadata.data_sources`` entry), only empties ``before_open_earnings`` and
+    adds a note, so a stale calendar never reads as "no reporters".
+    """
+    try:
+        if not next_market_date:
+            raise ValueError('no next market date')
+        session = datetime.strptime(next_market_date, '%Y-%m-%d').date()
+        week_end_date = (session + timedelta(days=4 - session.weekday())).isoformat()
+        scheduled = catalyst_integration.scheduled_events_between(next_market_date, week_end_date)
+        notes: list[str] = []
+        weekly = data.get('weekly') if isinstance(data.get('weekly'), dict) else {}
+        rows = weekly.get('earnings_calendar')
+        stale_reason = earnings_calendar_stale_reason(earnings_source, market_date, next_market_date)
+        if not (isinstance(rows, list) and rows):
+            before_open = []
+            notes.append('earnings calendar unavailable')
+        elif stale_reason:
+            print(f"WARNING: earnings calendar stale: {stale_reason}")
+            before_open = []
+            notes.append('earnings calendar stale')
+        else:
+            before_open = build_before_open_earnings(rows, next_market_date)
+        return {
+            'status': 'ready',
+            'next_market_date': next_market_date,
+            'week_end_date': week_end_date,
+            'scheduled': scheduled,
+            'before_open_earnings': before_open,
+            'notes': notes,
+        }
+    except Exception as exc:  # events must never block the input
+        print(f"WARNING: catalyst events unavailable: {exc}")
+        return {
+            'status': 'unavailable',
+            'next_market_date': next_market_date,
+            'week_end_date': None,
+            'scheduled': [],
+            'before_open_earnings': [],
+            'notes': [f'events unavailable: {exc}'],
+        }
+
+
 def build_market_pulse_input(
     combined: Dict[str, Any],
     *,
@@ -592,14 +723,32 @@ def build_market_pulse_input(
 
     market_date = metadata.get('market_date') or metadata.get('date')
 
-    calendar_warning = catalyst_integration.calendar_expiry_warning(market_date)
-    if calendar_warning:
-        validation['warnings'].append(calendar_warning)
-        print(f"WARNING: {calendar_warning}")
+    for calendar_warning in (catalyst_integration.calendar_expiry_warning(market_date),
+                             fund_flows.nyse_calendar_expiry_warning(market_date)):
+        if calendar_warning:
+            validation['warnings'].append(calendar_warning)
+            print(f"WARNING: {calendar_warning}")
 
     spy_close = build_spy_close(data, market_date)
     if spy_close:
         core['spy_close'] = spy_close
+
+    valid_market_date = fund_flows.iso_date(market_date)
+    next_market_date = None
+    if valid_market_date:
+        try:
+            next_market_date = fund_flows.next_nyse_session(valid_market_date)
+        except fund_flows.NyseCalendarYearMissing as exc:
+            # Never guess a session past the holiday list: null both fields and warn.
+            nyse_warning = f'next_market_date and next_market_close_et are null: {exc}'
+            validation['warnings'].append(nyse_warning)
+            print(f"WARNING: {nyse_warning}")
+    next_market_close_et = fund_flows.nyse_close_time_et(next_market_date) if next_market_date else None
+    events = build_catalyst_events(
+        data, next_market_date, market_date=valid_market_date, earnings_source=earnings_calendar_source(metadata)
+    )
+    if events['status'] == 'unavailable':
+        validation['warnings'].extend(events['notes'])
 
     if catalyst_load_error is not None:
         # File exists but is corrupted — block publication. This must not
@@ -610,6 +759,7 @@ def build_market_pulse_input(
             'ranked': [],
             'error': catalyst_load_error,
             'source_file': 'daily-news/market_catalysts.json',
+            'events': events,
         }
         validation['blocking_failures'].append(
             f'catalysts: market_catalysts.json present but unreadable ({catalyst_load_error})'
@@ -620,6 +770,7 @@ def build_market_pulse_input(
             'status': 'phase_2_pending',
             'ranked': [],
             'note': 'Catalyst collection and ranking are implemented in Phase 2; do not interpret an empty ranked list as no catalysts for the session.',
+            'events': events,
         }
     else:
         catalysts = catalyst_integration.apply_market_context(
@@ -641,6 +792,7 @@ def build_market_pulse_input(
             'official_release_kinds': list(release_meta.get('official_release_kinds') or []),
             'completeness': completeness,
             'source_file': 'daily-news/market_catalysts.json',
+            'events': events,
         }
         if isinstance(catalyst_meta.get('ranker_outcome'), dict):
             catalysts_block['ranker_outcome'] = catalyst_meta['ranker_outcome']
@@ -669,6 +821,8 @@ def build_market_pulse_input(
         'metadata': {
             'market_date': market_date,
             'previous_market_date': metadata.get('previous_market_date'),
+            'next_market_date': next_market_date,
+            'next_market_close_et': next_market_close_et,
             'generated_at': metadata.get('generated_at'),
             'timezone': metadata.get('timezone') or 'America/New_York',
             'pulse_input_status': pulse_input_status,
@@ -1249,7 +1403,9 @@ def combine_snapshots(data_dir: Path) -> Dict[str, Any]:
         combined['metadata']['data_sources'].append({
             'category': 'weekly_earnings_calendar',
             'source': 'earnings-calendar/earnings_calendar.json',
-            'last_updated': earnings_calendar['metadata']['generated_at']
+            'last_updated': earnings_calendar['metadata']['generated_at'],
+            # Read by earnings_calendar_stale_reason for catalysts.events.before_open_earnings.
+            'date_range': earnings_calendar['metadata'].get('date_range'),
         })
         print("   ✓ Earnings calendar loaded")
     

@@ -47,8 +47,50 @@ def test_builds_from_a_blocked_input():
             "sector_leaders": INPUT["core"]["sector_leaders"],
             "sector_laggards": INPUT["core"]["sector_laggards"],
         },
+        "today_events": None,
         "source": "combine",
     }
+
+
+def _with_events(status="ready"):
+    payload = copy.deepcopy(INPUT)
+    payload["catalysts"] = {"status": "ready", "ranked": [], "events": {
+        "status": status,
+        "next_market_date": "2026-11-30",
+        "week_end_date": "2026-12-04",
+        "scheduled": [
+            {"date": "2026-11-30", "time_et": "08:30", "kind": "GDP", "name": "GDP", "source": "BEA",
+             "source_url": "https://www.bea.gov/news/schedule"},
+            {"date": "2026-12-04", "time_et": "08:30", "kind": "NFP", "name": "Jobs report", "source": "BLS",
+             "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm"},
+        ] if status == "ready" else [],
+        "before_open_earnings": [
+            {"symbol": "WMT", "company_name": "Walmart Inc.", "date": "2026-11-30",
+             "revenue_estimate": 170000000000, "eps_estimate": 0.6},
+        ] if status == "ready" else [],
+        "notes": [] if status == "ready" else ["events unavailable: x"],
+    }}
+    return payload
+
+
+def test_today_events_keep_only_the_post_day():
+    stats = fallback_stats.build_fallback_stats(_with_events(), NOW)
+    assert stats["schema"] == "fallback-stats-v1"
+    assert stats["today_events"] == {
+        "market_date": "2026-11-30",
+        "scheduled": [
+            {"date": "2026-11-30", "time_et": "08:30", "kind": "GDP", "name": "GDP", "source": "BEA",
+             "source_url": "https://www.bea.gov/news/schedule"},
+        ],
+        "before_open_earnings": [
+            {"symbol": "WMT", "company_name": "Walmart Inc.", "date": "2026-11-30",
+             "revenue_estimate": 170000000000, "eps_estimate": 0.6},
+        ],
+    }
+
+
+def test_today_events_null_when_events_unavailable():
+    assert fallback_stats.build_fallback_stats(_with_events("unavailable"), NOW)["today_events"] is None
 
 
 def _broken(path, value):

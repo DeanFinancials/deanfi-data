@@ -10,6 +10,9 @@ Valid core: a market date, an S&P 500 (^GSPC) row with numeric close, change
 and change_percent, breadth for that market date with numeric advances and
 declines, and non-empty sector counts.
 
+today_events: the scheduled releases and before-open earnings for the next
+session (catalysts.events), or null when they are missing or unavailable.
+
 Usage:
     python3 dailycombined/fallback_stats.py dailycombined/market_pulse_input.json OUT.json
 Exit codes: 0 written, 1 core not valid (nothing written).
@@ -29,6 +32,25 @@ SP500_SYMBOL = "^GSPC"
 
 def _number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
+
+
+def build_today_events(pulse_input: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The post day's events from ``catalysts.events``, or None when they are missing or unavailable.
+
+    ``scheduled`` keeps only the releases dated ``next_market_date``;
+    ``before_open_earnings`` is copied as is.
+    """
+    catalysts = pulse_input.get("catalysts") if isinstance(pulse_input.get("catalysts"), dict) else {}
+    events = catalysts.get("events") if isinstance(catalysts.get("events"), dict) else {}
+    session = events.get("next_market_date")
+    if events.get("status") != "ready" or not isinstance(session, str) or not session:
+        return None
+    scheduled = [item for item in events.get("scheduled") or [] if isinstance(item, dict) and item.get("date") == session]
+    return {
+        "market_date": session,
+        "scheduled": scheduled,
+        "before_open_earnings": list(events.get("before_open_earnings") or []),
+    }
 
 
 def build_fallback_stats(pulse_input: Dict[str, Any], now_utc: Optional[datetime] = None) -> Optional[Dict[str, Any]]:
@@ -68,6 +90,7 @@ def build_fallback_stats(pulse_input: Dict[str, Any], now_utc: Optional[datetime
             "sector_leaders": core.get("sector_leaders") or [],
             "sector_laggards": core.get("sector_laggards") or [],
         },
+        "today_events": build_today_events(pulse_input),
         "source": "combine",
     }
 

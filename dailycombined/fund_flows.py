@@ -105,14 +105,30 @@ def _read_json(path: Path) -> Optional[Dict[str, Any]]:
     return payload if isinstance(payload, dict) else None
 
 
-# NYSE full-day closures (checked against pandas_market_calendars). Used only when the ^GSPC
-# trading-day history does not reach the market date. Add the next year before it runs out.
+# NYSE full-day closures (checked against pandas_market_calendars) and 13:00 ET early closes
+# (checked against https://www.nyse.com/markets/hours-calendars). The holidays back the
+# freshness check when the ^GSPC trading-day history does not reach the market date; both sets
+# back next_nyse_session and nyse_close_time_et. Add the next year to both, and to
+# NYSE_CALENDAR_YEARS, before they run out.
+NYSE_CALENDAR_YEARS = ('2026', '2027')
 NYSE_HOLIDAYS = frozenset({
     '2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03',
     '2026-09-07', '2026-11-26', '2026-12-25',
     '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05',
     '2027-09-06', '2027-11-25', '2027-12-24',
 })
+NYSE_EARLY_CLOSES = frozenset({
+    '2026-11-27', '2026-12-24',
+    '2027-11-26',
+})
+NYSE_REGULAR_CLOSE_ET = '16:00'
+NYSE_EARLY_CLOSE_ET = '13:00'
+# Warn (non-blocking) this many days before the NYSE calendar's last covered day.
+NYSE_CALENDAR_EXPIRY_WARNING_DAYS = 60
+
+
+class NyseCalendarYearMissing(ValueError):
+    """Raised when a date falls in a year NYSE_HOLIDAYS / NYSE_EARLY_CLOSES do not cover."""
 
 
 def iso_date(value: Any) -> Optional[str]:
@@ -134,6 +150,46 @@ def nyse_sessions_ending(market_date: str, count: int) -> List[str]:
             out.append(day.isoformat())
         day -= timedelta(days=1)
     return sorted(out)
+
+
+def next_nyse_session(market_date: str) -> str:
+    """The first NYSE session after market_date (weekends and NYSE_HOLIDAYS skipped).
+
+    Raises :class:`NyseCalendarYearMissing` when the search reaches a year outside
+    NYSE_CALENDAR_YEARS, where an unknown holiday could be taken for a session.
+    """
+    day = date.fromisoformat(market_date) + timedelta(days=1)
+    while True:
+        if str(day.year) not in NYSE_CALENDAR_YEARS:
+            raise NyseCalendarYearMissing(
+                f"NYSE calendar covers {', '.join(NYSE_CALENDAR_YEARS)}; the session after {market_date} "
+                f"falls in {day.year}: add its holidays and early closes to dailycombined/fund_flows.py"
+            )
+        if day.weekday() < 5 and day.isoformat() not in NYSE_HOLIDAYS:
+            return day.isoformat()
+        day += timedelta(days=1)
+
+
+def nyse_calendar_expiry_warning(market_date: Optional[str]) -> Optional[str]:
+    """A non-blocking warning when market_date is within NYSE_CALENDAR_EXPIRY_WARNING_DAYS
+    of 31 December of the last year in NYSE_CALENDAR_YEARS, else None."""
+    current = iso_date(market_date)
+    if current is None:
+        return None
+    last_year = max(int(year) for year in NYSE_CALENDAR_YEARS)
+    calendar_end = date(last_year, 12, 31)
+    days_left = (calendar_end - date.fromisoformat(current)).days
+    if 0 <= days_left <= NYSE_CALENDAR_EXPIRY_WARNING_DAYS:
+        return (
+            f"NYSE holiday calendar ends {calendar_end.isoformat()}; add {last_year + 1} holidays and "
+            f"early closes to dailycombined/fund_flows.py"
+        )
+    return None
+
+
+def nyse_close_time_et(session_date: str) -> str:
+    """'13:00' on an NYSE early-close session, else '16:00' (America/New_York)."""
+    return NYSE_EARLY_CLOSE_ET if session_date in NYSE_EARLY_CLOSES else NYSE_REGULAR_CLOSE_ET
 
 
 def is_fresh_edition(order_date: Optional[str], market_date: Optional[str], sessions: Iterable[str]) -> bool:

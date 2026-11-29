@@ -130,6 +130,22 @@ The 23:00 UTC cron could fire as early as 18:00 EST / 19:00 EDT, before options 
 
 ---
 
+## [2026-11-28] - Market Pulse Input Adds Next Session + Today's Events
+
+### Added
+- `market_pulse_input.json` `metadata.next_market_date` and `next_market_close_et` (`16:00`, or `13:00` on NYSE early closes), from `next_nyse_session` and the new `NYSE_EARLY_CLOSES` / `NYSE_CALENDAR_YEARS` in `dailycombined/fund_flows.py`. Optional in the schema.
+- `catalysts.events`: the next session's week of scheduled macro releases with official ET times and sources (BLS CPI/PPI/jobs and BEA GDP/PCE at 08:30, FOMC at 14:00; `RELEASE_KIND_INFO` in `dailycombined/catalyst_integration.py`) and up to 5 S&P 500 before-the-open reporters from the earnings calendar, emptied with a note when the calendar is missing or stale. Never blocks publication.
+- `fallback_stats.json` `today_events`: the next session's releases and before-open earnings, or null.
+- Non-blocking `validation.warnings` for NYSE calendar expiry (60 days before the last covered year ends) and for a next session outside it.
+
+### Changed
+- FOMC 2027-10-27 removed from the macro release calendar: the October 2027 meeting is a strategy meeting with no policy decision.
+
+### Rationale
+The deanfi-website pre-market X post's "Today" line needs the post day's session, close time and scheduled events.
+
+---
+
 ## [2025-12-08] - SP500 Growth Data Added
 
 ### Added

@@ -26,6 +26,16 @@
       "properties": {
         "market_date": { "type": ["string", "null"] },
         "previous_market_date": { "type": ["string", "null"] },
+        "next_market_date": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "The next NYSE session after market_date (weekends and holidays skipped): the pre-market post day; null when it falls outside fund_flows.NYSE_CALENDAR_YEARS"
+        },
+        "next_market_close_et": {
+          "type": ["string", "null"],
+          "enum": ["16:00", "13:00", null],
+          "description": "NYSE close on next_market_date, America/New_York; 13:00 on early-close sessions"
+        },
         "generated_at": { "type": "string" },
         "timezone": { "type": "string" },
         "pulse_input_status": {
@@ -50,7 +60,8 @@
         "ranked": {
           "type": "array",
           "items": { "type": "object" }
-        }
+        },
+        "events": { "$ref": "#/$defs/catalyst_events" }
       }
     },
     "optional_context": {
@@ -115,6 +126,64 @@
     }
   },
   "$defs": {
+    "catalyst_events": {
+      "description": "Scheduled macro releases for next_market_date's week (through Friday) and S&P 500 before-open earnings on next_market_date. status unavailable means it could not be computed (empty lists plus a note); it never blocks the input.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "next_market_date", "week_end_date", "scheduled", "before_open_earnings", "notes"],
+      "properties": {
+        "status": { "enum": ["ready", "unavailable"] },
+        "next_market_date": { "type": ["string", "null"], "format": "date" },
+        "week_end_date": { "type": ["string", "null"], "format": "date" },
+        "scheduled": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "time_et", "kind", "name", "source", "source_url"],
+            "properties": {
+              "date": { "type": "string", "format": "date" },
+              "time_et": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+              "kind": { "enum": ["CPI", "PPI", "NFP", "GDP", "PCE", "FOMC"] },
+              "name": { "type": "string" },
+              "source": { "type": "string" },
+              "source_url": { "type": "string" }
+            }
+          }
+        },
+        "before_open_earnings": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["symbol", "company_name", "date", "revenue_estimate", "eps_estimate"],
+            "properties": {
+              "symbol": { "type": "string" },
+              "company_name": { "type": "string" },
+              "date": { "type": "string", "format": "date" },
+              "revenue_estimate": { "type": ["number", "null"] },
+              "eps_estimate": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "if": { "properties": { "status": { "const": "unavailable" } } },
+      "then": {
+        "properties": {
+          "scheduled": { "maxItems": 0 },
+          "before_open_earnings": { "maxItems": 0 },
+          "notes": { "minItems": 1 }
+        }
+      },
+      "else": {
+        "properties": {
+          "next_market_date": { "type": "string" },
+          "week_end_date": { "type": "string" }
+        }
+      }
+    },
     "fund_flows_block": {
       "description": "Compact ETFIQ covered-flows block built by dailycombined/fund_flows.py. Covered funds only (never 'US ETF flows'); as_of is the flow date, order_date the session whose orders it holds; null means no data.",
       "type": "object",

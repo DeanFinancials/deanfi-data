@@ -26,17 +26,18 @@ from typing import Iterable
 # kinds the Phase 2 runbook commits to enforcing official-source coverage
 # for.
 #
-# Sources (fetched 2026-11-18):
+# Sources (all dates re-verified 2026-11-28):
 # - FOMC: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-#   (page last updated 2026-11-12). The 2027 dates are TENTATIVE: the Fed
+#   (page last updated 2026-11-18). The 2027 dates are TENTATIVE: the Fed
 #   confirms each one at the preceding meeting, so re-check them during 2027.
 # - BLS: https://www.bls.gov/schedule/2026/home.htm,
 #   https://www.bls.gov/schedule/2027/home.htm and
 #   https://www.bls.gov/schedule/news_release/{empsit,cpi,ppi}.htm
-# - BEA: https://www.bea.gov/news/schedule/full (2026) and
-#   https://www.bea.gov/news/schedule/next-year (2027, modified 2026-11-18).
-#   GDP and Personal Income & Outlays (PCE) are released on the same day.
-#   2026-01-22 is the updated Q3 2025 GDP estimate.
+# - BEA: https://www.bea.gov/news/schedule/full (2026, last modified
+#   2026-11-25) and https://www.bea.gov/news/schedule/next-year (2027).
+#   GDP and Personal Income & Outlays (PCE) are separate releases, published
+#   on the same day through 2027. 2026-01-22 is the updated Q3 2025 GDP
+#   estimate.
 _RELEASE_DATES_BY_YEAR: dict[str, dict[str, tuple[str, ...]]] = {
     "2026": {
         # FOMC decision days (statement at 2pm ET).
@@ -54,7 +55,9 @@ _RELEASE_DATES_BY_YEAR: dict[str, dict[str, tuple[str, ...]]] = {
     },
     "2027": {
         # FOMC 2027 dates are tentative until confirmed at the preceding meeting.
-        "FOMC": ("01-27", "03-17", "04-28", "06-09", "07-28", "09-15", "10-27", "11-17"),
+        # No 10-27: the Oct 26-27, 2027 meeting is a strategy meeting with no
+        # policy decision (https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm).
+        "FOMC": ("01-27", "03-17", "04-28", "06-09", "07-28", "09-15", "11-17"),
         "NFP": ("01-08", "02-05", "03-05", "04-02", "05-07", "06-04", "07-02", "08-06",
                 "09-03", "10-08", "11-05", "12-03"),
         "CPI": ("01-13", "02-11", "03-10", "04-13", "05-12", "06-10", "07-14", "08-11",
@@ -66,6 +69,25 @@ _RELEASE_DATES_BY_YEAR: dict[str, dict[str, tuple[str, ...]]] = {
         "PCE": ("01-28", "02-25", "03-31", "04-29", "05-27", "06-25", "07-29", "08-25",
                 "09-30", "10-28", "11-24", "12-22"),
     },
+}
+
+# Official release time (America/New_York), display name and source per kind.
+# BLS CPI/PPI/Employment Situation and BEA GDP/Personal Income & Outlays
+# release at 08:30 ET; the FOMC statement at 14:00 ET. Insertion order is the
+# tie-break when two releases share a date and time (GDP before PCE).
+RELEASE_KIND_INFO: dict[str, dict[str, str]] = {
+    "CPI": {"name": "CPI", "time_et": "08:30", "source": "BLS",
+            "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm"},
+    "PPI": {"name": "PPI", "time_et": "08:30", "source": "BLS",
+            "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm"},
+    "NFP": {"name": "Jobs report", "time_et": "08:30", "source": "BLS",
+            "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm"},
+    "GDP": {"name": "GDP", "time_et": "08:30", "source": "BEA",
+            "source_url": "https://www.bea.gov/news/schedule"},
+    "PCE": {"name": "PCE inflation", "time_et": "08:30", "source": "BEA",
+            "source_url": "https://www.bea.gov/news/schedule"},
+    "FOMC": {"name": "Fed decision", "time_et": "14:00", "source": "Federal Reserve",
+             "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
 }
 
 MACRO_RELEASE_CALENDAR: tuple[dict, ...] = tuple(
@@ -135,6 +157,33 @@ def is_release_day(market_date: str | None) -> bool:
             f"{year} release dates to _RELEASE_DATES_BY_YEAR."
         )
     return market_date in _RELEASE_DATES
+
+
+def scheduled_events_between(start_date: str, end_date: str) -> list[dict]:
+    """Macro releases dated in [start_date, end_date], sorted by date then time.
+
+    Each item: ``date``, ``time_et``, ``kind``, ``name``, ``source``,
+    ``source_url``. Raises :class:`CalendarYearMissing` when either end falls
+    in a year the calendar does not cover, so an empty list always means "no
+    scheduled releases" rather than "unknown".
+    """
+    for day in (start_date, end_date):
+        if day[:4] not in _CALENDAR_YEARS:
+            raise CalendarYearMissing(
+                f"macro release calendar covers {sorted(_CALENDAR_YEARS)}; "
+                f"{day!r} is outside that range"
+            )
+    kind_order = list(RELEASE_KIND_INFO)
+    events = [
+        {"date": entry["date"], "kind": entry["kind"], **RELEASE_KIND_INFO[entry["kind"]]}
+        for entry in MACRO_RELEASE_CALENDAR
+        if start_date <= entry["date"] <= end_date
+    ]
+    events.sort(key=lambda e: (e["date"], e["time_et"], kind_order.index(e["kind"])))
+    return [
+        {key: event[key] for key in ("date", "time_et", "kind", "name", "source", "source_url")}
+        for event in events
+    ]
 
 
 class CatalystLoadError(Exception):

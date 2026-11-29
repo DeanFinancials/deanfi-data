@@ -268,6 +268,8 @@ def test_market_pulse_input_marks_catalysts_as_phase_two_placeholder():
         "data": {"writer_ready": {}},
     })
 
+    events = pulse_input["catalysts"].pop("events")
+    assert events["status"] == "ready" and events["next_market_date"] == "2026-05-18"
     assert pulse_input["catalysts"] == {
         "status": "phase_2_pending",
         "ranked": [],

@@ -55,7 +55,7 @@ console.log(snapshot.data.support_resistence); // Pivot points + SMAs (support/r
 
 **Includes:** Market breadth, major indexes, mean reversion, implied volatility, news, economy data, and weekly earnings data. Updated each trading-day evening after daily-news (from about 9pm ET).
 
-See [`dailycombined/README.md`](dailycombined/README.md) for full documentation, including the Market Pulse input's `catalysts.ranker_outcome`, `catalysts.stale_demoted_count` and `validation.warnings` (e.g. the macro release calendar expiry warning).
+See [`dailycombined/README.md`](dailycombined/README.md) for full documentation, including the Market Pulse input's `metadata.next_market_date`, `catalysts.events` (the next session's scheduled releases and before-open earnings), `catalysts.ranker_outcome`, `catalysts.stale_demoted_count` and `validation.warnings` (e.g. the macro release calendar expiry warning).
 
 ---
 
