@@ -8,7 +8,8 @@ doc-sync reads this file. Keep it under 60 lines. Put each glob or phrase in bac
 | --- | --- |
 | Workflows, R2 mirror, delete guards, secrets | `DEVELOPER_REQUIREMENTS.md` |
 | Dataset inventory and cadence for consumers | `README.md` (Available Data table) |
-| Combine outputs, Market Pulse input contract | `dailycombined/README.md` |
+| Combine outputs and triggers (incl. Worker recovery), Market Pulse input contract | `dailycombined/README.md` |
+| `metadata.json` upkeep (hand-maintained) | `DEVELOPER_REQUIREMENTS.md` (For Manual Updates) |
 | One dataset's files and fields | `<dataset>/README.md` |
 | Collector schedules (source of truth) | deanfi-collectors `docs/workflows.md` (consumer wording: `shared/update_schedules.py`); Worker times in deanfi-workers `deanfi-actions-backstop/src/backstop.ts` |
 

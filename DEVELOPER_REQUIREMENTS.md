@@ -67,7 +67,7 @@ deanfi-data/
 ├── supportresistence/               # Pivot points and SMAs
 ├── cache/                           # Collector price cache (never mirrored to R2)
 ├── data_freshness.json              # Last update per collector section
-├── metadata.json                    # Global metadata
+├── metadata.json                    # Dataset inventory, hand-maintained (see For Manual Updates)
 ├── CHANGELOG_AND_IMPLEMENTATION_LOG.md
 ├── DEVELOPER_REQUIREMENTS.md
 ├── LICENSE
@@ -84,7 +84,7 @@ Files do not share one schema. Most carry a `metadata` object (usually with `gen
 
 ### combine-daily-snapshots.yml
 
-**Trigger**: `workflow_dispatch` from deanfi-collectors `daily-news.yml` after it pushes catalysts (timed by the deanfi-actions-backstop Worker in deanfi-workers from 21:00 ET on NYSE trading days); the Worker's trading-day morning recovery dispatches at 04:30/05:30 ET; fallback cron `10 5 * * 2-6` (00:10 EST / 01:10 EDT), which skips when the breadth session has not closed or is already built (`dailycombined/scheduled_skip.py`). Conditions: `dailycombined/README.md` (Update Schedule)  
+**Trigger**: `workflow_dispatch` from deanfi-collectors `daily-news.yml` after it pushes catalysts (timed by the deanfi-actions-backstop Worker in deanfi-workers from 21:00 ET on NYSE trading days); the Worker's trading-day recovery dispatches every 15 min from 22:00 to 23:30 ET (evening) and at 04:30/05:30 ET (morning); fallback cron `10 5 * * 2-6` (00:10 EST / 01:10 EDT), which skips when the breadth session has not closed or is already built (`dailycombined/scheduled_skip.py`). Conditions: `dailycombined/README.md` (Update Schedule)  
 **Fallback stats**: `dailycombined/archive/<market_date>/fallback_stats.json` whenever the core numbers are valid, even if the main input is blocked (`dailycombined/fallback_stats.py`)  
 **Market date**: from `advance-decline/daily_breadth.json`, not the clock, so a start after midnight ET builds the session it follows  
 **Concurrency**: `combine-daily-snapshots` group with `queue: max` and `cancel-in-progress: false`; pending runs wait their turn (up to GitHub's cap of 100) and none is cancelled  
@@ -174,16 +174,16 @@ const data = await response.json();
 
 ### For AI Assistants
 
-1. **Never modify data files directly** - Only deanfi-collectors and this repo's `combine-daily-snapshots.yml` (which writes `dailycombined/` outputs) update JSON files
-2. **Always update README.md** when adding new data sources or endpoints
+1. **Never modify data files directly** - Only deanfi-collectors and this repo's `combine-daily-snapshots.yml` (which writes `dailycombined/` outputs) update JSON files; `metadata.json` is the one exception (see For Manual Updates)
+2. **Always update README.md** and `metadata.json` (see For Manual Updates) when adding new data sources or endpoints
 3. **Maintain metadata consistency** across all JSON files
 4. **Document new workflows** in this file and CHANGELOG_AND_IMPLEMENTATION_LOG.md
 5. **Test R2 sync** after modifying sync-to-r2.yml workflow
 
 ### For Manual Updates
 
-1. Only update documentation files (README.md, this file, etc.)
-2. Do not manually edit JSON files - let collectors handle it
+1. Only update documentation files (README.md, this file, etc.) and `metadata.json`
+2. Do not manually edit other JSON files - let collectors handle it. No code generates `metadata.json`: when a dataset, file or schedule changes, edit its `categories` entry (`files`: the dataset directory's top-level data JSON, not schemas or subdirectories; `update_frequency`: from the owning workflow and Worker slot), its providers in `data_sources` (every category under each source its collector uses, fallbacks included) and `stats` by hand. Leave the root `last_updated` to deanfi-collectors `daily-news.yml`, which rewrites every quoted `"last_updated": "..."` value with `sed`, so keep each category's `last_updated` null
 3. Verify R2 sync succeeded after pushing changes
 4. Check Cloudflare R2 dashboard for upload confirmation
 

@@ -4,15 +4,13 @@ on:
   schedule:
     # Late fallback only (00:10 EST / 01:10 EDT). deanfi-collectors daily-news.yml
     # dispatches this after pushing catalysts (the deanfi-actions-backstop Worker
-    # starts daily-news from 21:00 ET on trading days). On trading-day mornings the
-    # Worker dispatches it at 04:30/05:30 ET when the public archive for the previous
-    # session is missing (HTTP 404), no combine run is active, and none created at or
-    # after 04:00 ET that morning has failed; it re-runs daily-news at 04:00/04:45 ET
-    # first when needed. The market date comes from the advance-decline data, not the clock, so a
+    # starts daily-news from 21:00 ET on trading days); the Worker's evening and
+    # morning recovery dispatches are in dailycombined/README.md (Update Schedule).
+    # The market date comes from the advance-decline data, not the clock, so a
     # start after midnight still builds the right session. Scheduled runs skip when that
     # session has not closed or its input is already built (scheduled-guard).
     - cron: '10 5 * * 2-6'
-  workflow_dispatch:  # daily-news, the Worker's morning recovery, or manual
+  workflow_dispatch:  # daily-news, the Worker's evening or morning recovery, or manual
 
 # One combine at a time. queue: max keeps pending runs (up to GitHub's cap of 100),
 # so a recovery dispatch never replaces one already waiting, instead of racing for

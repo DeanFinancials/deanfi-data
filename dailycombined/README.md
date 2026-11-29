@@ -9,6 +9,7 @@ The `market_snapshot.json` file combines all daily snapshot data from various ma
 ## Update Schedule
 
 - **Primary trigger:** deanfi-collectors `daily-news.yml` dispatches it after pushing the catalysts. The deanfi-actions-backstop Worker (deanfi-workers) starts daily-news from 21:00 ET on NYSE trading days once the evening collectors (market data close, options whales, ETF flows, earnings, stock whales) have finished; it waits for them until 22:30 ET, then dispatches anyway, and retries a failed daily-news run until 23:30 ET.
+- **Evening recovery:** From 22:00 to 23:30 ET on NYSE trading days the Worker dispatches combine every 15 minutes when tonight's daily-news run (`Daily News <session> (combine)`) succeeded but the session's public archive `market_pulse_input.json` is missing (HTTP 404), unless a combine run is active or one created after the latest successful daily-news run has failed. Any other archive response, or a fetch error, skips the slot.
 - **Morning recovery:** On trading-day mornings the Worker dispatches combine at 04:30/05:30 ET when the public archive for the previous session is missing (HTTP 404) and no combine run is active and none created at or after 04:00 ET that morning has failed; it also re-runs daily-news at 04:00/04:45 ET first when needed (Friday's session is recovered Monday).
 - **Fallback:** cron `10 5 * * 2-6` (00:10 EST / 01:10 EDT). The market date comes from `advance-decline/daily_breadth.json`, so a run after midnight still builds the session it follows. A scheduled run skips (no upload, no website dispatch) when that session has not closed (16:00 ET, conservative on early-close days), when the public archive already holds its `market_pulse_input.json` (HTTP 200), or, if R2 is unreachable, when the committed `dailycombined/market_pulse_input.json` is valid for it (`dailycombined/scheduled_skip.py`).
 - **Fallback stats:** whenever the core numbers are valid for the market date (S&P 500 close and change, breadth for that date, sector counts), every build uploads `dailycombined/archive/<market_date>/fallback_stats.json` (`schema: fallback-stats-v1`; `dailycombined/fallback_stats.py`), even when catalysts or other checks block the main input. Its `today_events` holds the next session's releases (`catalysts.events.scheduled` dated `next_market_date`) and `before_open_earnings` as `{market_date, scheduled, before_open_earnings}`, or null when `catalysts.events` is missing or `unavailable`.
@@ -116,7 +117,7 @@ Pre-computed tables for article writers: breadth, major indexes, sector leaders 
     "timezone": "America/New_York",
     "generated_at": "2025-11-25T21:38:00.000000+00:00",
     "description": "Combined daily market snapshot from all data collectors",
-    "update_schedule": "Trading-day evenings after daily-news (from 9pm ET), with morning recovery runs",
+    "update_schedule": "Trading-day evenings after daily-news (from 9pm ET), with evening (10-11:30pm ET) and morning recovery runs",
     "blocks": {
       "market_breadth": { "status": "ok" },
       "major_indexes": { "status": "ok" },
@@ -322,7 +323,7 @@ About **1.7 MB** uncompressed and **~230 KB** gzipped; the size varies with news
 
 ### GitHub Actions Workflow
 - **Location:** `.github/workflows/combine-daily-snapshots.yml`
-- **Triggers:** dispatched by deanfi-collectors `daily-news.yml` (Worker-timed from 21:00 ET), the Worker's trading-day 04:30/05:30 ET morning recovery (see Update Schedule), and the fallback cron `10 5 * * 2-6` (see Update Schedule)
+- **Triggers:** dispatched by deanfi-collectors `daily-news.yml` (Worker-timed from 21:00 ET), the Worker's trading-day evening recovery (every 15 min, 22:00–23:30 ET) and 04:30/05:30 ET morning recovery (see Update Schedule), and the fallback cron `10 5 * * 2-6` (see Update Schedule)
 - **Concurrency:** group `combine-daily-snapshots` with `queue: max` and `cancel-in-progress: false`, so pending runs wait in order (up to GitHub's cap of 100) and none is cancelled
 - **Deployment:** Uploads `dailycombined/archive/<market_date>/fallback_stats.json` when the core is valid (see Update Schedule) and `dailycombined/market_snapshot.json` to R2, validates `dailycombined/market_pulse_input.json`, and only then uploads it (plus `dailycombined/archive/<market_date>/market_pulse_input.json`) and dispatches the website's `market-pulse-daily.yml`
 - **Commit:** Also commits both files to this repository, `market_pulse_input.json` only when it passes validation (`fund_flows.py` and the scheduled guard read the committed copy). That commit uses `GITHUB_TOKEN`, so it does not trigger `sync-to-r2.yml`

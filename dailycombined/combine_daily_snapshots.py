@@ -805,9 +805,11 @@ def build_market_pulse_input(
         catalyst_date = catalyst_meta.get('market_date')
         if market_date and catalyst_date != market_date:
             # The article must not mix sessions: daily-news has not yet run for this
-            # session. Blocking is safe: on trading-day mornings the Worker re-runs
-            # daily-news at 04:00/04:45 ET when needed and dispatches combine at
-            # 04:30/05:30 ET while the session's public archive is missing.
+            # session. Blocking is safe: the Worker retries daily-news until 23:30 ET
+            # (each success dispatches combine) and from 22:00 ET re-dispatches combine
+            # after a successful daily-news while the archive is missing; on trading-day
+            # mornings it re-runs daily-news at 04:00/04:45 ET when needed and dispatches
+            # combine at 04:30/05:30 ET while the session's public archive is missing.
             catalysts_block['status'] = 'incomplete'
             validation['blocking_failures'].append(
                 f"catalysts: market_catalysts.json is for {catalyst_date or 'an unknown date'}, "
@@ -875,7 +877,7 @@ def combine_snapshots(data_dir: Path) -> Dict[str, Any]:
             'generated_at': datetime.now(timezone.utc).isoformat(),
             'description': 'Combined daily market snapshot from all data collectors',
             'data_sources': [],
-            'update_schedule': 'Trading-day evenings after daily-news (from 9pm ET), with morning recovery runs',
+            'update_schedule': 'Trading-day evenings after daily-news (from 9pm ET), with evening (10-11:30pm ET) and morning recovery runs',
             'blocks': {}
         },
         'data': {}

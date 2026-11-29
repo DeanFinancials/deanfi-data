@@ -62,23 +62,153 @@
       "last_updated": null,
       "files": ["vix_options_snapshot.json", "major_indices_iv_snapshot.json", "sector_etfs_iv_snapshot.json"],
       "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and Mon-Fri at 4:20pm EST / 5:20pm EDT (cron)"
+    },
+    "meanreversion": {
+      "last_updated": null,
+      "files": [
+        "price_vs_ma_snapshot.json",
+        "price_vs_ma_historical.json",
+        "ma_spreads_snapshot.json",
+        "ma_spreads_historical.json"
+      ],
+      "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and Mon-Fri at 4:20pm EST / 5:20pm EDT (cron)"
+    },
+    "economy-breadth": {
+      "last_updated": null,
+      "files": [
+        "growth_output.json",
+        "inflation_prices.json",
+        "labor_employment.json",
+        "money_markets.json"
+      ],
+      "update_frequency": "Mon-Fri at 9:00am and 12:00pm EST / 10:00am and 1:00pm EDT (cron)"
+    },
+    "consumer-credit": {
+      "last_updated": null,
+      "files": ["consumer_credit.json"],
+      "update_frequency": "Mon-Fri at 9:00am and 12:00pm EST / 10:00am and 1:00pm EDT (cron)"
+    },
+    "housing-affordability": {
+      "last_updated": null,
+      "files": ["housing_affordability.json"],
+      "update_frequency": "Mon-Fri at 9:00am and 12:00pm EST / 10:00am and 1:00pm EDT (cron)"
+    },
+    "etf-fund-flows": {
+      "last_updated": null,
+      "files": ["etf_flows_latest.json", "etf_flows_history.json"],
+      "update_frequency": "Trading-day evenings (~8:00pm ET), plus cron runs Mon-Fri at 8:00pm EST / 9:00pm EDT and daily at 10:30pm EST / 11:30pm EDT; a run publishes only a newer ETFIQ edition"
+    },
+    "options-whales": {
+      "last_updated": null,
+      "files": ["options_whale_summary.json", "options_whale_trades.json"],
+      "update_frequency": "Mon-Fri at 4:15pm EST / 5:15pm EDT (cron), plus a Worker run on NYSE trading days at ~5:10pm ET (retry ~5:15pm ET; skipped when a recent run exists)"
+    },
+    "stock-whales": {
+      "last_updated": null,
+      "files": ["stock_whale_summary.json", "stock_whale_trades.json"],
+      "update_frequency": "Hourly at :20, Mon-Fri at 8:20am-5:20pm EST / 9:20am-6:20pm EDT, plus evening runs that read the rest of the extended-hours session: ~8:20pm ET on NYSE trading days, and a cron run Mon-Fri at 8:30pm EST / 9:30pm EDT"
+    },
+    "sp100growth": {
+      "last_updated": null,
+      "files": ["sp100growth.json"],
+      "update_frequency": "Cron run at 11:15pm EST Mon-Fri / 12:15am EDT Tue-Sat"
+    },
+    "sp500growth": {
+      "last_updated": null,
+      "files": ["sp500growth.json"],
+      "update_frequency": "Cron run at 11:15pm EST Mon-Fri / 12:15am EDT Tue-Sat"
+    },
+    "supportresistence": {
+      "last_updated": null,
+      "files": ["support_resistence.json"],
+      "update_frequency": "Mon-Fri at 5:00am ET (cron)"
+    },
+    "education": {
+      "last_updated": null,
+      "files": ["facts.json", "topics.json"],
+      "update_frequency": "facts.json: cron run at 11:00pm EST Wed / 12:00am EDT Thu; topics.json: cron runs at 11:15pm EST Sun and Wed / 12:15am EDT Mon and Thu"
+    },
+    "dailycombined": {
+      "last_updated": null,
+      "files": ["market_snapshot.json", "market_pulse_input.json"],
+      "update_frequency": "Trading-day evenings after daily-news (from ~9:00pm ET), with Worker recovery runs every 15 minutes 10:00pm-11:30pm ET and at 4:30am/5:30am ET the next trading-day morning when the session archive is missing; plus a cron run at 12:10am EST / 1:10am EDT Tue-Sat (skips a session not yet closed or already built)"
     }
   },
   "stats": {
-    "total_categories": 7,
-    "total_files": 30,
+    "total_categories": 19,
+    "total_files": 53,
     "repository_size_mb": 0
   },
   "data_sources": {
     "finnhub": {
       "name": "Finnhub API",
       "url": "https://finnhub.io",
-      "datasets": ["daily-news", "analyst-trends", "earnings-calendar", "earnings-surprises"]
+      "datasets": ["daily-news", "analyst-trends", "earnings-calendar", "earnings-surprises", "sp100growth", "sp500growth"]
     },
     "yahoo_finance": {
       "name": "Yahoo Finance (via yfinance)",
       "url": "https://finance.yahoo.com",
-      "datasets": ["advance-decline", "major-indexes", "implied-volatility"]
+      "datasets": ["advance-decline", "major-indexes", "implied-volatility", "meanreversion", "sp100growth", "sp500growth"]
+    },
+    "fred": {
+      "name": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org",
+      "datasets": ["economy-breadth", "consumer-credit", "housing-affordability", "education"]
+    },
+    "alpaca": {
+      "name": "Alpaca Market Data API",
+      "url": "https://alpaca.markets",
+      "datasets": ["options-whales", "stock-whales", "supportresistence"]
+    },
+    "etfiq": {
+      "name": "ETFIQ fund flows",
+      "url": "https://etfiq.com/flows/",
+      "datasets": ["etf-fund-flows"]
+    },
+    "sec_edgar": {
+      "name": "SEC EDGAR",
+      "url": "https://www.sec.gov/edgar",
+      "datasets": ["sp100growth", "sp500growth"]
+    },
+    "alpha_vantage": {
+      "name": "Alpha Vantage API",
+      "url": "https://www.alphavantage.co",
+      "datasets": ["sp100growth", "sp500growth"]
+    },
+    "fmp": {
+      "name": "Financial Modeling Prep (FMP) API",
+      "url": "https://financialmodelingprep.com",
+      "datasets": ["sp100growth", "sp500growth"]
+    },
+    "federal_reserve": {
+      "name": "Federal Reserve Board press releases (RSS)",
+      "url": "https://www.federalreserve.gov",
+      "datasets": ["daily-news"]
+    },
+    "bea": {
+      "name": "U.S. Bureau of Economic Analysis (RSS and API)",
+      "url": "https://www.bea.gov",
+      "datasets": ["daily-news", "education"]
+    },
+    "bls": {
+      "name": "U.S. Bureau of Labor Statistics API",
+      "url": "https://www.bls.gov",
+      "datasets": ["education"]
+    },
+    "us_treasury": {
+      "name": "U.S. Treasury Fiscal Data API",
+      "url": "https://fiscaldata.treasury.gov",
+      "datasets": ["education"]
+    },
+    "google_search_console": {
+      "name": "Google Search Console API",
+      "url": "https://search.google.com/search-console",
+      "datasets": ["education"]
+    },
+    "deanfi_data": {
+      "name": "deanfi-data datasets (combined)",
+      "url": "https://r2.deanfi.com",
+      "datasets": ["dailycombined"]
     }
   }
 }
