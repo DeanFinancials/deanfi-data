@@ -3,7 +3,7 @@
     "title": "US Major ETF Prices - Current Snapshot",
     "description": "Lightweight current price snapshot for key US market ETFs (SPY/DIA/IWM/QQQ)",
     "purpose": "Provide a small, easy-to-consume JSON for site widgets and pages that just need the latest ETF prices",
-    "update_frequency": "Every 10 minutes during market hours",
+    "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and a backup cron Mon-Fri at 4:20pm EST / 5:20pm EDT that skips when that session's run already succeeded",
     "data_source": "Yahoo Finance (yfinance)",
     "notes": {
       "pricing_field": "Price is the latest available intraday close from the most recent 5-minute bar.",
@@ -15,7 +15,7 @@
     }
   },
   "metadata": {
-    "generated_at": "2026-11-28T18:50:58Z",
+    "generated_at": "2026-11-29T16:24:32Z",
     "tickers": [
       "SPY",
       "DIA",

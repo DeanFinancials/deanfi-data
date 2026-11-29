@@ -3,7 +3,7 @@
     "title": "Price vs Moving Average - Mean Reversion Snapshot",
     "description": "Current price distance from key moving averages for major US ETFs",
     "purpose": "Identify overbought/oversold conditions and potential mean reversion opportunities",
-    "update_frequency": "Every 10 minutes during market hours",
+    "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and a backup cron Mon-Fri at 4:20pm EST / 5:20pm EDT that skips when that session's run already succeeded",
     "indices_tracked": [
       "SPY",
       "QQQ",
@@ -67,7 +67,7 @@
     }
   },
   "metadata": {
-    "generated_at": "2026-11-28T18:51:27.857212+00:00",
+    "generated_at": "2026-11-29T16:25:01.281184+00:00",
     "data_source": "Yahoo Finance (yfinance)",
     "etfs_count": 3,
     "description": "Price distance from moving averages for mean reversion analysis",

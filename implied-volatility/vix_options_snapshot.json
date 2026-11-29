@@ -2,8 +2,8 @@
   "_README": {
     "description": "Implied volatility snapshot for VIX options (volatility of volatility)",
     "data_source": "yfinance (Yahoo Finance) - VIX options data",
-    "update_frequency": "Real-time (run script to update)",
-    "last_updated": "2026-11-28T13:51:32.739480-05:00",
+    "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and a backup cron Mon-Fri at 4:20pm EST / 5:20pm EDT that skips when that session's run already succeeded",
+    "last_updated": "2026-11-29T11:25:04.872936-05:00",
     "symbol": "^VIX",
     "important_note": "VIX options measure volatility OF volatility - different from equity options",
     "vix_background": {
@@ -42,12 +42,12 @@
     "^VIX": {
       "symbol": "^VIX",
       "current_price": 23.81,
-      "timestamp": "2026-11-28T13:51:32.739178-05:00",
+      "timestamp": "2026-11-29T11:25:04.872677-05:00",
       "expiration_date": "2026-12-09",
-      "days_to_expiration": 11,
+      "days_to_expiration": 10,
       "atm_call": {
         "strike": 24.0,
-        "implied_volatility": 1.207035,
+        "implied_volatility": 1.260746,
         "last_price": 2.07,
         "bid": 1.83,
         "ask": 2.15,
@@ -75,20 +75,20 @@
         "bid_ask_spread": null,
         "spread_pct": null
       },
-      "average_iv": 1.207035,
+      "average_iv": 1.260746,
       "iv_basis": "call_only",
       "name": "CBOE Volatility Index",
       "description": "Market's expectation of 30-day S&P 500 volatility",
       "note": "VIX options measure volatility of volatility - unique characteristics",
-      "average_iv_formatted": "120.70%",
+      "average_iv_formatted": "126.07%",
       "iv_level": "Normal",
       "historical_reference": {
         "historical_avg": 0.21,
         "historical_avg_formatted": "21%",
         "typical_low": 0.12,
         "typical_high": 0.3,
-        "current_vs_average": 0.997,
-        "current_vs_average_pct": "474.78%",
+        "current_vs_average": 1.0507,
+        "current_vs_average_pct": "500.36%",
         "special_note": "VIX > 30 indicates high market uncertainty"
       }
     }

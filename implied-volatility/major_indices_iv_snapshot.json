@@ -2,8 +2,8 @@
   "_README": {
     "description": "Implied volatility snapshot for major U.S. index ETFs",
     "data_source": "yfinance (Yahoo Finance) - Options data",
-    "update_frequency": "Real-time (run script to update)",
-    "last_updated": "2026-11-28T13:51:35.850366-05:00",
+    "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and a backup cron Mon-Fri at 4:20pm EST / 5:20pm EDT that skips when that session's run already succeeded",
+    "last_updated": "2026-11-29T11:25:07.722916-05:00",
     "num_symbols": 4,
     "symbols": [
       "SPY",
@@ -55,12 +55,12 @@
     "SPY": {
       "symbol": "SPY",
       "current_price": 728.32,
-      "timestamp": "2026-11-28T13:51:33.923914-05:00",
+      "timestamp": "2026-11-29T11:25:05.767860-05:00",
       "expiration_date": "2026-12-07",
-      "days_to_expiration": 9,
+      "days_to_expiration": 8,
       "atm_call": {
         "strike": 728.0,
-        "implied_volatility": 0.205452,
+        "implied_volatility": 0.216561,
         "last_price": 9.89,
         "bid": 9.92,
         "ask": 10.04,
@@ -75,7 +75,7 @@
       },
       "atm_put": {
         "strike": 728.0,
-        "implied_volatility": 0.194466,
+        "implied_volatility": 0.204964,
         "last_price": 9.15,
         "bid": 9.05,
         "ask": 9.19,
@@ -88,33 +88,33 @@
         "bid_ask_spread": 0.14,
         "spread_pct": 1.54
       },
-      "average_iv": 0.199959,
+      "average_iv": 0.210762,
       "iv_basis": "call_put_average",
       "index": "S&P 500",
       "name": "SPDR S&P 500 ETF Trust",
       "description": "Largest 500 U.S. companies by market cap",
       "iv_stale": false,
-      "iv_as_of": "2026-11-28T13:51:33.923914-05:00",
-      "average_iv_formatted": "20.00%",
+      "iv_as_of": "2026-11-29T11:25:05.767860-05:00",
+      "average_iv_formatted": "21.08%",
       "iv_level": "Normal",
       "historical_reference": {
         "historical_avg": 0.17,
         "historical_avg_formatted": "17%",
         "typical_low": 0.12,
         "typical_high": 0.25,
-        "current_vs_average": 0.03,
-        "current_vs_average_pct": "17.62%"
+        "current_vs_average": 0.0408,
+        "current_vs_average_pct": "23.98%"
       }
     },
     "QQQ": {
       "symbol": "QQQ",
       "current_price": 650.99,
-      "timestamp": "2026-11-28T13:51:34.490516-05:00",
+      "timestamp": "2026-11-29T11:25:06.345743-05:00",
       "expiration_date": "2026-12-07",
-      "days_to_expiration": 9,
+      "days_to_expiration": 8,
       "atm_call": {
         "strike": 651.0,
-        "implied_volatility": 0.294624,
+        "implied_volatility": 0.310554,
         "last_price": 13.1,
         "bid": 12.41,
         "ask": 12.66,
@@ -129,7 +129,7 @@
       },
       "atm_put": {
         "strike": 651.0,
-        "implied_volatility": 0.308418,
+        "implied_volatility": 0.32508,
         "last_price": 17.79,
         "bid": 13.01,
         "ask": 13.26,
@@ -142,33 +142,33 @@
         "bid_ask_spread": 0.25,
         "spread_pct": 1.9
       },
-      "average_iv": 0.301521,
+      "average_iv": 0.317817,
       "iv_basis": "call_put_average",
       "index": "Nasdaq-100",
       "name": "Invesco QQQ Trust",
       "description": "100 largest non-financial Nasdaq companies",
       "iv_stale": false,
-      "iv_as_of": "2026-11-28T13:51:34.490516-05:00",
-      "average_iv_formatted": "30.15%",
+      "iv_as_of": "2026-11-29T11:25:06.345743-05:00",
+      "average_iv_formatted": "31.78%",
       "iv_level": "Elevated",
       "historical_reference": {
         "historical_avg": 0.22,
         "historical_avg_formatted": "22%",
         "typical_low": 0.15,
         "typical_high": 0.3,
-        "current_vs_average": 0.0815,
-        "current_vs_average_pct": "37.05%"
+        "current_vs_average": 0.0978,
+        "current_vs_average_pct": "44.46%"
       }
     },
     "IWM": {
       "symbol": "IWM",
       "current_price": 273.79,
-      "timestamp": "2026-11-28T13:51:34.995594-05:00",
+      "timestamp": "2026-11-29T11:25:06.880301-05:00",
       "expiration_date": "2026-12-07",
-      "days_to_expiration": 9,
+      "days_to_expiration": 8,
       "atm_call": {
         "strike": 274.0,
-        "implied_volatility": 0.187142,
+        "implied_volatility": 0.197213,
         "last_price": 3.3,
         "bid": 3.17,
         "ask": 3.28,
@@ -183,7 +183,7 @@
       },
       "atm_put": {
         "strike": 274.0,
-        "implied_volatility": 0.220833,
+        "implied_volatility": 0.232796,
         "last_price": 3.74,
         "bid": 3.98,
         "ask": 4.1,
@@ -196,33 +196,33 @@
         "bid_ask_spread": 0.12,
         "spread_pct": 2.97
       },
-      "average_iv": 0.203987,
+      "average_iv": 0.215004,
       "iv_basis": "call_put_average",
       "index": "Russell 2000",
       "name": "iShares Russell 2000 ETF",
       "description": "Small-cap U.S. equities",
       "iv_stale": false,
-      "iv_as_of": "2026-11-28T13:51:34.995594-05:00",
-      "average_iv_formatted": "20.40%",
+      "iv_as_of": "2026-11-29T11:25:06.880301-05:00",
+      "average_iv_formatted": "21.50%",
       "iv_level": "Normal",
       "historical_reference": {
         "historical_avg": 0.24,
         "historical_avg_formatted": "24%",
         "typical_low": 0.18,
         "typical_high": 0.32,
-        "current_vs_average": -0.036,
-        "current_vs_average_pct": "-15.01%"
+        "current_vs_average": -0.025,
+        "current_vs_average_pct": "-10.41%"
       }
     },
     "DIA": {
       "symbol": "DIA",
       "current_price": 507.6,
-      "timestamp": "2026-11-28T13:51:35.549991-05:00",
+      "timestamp": "2026-11-29T11:25:07.422550-05:00",
       "expiration_date": "2026-12-11",
-      "days_to_expiration": 13,
+      "days_to_expiration": 12,
       "atm_call": {
         "strike": 507.5,
-        "implied_volatility": 0.201729,
+        "implied_volatility": 0.209358,
         "last_price": 7.6,
         "bid": 7.55,
         "ask": 8.05,
@@ -237,7 +237,7 @@
       },
       "atm_put": {
         "strike": 507.5,
-        "implied_volatility": 0.185372,
+        "implied_volatility": 0.192391,
         "last_price": 16.03,
         "bid": 6.85,
         "ask": 7.3,
@@ -250,22 +250,22 @@
         "bid_ask_spread": 0.45,
         "spread_pct": 6.36
       },
-      "average_iv": 0.193551,
+      "average_iv": 0.200875,
       "iv_basis": "call_put_average",
       "index": "Dow Jones",
       "name": "SPDR Dow Jones Industrial Average ETF",
       "description": "30 large U.S. blue-chip companies",
       "iv_stale": false,
-      "iv_as_of": "2026-11-28T13:51:35.549991-05:00",
-      "average_iv_formatted": "19.36%",
+      "iv_as_of": "2026-11-29T11:25:07.422550-05:00",
+      "average_iv_formatted": "20.09%",
       "iv_level": "Normal",
       "historical_reference": {
         "historical_avg": 0.16,
         "historical_avg_formatted": "16%",
         "typical_low": 0.11,
         "typical_high": 0.23,
-        "current_vs_average": 0.0336,
-        "current_vs_average_pct": "20.97%"
+        "current_vs_average": 0.0409,
+        "current_vs_average_pct": "25.55%"
       }
     }
   }
