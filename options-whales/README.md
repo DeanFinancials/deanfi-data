@@ -17,21 +17,38 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 
 ## Summary JSON Structure
 
+Trimmed. Other top-level blocks: `big_whale_sentiment`, `top_bullish_trades`, `top_bearish_trades`, `tier_breakdown`, `expiration_breakdown`, `top_sectors` and `sweeps_summary`.
+
 ```json
 {
   "_README": { /* methodology and field descriptions */ },
   "metadata": {
-    "generated_at": "2025-12-17T02:00:00Z",
-    "tickers_scanned": 503,
-    "tickers_with_whales": 142,
-    "total_whale_trades": 892
+    "generated_at": "2026-11-28T19:30:36Z",
+    "lookback_start": "2026-11-20",
+    "lookback_end": "2026-11-27",
+    "trading_days": 5,
+    "data_source": "Alpaca Markets Options API",
+    "tickers_scanned": 500,
+    "tickers_with_whales": 276,
+    "total_whale_trades": 1178,
+    "sweeps_detected": 31,
+    "incomplete_tickers": [],
+    "api_requests": 6252,
+    "unqueryable_contracts": { "FOXA": 164 }
   },
   "overall_sentiment": {
     "direction": "BULLISH",
     "call_premium_total": 45000000,
     "put_premium_total": 32000000,
-    "call_put_ratio": 1.41
+    "call_put_ratio": 1.41,
+    "call_count": 0,
+    "put_count": 0,
+    "total_whale_trades": 1178,
+    "net_premium": 13000000
   },
+  "daily_premium": [
+    { "date": "2026-11-20", "call_premium": 0, "put_premium": 0, "trade_count": 0 }
+  ],
   "sector_sentiment": {
     "Information Technology": { /* sector metrics */ },
     "Financials": { /* sector metrics */ }
@@ -39,25 +56,35 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 }
 ```
 
+`daily_premium` has one row per lookback session, oldest first, with zeros for a session without trades. A trade's session is its New York date; the rows sum to `call_premium_total` and `put_premium_total` (a trade without a usable timestamp is left out).
+
 ## Trades JSON Structure
 
 ```json
 {
   "_README": { /* methodology and field descriptions */ },
   "metadata": { /* same as summary */ },
-  "sweeps": [
-    {
-      "sweep_id": "MS-sweep-1",
-      "total_premium": 1250000,
-      "legs": 4
-    }
-  ],
+  "sweeps_summary": {
+    "total_count": 31,
+    "total_premium": 0,
+    "bullish_count": 0,
+    "bullish_premium": 0,
+    "bearish_count": 0,
+    "bearish_premium": 0,
+    "top_sweeps": [
+      { "underlying": "MS", "legs": 4, "total_premium": 1250000, "total_contracts": 0, "sentiment": "BULLISH", "strikes": [ ] }
+    ]
+  },
   "by_ticker": {
     "MS": {
       "sentiment": "BULLISH",
       "call_premium": 1500000,
       "put_premium": 200000,
-      "trades": [ /* individual trades */ ]
+      "call_put_ratio": 7.5,
+      "trade_count": 0,
+      "sector": "Financials",
+      "effective_threshold": { },
+      "trades": [ /* contract, type, strike, expiration, dte, premium, contracts, tier, timestamp */ ]
     }
   }
 }
@@ -89,7 +116,7 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 
 ## Usage Notes
 
-1. **Sweep Detection**: Trades marked with `is_sweep: true` are part of rapid multi-leg orders, often indicating aggressive institutional positioning.
+1. **Sweep Detection**: `is_sweep: true` and `sweep_id` appear only on trades that are legs of a detected sweep (rapid multi-leg orders, often aggressive institutional positioning).
 
 2. **Dynamic Thresholds**: Each ticker has an `effective_threshold` that was applied. All tickers use the same tiers (no size multiplier).
 
@@ -105,4 +132,4 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 
 ## Data Collection
 
-Collected via [deanfi-collectors](https://github.com/GibsonNeo/deanfi-collectors/tree/main/optionswhales) using Alpaca Markets API.
+Collected via [deanfi-collectors](https://github.com/DeanFinancials/deanfi-collectors/tree/main/optionswhales) using Alpaca Markets API.

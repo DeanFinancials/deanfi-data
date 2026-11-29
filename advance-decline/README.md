@@ -1,56 +1,54 @@
 # Advance/Decline Data
 
-Market breadth indicators updated every 15 minutes during market hours (9:30am - 4:15pm ET).
+S&P 500 market breadth indicators, updated every 15 minutes on weekdays from 8:00am to 5:00pm ET, plus a post-close run (~5:05pm ET on NYSE trading days).
 
 ## Files
 
-- **`daily_breadth.json`** - Daily advances, declines, and volume metrics
-- **`ad_line_historical.json`** - 1-year historical advance/decline line
-- **`ma_percentage_historical.json`** - Moving average breadth (50-day & 200-day)
-- **`highs_lows_historical.json`** - 52-week highs and lows percentage
+- **`daily_breadth.json`** - Latest session's advances, declines, volume, 52-week highs/lows and moving average participation
+- **`ad_line_historical.json`** - Advance/decline line, about 2 years of sessions
+- **`ma_percentage_historical.json`** - Percent of stocks above their 20-, 50- and 200-day moving averages
+- **`highs_lows_historical.json`** - Stocks near 52-week highs and lows (within 1%)
+- **`volume_metrics_historical.json`** - Advancing/declining volume, rolling 60 sessions
 
 ## Data Format
 
 ### daily_breadth.json
 
+Trimmed; each block also has an `interpretation`, and `field_descriptions` explains every field.
+
 ```json
 {
   "metadata": {
-    "generated_at": "2025-11-17T15:00:00Z",
-    "source": "Yahoo Finance",
-    "total_tickers": 503,
-    "trading_day": "2025-11-17"
+    "generated_at": "2026-11-28T18:50:42.522175+00:00",
+    "data_source": "Yahoo Finance (yfinance)",
+    "universe": "S&P 500",
+    "total_stocks_analyzed": 503,
+    "description": "...",
+    "calculation_note": "..."
   },
-  "summary": {
-    "advances": 320,
-    "declines": 150,
-    "unchanged": 33,
-    "advance_decline_ratio": 2.13,
-    "advancing_volume": 8500000000,
-    "declining_volume": 3200000000,
-    "volume_ratio": 2.66,
-    "new_highs_52w": 45,
-    "new_lows_52w": 12,
-    "above_50d_ma": 380,
-    "above_200d_ma": 420,
-    "pct_above_50d_ma": 75.5,
-    "pct_above_200d_ma": 83.5
+  "field_descriptions": { ... },
+  "data": {
+    "date": "2026-11-27",
+    "advances_declines": { "advances": 0, "declines": 0, "unchanged": 0, "total_stocks": 503, "advance_decline_ratio": 0, "advance_percentage": 0 },
+    "volume_metrics": { "advancing_volume": 0, "declining_volume": 0, "total_volume": 0, "volume_ratio": 0, "advancing_volume_pct": 0, "excluded_tickers": [] },
+    "new_highs_lows": { "stocks_near_52w_high": 0, "stocks_near_52w_low": 0, "pct_near_52w_high": 0, "pct_near_52w_low": 0, "high_low_ratio": 0 },
+    "moving_averages": { "above_20_day_ma": { ... }, "above_50_day_ma": { ... }, "above_200_day_ma": { ... } }
   }
 }
 ```
 
 ## Update Schedule
 
-- **Frequency:** Every 15 minutes
-- **Hours:** 9:30am - 4:15pm ET
-- **Days:** Monday - Friday (market days)
+- **Frequency:** Every 15 minutes, plus a post-close run (~5:05pm ET)
+- **Hours:** 8:00am - 5:00pm ET
+- **Days:** Monday - Friday
 
 ## Access
 
 ```javascript
-const url = 'https://raw.githubusercontent.com/GibsonNeo/deanfi-data/main/advance-decline/daily_breadth.json';
+const url = 'https://r2.deanfi.com/advance-decline/daily_breadth.json';
 ```
 
 ## Collector Script
 
-Data is collected by: [`deanfi-collectors/advancedecline`](https://github.com/GibsonNeo/deanfi-collectors/tree/main/advancedecline)
+Data is collected by: [`deanfi-collectors/advancedecline`](https://github.com/DeanFinancials/deanfi-collectors/tree/main/advancedecline)

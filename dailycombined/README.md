@@ -30,7 +30,7 @@ Comprehensive S&P 500 breadth indicators:
 **Sources:** `major-indexes/*.json` (snapshot versions)
 
 Latest prices and changes for:
-- **US Major Indices:** S&P 500, Dow Jones, Nasdaq, Russell 2000
+- **US Major Indices:** S&P 500, Dow Jones, Nasdaq Composite, Nasdaq 100, Russell 2000, VIX (keyed by symbol, e.g. `^GSPC`)
 - **US Sectors:** All 11 GICS sectors (XLK, XLF, XLV, etc.)
 - **Growth vs Value:** Growth and value style indices
 - **International:** Major global indices (FTSE, DAX, Nikkei, etc.)
@@ -50,14 +50,14 @@ Mean reversion opportunity indicators:
 
 Current volatility levels:
 - **VIX Options:** VIX term structure and skew analysis
-- **Major Indices:** IV levels for SPX, NDX, RUT
+- **Major Indices:** IV levels for SPY, QQQ, IWM, DIA
 - **Sector ETFs:** Volatility across all 11 sectors
 
 ### 5. News (`news`)
 **Sources:** `daily-news/*.json`
 
 Latest market news:
-- **Top News:** Top 25 general market news stories
+- **Top News:** Top 100 general market news stories
 - **Sector News:** News organized by GICS sector
 
 **Writer-friendly (additive):** the combined snapshot also includes `data.news.normalized` with consistent fields:
@@ -75,7 +75,7 @@ Economic indicators:
 ### 7. Weekly Data (`weekly`) *(when available)*
 **Sources:** `earnings-calendar/*.json`, `earnings-surprises/*.json`
 
-Updated weekly on Sundays:
+Updated each trading-day evening:
 - **Earnings Calendar:** Upcoming earnings announcements
 - **Earnings Surprises:** Recent earnings beats/misses
 
@@ -86,6 +86,24 @@ Daily support/resistence reference levels for major index ETFs:
 - Traditional pivots: `P, R1, R2, S1, S2`
 - Fibonacci pivots: `FP, FR1, FR2, FS1, FS2`
 - Trend references: `SMA20, SMA50, SMA200`
+
+### 9. Fund Flows (`fund_flows`)
+**Source:** `etf-fund-flows/etf_flows_latest.json` (or `daily/<as_of>.json`), via `dailycombined/fund_flows.py`
+
+The compact ETFIQ block also used for `optional_context.fund_flows` (see Market Pulse Input below).
+
+### 10. Options and Stock Whales (`options_whales`, `stock_whales`)
+**Sources:** `options-whales/options_whale_summary.json`, `stock-whales/stock_whale_summary.json`
+
+The whale summaries as published, including sentiment, top trades, tier and sector breakdowns.
+
+### 11. Market Catalysts (`market_catalysts`)
+**Source:** `daily-news/market_catalysts.json`
+
+The ranked catalysts for the session (`metadata`, `ranked`).
+
+### 12. Writer-Ready Tables (`writer_ready`)
+Pre-computed tables for article writers: breadth, major indexes, sector leaders and laggards, volatility, technical levels, 3- and 5-day index and VIX tables, the 5-day SPY SMA table and 5-day breadth lookback (see File Structure).
 
 ## File Structure
 
@@ -104,7 +122,8 @@ Daily support/resistence reference levels for major index ETFs:
       "major_indexes": { "status": "ok" },
       "news_top": { "status": "ok" },
       "news_sectors": { "status": "ok" },
-      "writer_ready": { "status": "ok" }
+      "writer_ready": { "status": "ok" },
+      ...
     },
     "total_sources": 20,
     "categories_included": ["market_breadth", "major_indexes", ...],
@@ -131,6 +150,7 @@ Daily support/resistence reference levels for major index ETFs:
       "ma_spreads": { ... },
       "price_vs_ma": { ... }
     },
+    "support_resistence": { "SPY": { ... }, "QQQ": { ... }, "IWM": { ... }, "DIA": { ... } },
     "implied_volatility": {
       "vix_options": { ... },
       "major_indices": { ... },
@@ -171,6 +191,10 @@ Daily support/resistence reference levels for major index ETFs:
       "earnings_calendar": { ... },
       "earnings_surprises": { ... }
     },
+    "fund_flows": { ... },
+    "options_whales": { ... },
+    "stock_whales": { ... },
+    "market_catalysts": { "metadata": { ... }, "ranked": [ ... ] },
     "writer_ready": {
       "breadth_table": {
         "market_date": "YYYY-MM-DD",
@@ -232,7 +256,11 @@ Daily support/resistence reference levels for major index ETFs:
           "fibonacci_pivots": { "FP": 0, "FR1": 0, "FR2": 0, "FS1": 0, "FS2": 0 },
           "sma": { "SMA20": 0, "SMA50": 0, "SMA200": 0 }
         }
-      }
+      },
+      "index_table_5day": { ... },
+      "vix_table_5day": { ... },
+      "spy_sma_table_5day": { ... },
+      "breadth_lookback_5day": { ... }
     }
   }
 }
@@ -275,38 +303,22 @@ snapshot = response.json()
 
 # Access data
 market_breadth = snapshot['data']['market_breadth']
-sp500 = snapshot['data']['major_indexes']['us_major']['SPY']
+sp500 = snapshot['data']['major_indexes']['us_major']['^GSPC']
 
 print(f"S&P 500 Advances: {market_breadth['advances_declines']['advances']}")
-print(f"S&P 500 Price: ${sp500['price']}")
+print(f"S&P 500 Price: {sp500['current_price']}")
 ```
-
-## Benefits
-
-### For Developers
-- **Single API Call:** Get all daily market data in one request
-- **Reduced Latency:** One file = one network round-trip
-- **Simpler Code:** No need to orchestrate multiple fetches
-- **Consistent Structure:** Predictable JSON schema
-
-### For Applications
-- **Faster Page Loads:** Fewer HTTP requests
-- **Lower Bandwidth:** Combined data is more efficient than separate files
-- **Better UX:** All data arrives together, no loading waterfalls
-- **Edge Caching:** Single file is easier to cache at CDN edge
 
 ## File Size
 
-Typical file size: **~800 KB–1.4 MB** (uncompressed JSON)
-
-With gzip compression (automatic with most CDNs): typically **~150–350 KB**
+About **1.7 MB** uncompressed and **~230 KB** gzipped; the size varies with news and whale content.
 
 ## Automation
 
 ### Generation Script
 - **Location:** `dailycombined/combine_daily_snapshots.py`
 - **Language:** Python 3.11+
-- **Dependencies:** None (uses only standard library)
+- **Dependencies:** standard library; `openai` only for the optional AI ranker. The validator (`validate_market_pulse_input.py`) needs `jsonschema`. The workflow installs both
 
 ### GitHub Actions Workflow
 - **Location:** `.github/workflows/combine-daily-snapshots.yml`
@@ -319,7 +331,7 @@ With gzip compression (automatic with most CDNs): typically **~150–350 KB**
 
 **`optional_context.fund_flows`** (built by `dailycombined/fund_flows.py` from the ETFIQ file `etf-fund-flows/etf_flows_latest.json`, or `daily/<as_of>.json` for the newest edition on or before the market date):
 - A compact block: `as_of` (ETFIQ flow date) and `order_date` (the session whose orders it holds), `source` (ETFIQ url and `cite_as`), `coverage` (`statement`, `short` caveat, `excluded_issuers`), `headline` 1D and 1W (ETFIQ's last five trading days) covered totals, `categories` and `desks` 1D/1W, `rotation_top` (3 largest 1W sector, region or bond-duration moves by flow %), `top_movers` (3 in and 3 out with any round trip, 1D and 1W), `unusual` (ETFIQ unusual flags among the barometer and crypto funds, or any of $2B+), `crypto` and `relevance`
-- `included` only when the edition's `order_date` is one of the 3 NYSE sessions ending on the market date (sessions from the `^GSPC` history, or `NYSE_HOLIDAYS` in `fund_flows.py` when the history stops short; add each new year's holidays there) (otherwise `omitted_stale`) and at least one threshold in `FUND_FLOW_THRESHOLDS` is met (otherwise `omitted_low_relevance`). It is also `omitted_low_relevance` (reason `edition already reported ...`) when the previously committed `dailycombined/market_pulse_input.json`, for an earlier market date, already reported the same ETFIQ `as_of`, so a skipped ETFIQ edition does not repeat flows in the next article. Every run records `optional_context.fund_flows.last_reported` (`as_of`, `market_date`) and carries it forward while the block is omitted, so a rerun after a suppressed day stays suppressed. `relevance.triggers` lists the thresholds met in priority order (headline, category or desk, rotation, single fund, crypto); `relevance.lead` is the one the writer leads with
+- `included` only when the edition's `order_date` is one of the 3 NYSE sessions ending on the market date (sessions from the `^GSPC` history, or `NYSE_HOLIDAYS` in `fund_flows.py` when the history stops short; add each new year's holidays and early closes there, and the year to `NYSE_CALENDAR_YEARS`) (otherwise `omitted_stale`) and at least one threshold in `FUND_FLOW_THRESHOLDS` is met (otherwise `omitted_low_relevance`). It is also `omitted_low_relevance` (reason `edition already reported ...`) when the previously committed `dailycombined/market_pulse_input.json`, for an earlier market date, already reported the same ETFIQ `as_of`, so a skipped ETFIQ edition does not repeat flows in the next article. Every run records `optional_context.fund_flows.last_reported` (`as_of`, `market_date`) and carries it forward while the block is omitted, so a rerun after a suppressed day stays suppressed. `relevance.triggers` lists the thresholds met in priority order (headline, category or desk, rotation, single fund, crypto); `relevance.lead` is the one the writer leads with
 - `coverage.short` gives the share of US ETF assets as the nearest whole percent, halves rounded up (57.5 becomes ~58%), the same rule as the website dashboard
 - Covered funds only (about 57.5% of US ETF assets on 2026-11-25): never call the total "US ETF flows". Null means no data, never 0. The schema requires the block's shape when `included`, and the validator requires an etfiq.com source link
 
@@ -357,9 +369,9 @@ Schema: `dailycombined/market_pulse_input.schema.json`. Besides `core` and `opti
 Each data source includes its own `last_updated` timestamp in the metadata. The combined snapshot's `generated_at` timestamp shows when the combination was performed.
 
 **Typical Update Times (ET):**
-- Economy indicators: 8:00am, 12:00pm
+- Economy indicators: weekdays 9am & 12pm EST / 10am & 1pm EDT
 - Daily news: trading-day evenings from about 9pm
-- Market data (15-min updates): 9:03am - 4:33pm
+- Market data (15-min updates): weekdays 8:00am - 5:00pm, plus a post-close run (~5:05pm)
 - **Combined snapshot:** trading-day evenings from about 9pm (after daily-news; see Update Schedule)
 
 ## Error Handling
@@ -378,8 +390,6 @@ The metadata shows exactly which sources were successfully included.
   - `major-indexes/README.md`
   - `meanreversion/README.md`
   - `implied-volatility/README.md`
-  - `daily-news/README.md`
-  - `economy-breadth/README.md`
 
 - **Historical Data:** For time-series analysis, use the `*_historical.json` files in respective directories
 

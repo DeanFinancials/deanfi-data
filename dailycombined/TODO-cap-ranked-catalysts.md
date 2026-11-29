@@ -2,21 +2,21 @@
 
 ## Why
 
-`market_pulse_input.json` is the contract feeding the deanfi-website Market Pulse article generator. As of 2026-05-18 it was shipping 164 ranked catalysts (~790 KB payload). The website's only sane use of that list is rendering the top ~12 in the "Headlines Moving Markets" section.
+`market_pulse_input.json` is the contract feeding the deanfi-website Market Pulse article generator. It ships every ranked catalyst (about 170, in a ~900 KB file). The website's only sane use of that list is rendering the top ~12 in the "Headlines Moving Markets" section.
 
-This caused three downstream validator failures in [scripts/market-pulse/](../../deanfi-website/scripts/market-pulse/) — all symptoms of the same root cause: shipping more catalysts than the consumer can render.
+This caused three downstream validator failures in deanfi-website `scripts/market-pulse/` — all symptoms of the same root cause: shipping more catalysts than the consumer can render.
 
 1. **"Too many em dash placeholders"** — em-dash separator per catalyst pushed body count past the markdown validator's 40-em-dash ceiling.
 2. **"Source link missing for catalyst: …"** — website-side truncation to 12 broke the source-link validator that iterates the full `ranked` list.
 3. **"Grounding catalyst title missing: …"** — same shape mismatch in the data-grounding validator.
 
-The website now caps at 12 defensively (see [`MARKET_PULSE_MAX_RANKED_CATALYSTS` in `runtime-package.mjs`](../../deanfi-website/scripts/market-pulse/runtime-package.mjs)), but the right fix is to make the contract honest: the input file should publish the editorial top-N, not the raw collector dump.
+The website now caps at 12 defensively (see `MARKET_PULSE_MAX_RANKED_CATALYSTS` in deanfi-website `scripts/market-pulse/runtime-package.mjs`), but the right fix is to make the contract honest: the input file should publish the editorial top-N, not the raw collector dump.
 
 ## What to change
 
 ### 1. `dailycombined/combine_daily_snapshots.py`
 
-Current code around line 487–507:
+Current `catalysts_block` in `build_market_pulse_input` (the branch that has catalysts):
 
 ```python
 catalysts = catalyst_integration.apply_market_context(
@@ -38,8 +38,11 @@ catalysts_block = {
     'official_release_kinds': list(release_meta.get('official_release_kinds') or []),
     'completeness': completeness,
     'source_file': 'daily-news/market_catalysts.json',
+    'events': events,
 }
 ```
+
+`ranker_outcome` and `stale_demoted_count` are added after it when present; keep them.
 
 Proposed:
 
@@ -72,6 +75,7 @@ catalysts_block = {
     'official_release_kinds': list(release_meta.get('official_release_kinds') or []),
     'completeness': completeness,
     'source_file': 'daily-news/market_catalysts.json',
+    'events': events,
 }
 ```
 
@@ -79,7 +83,7 @@ Key invariant: **completeness is validated on the full ranked list, not the trun
 
 ### 2. `dailycombined/market_pulse_input.schema.json`
 
-Update the `catalysts` block (lines 45–55):
+Update the `catalysts` block:
 
 ```json
 "catalysts": {
@@ -93,7 +97,8 @@ Update the `catalysts` block (lines 45–55):
       "maxItems": 12
     },
     "ranked_total": { "type": "integer", "minimum": 0 },
-    "ranked_limit": { "type": "integer", "minimum": 1 }
+    "ranked_limit": { "type": "integer", "minimum": 1 },
+    "events": { "$ref": "#/$defs/catalyst_events" }
   }
 }
 ```
@@ -116,7 +121,7 @@ If we go Slim, the schema above is correct as written. If we go Wide, add `"rank
 
 ### 5. Website follow-up (keep, don't remove)
 
-Leave `MARKET_PULSE_MAX_RANKED_CATALYSTS = 12` in [scripts/market-pulse/runtime-package.mjs](../../deanfi-website/scripts/market-pulse/runtime-package.mjs) as a defensive belt-and-suspenders cap. If upstream regresses, or a hand-crafted input file is supplied for testing, the article generator still produces a publishable result. One line, no harm.
+Leave `MARKET_PULSE_MAX_RANKED_CATALYSTS = 12` in deanfi-website `scripts/market-pulse/runtime-package.mjs` as a defensive belt-and-suspenders cap. If upstream regresses, or a hand-crafted input file is supplied for testing, the article generator still produces a publishable result. One line, no harm.
 
 If the website cap and the upstream cap ever diverge, the website cap wins (the smaller number always wins because both are `slice(0, N)`).
 
@@ -136,8 +141,8 @@ If the website cap and the upstream cap ever diverge, the website cap wins (the 
 
 For context when picking up this work, the three CI failures that motivated this doc are reproduced in the website repo's session history around 2026-05-19. The website-side fixes applied that day:
 
-- [scripts/market-pulse/markdown-renderer.mjs](../../deanfi-website/scripts/market-pulse/markdown-renderer.mjs) — replaced ` — ` separator with `. ` in `renderCatalysts`.
-- [scripts/market-pulse/runtime-package.mjs](../../deanfi-website/scripts/market-pulse/runtime-package.mjs) — added `MARKET_PULSE_MAX_RANKED_CATALYSTS` and `trimRankedCatalysts`.
-- [scripts/market-pulse/generate-market-pulse-openai.mjs](../../deanfi-website/scripts/market-pulse/generate-market-pulse-openai.mjs) — passes `runtimePackage` (not raw `marketPulseInput`) to `validateMarketPulseGrounding`.
+- deanfi-website `scripts/market-pulse/markdown-renderer.mjs` — replaced ` — ` separator with `. ` in `renderCatalysts`.
+- deanfi-website `scripts/market-pulse/runtime-package.mjs` — added `MARKET_PULSE_MAX_RANKED_CATALYSTS` and `trimRankedCatalysts`.
+- deanfi-website `scripts/market-pulse/generate-market-pulse-openai.mjs` — passes `runtimePackage` (not raw `marketPulseInput`) to `validateMarketPulseGrounding`.
 
 The upstream change described here makes the website's cap defensive rather than load-bearing.

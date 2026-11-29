@@ -1,12 +1,11 @@
 # DeanFi Data
 
-**Public market data API updated every 15 minutes during market hours**
+**Public market data API: market data every 15 minutes on weekdays, other datasets daily or weekly**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Data Updates](https://img.shields.io/badge/updates-every%2015min-brightgreen)](https://github.com/GibsonNeo/deanfi-collectors)
-[![Collectors](https://img.shields.io/badge/collectors-7%20active-blue)](https://github.com/GibsonNeo/deanfi-collectors)
+[![Data Updates](https://img.shields.io/badge/updates-every%2015min-brightgreen)](https://github.com/DeanFinancials/deanfi-collectors)
 
-Automated market data collection updated by the [deanfi-collectors](https://github.com/GibsonNeo/deanfi-collectors) automation scripts. Free JSON data for developers building financial applications.
+Automated market data collection updated by the [deanfi-collectors](https://github.com/DeanFinancials/deanfi-collectors) automation scripts. Free JSON data for developers building financial applications.
 
 ## 📊 Available Data
 
@@ -15,29 +14,36 @@ Automated market data collection updated by the [deanfi-collectors](https://gith
 | **📦 Combined Snapshot** | [`dailycombined/market_snapshot.json`](dailycombined/market_snapshot.json) | Trading-day evenings, after daily-news (from ~9pm ET) | See metadata |
 | **Daily News** | [`daily-news/top_news.json`](daily-news/top_news.json) | Trading-day evenings (from ~9pm ET) | See metadata |
 | **Sector News** | [`daily-news/sector_news.json`](daily-news/sector_news.json) | Trading-day evenings (from ~9pm ET) | See metadata |
-| **Major Indexes** | [`major-indexes/`](major-indexes/) | Every 15 min (market hours) | See metadata |
-| **Advance/Decline** | [`advance-decline/daily_breadth.json`](advance-decline/daily_breadth.json) | Every 15 min (market hours) | See metadata |
-| **A/D Line Historical** | [`advance-decline/ad_line_historical.json`](advance-decline/ad_line_historical.json) | Every 15 min (market hours) | See metadata |
-| **MA % Historical** | [`advance-decline/ma_percentage_historical.json`](advance-decline/ma_percentage_historical.json) | Every 15 min (market hours) | See metadata |
-| **Mean Reversion** | [`meanreversion/`](meanreversion/) | Every 15 min (market hours) | See metadata |
-| **Analyst Trends** | [`analyst-trends/recommendation_trends.json`](analyst-trends/recommendation_trends.json) | Nightly (11pm ET) | See metadata |
-| **Sector Analysis** | [`analyst-trends/sector_recommendation_trends.json`](analyst-trends/sector_recommendation_trends.json) | Nightly (11pm ET) | See metadata |
-| **Earnings Calendar** | [`earnings-calendar/earnings_calendar.json`](earnings-calendar/earnings_calendar.json) | Nightly (11pm ET) | See metadata |
-| **Earnings Surprises** | [`earnings-surprises/earnings_surprises.json`](earnings-surprises/earnings_surprises.json) | Nightly (11pm ET) | See metadata |
-| **SP100 Growth** | [`sp100growth/sp100growth.json`](sp100growth/sp100growth.json) | Nightly (11:15pm ET) | See metadata |
-| **SP500 Growth** | [`sp500growth/sp500growth.json`](sp500growth/sp500growth.json) | Nightly (11:15pm ET) | See metadata |
-| **Implied Volatility** | [`implied-volatility/`](implied-volatility/) | Every 15 min (market hours) | See metadata |
-| **Economy Indicators** | [`economy-breadth/`](economy-breadth/) | Twice daily (8am & 12pm ET) | See metadata |
+| **Market Catalysts** | [`daily-news/market_catalysts.json`](daily-news/market_catalysts.json) | Trading-day evenings (from ~9pm ET) | See metadata |
+| **Major Indexes** | [`major-indexes/`](major-indexes/) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
+| **Advance/Decline** | [`advance-decline/daily_breadth.json`](advance-decline/daily_breadth.json) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
+| **A/D Line Historical** | [`advance-decline/ad_line_historical.json`](advance-decline/ad_line_historical.json) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
+| **MA % Historical** | [`advance-decline/ma_percentage_historical.json`](advance-decline/ma_percentage_historical.json) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
+| **Mean Reversion** | [`meanreversion/`](meanreversion/) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
+| **Implied Volatility** | [`implied-volatility/`](implied-volatility/) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
+| **Analyst Trends** | [`analyst-trends/recommendation_trends.json`](analyst-trends/recommendation_trends.json) | Weeknights (10pm ET) | See metadata |
+| **Sector Analysis** | [`analyst-trends/sector_recommendation_trends.json`](analyst-trends/sector_recommendation_trends.json) | Weeknights (10pm ET) | See metadata |
+| **Earnings Calendar** | [`earnings-calendar/earnings_calendar.json`](earnings-calendar/earnings_calendar.json) | Trading-day evenings (~8pm ET) | See metadata |
+| **Earnings Surprises** | [`earnings-surprises/earnings_surprises.json`](earnings-surprises/earnings_surprises.json) | Trading-day evenings (~8pm ET) | See metadata |
+| **SP100 Growth** | [`sp100growth/sp100growth.json`](sp100growth/sp100growth.json) | Weeknights (11:15pm EST / 12:15am EDT) | See metadata |
+| **SP500 Growth** | [`sp500growth/sp500growth.json`](sp500growth/sp500growth.json) | Weeknights (11:15pm EST / 12:15am EDT) | See metadata |
+| **Economy Indicators** | [`economy-breadth/`](economy-breadth/) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
+| **Consumer Credit** | [`consumer-credit/consumer_credit.json`](consumer-credit/consumer_credit.json) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
+| **Housing Affordability** | [`housing-affordability/housing_affordability.json`](housing-affordability/housing_affordability.json) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
 | **Options Whales** | [`options-whales/`](options-whales/) | Trading days after the close (~5:10pm ET) | See metadata |
-| **Stock Whales** | [`stock-whales/`](stock-whales/) | Twice daily (12pm & 9pm ET) | See metadata |
+| **Stock Whales** | [`stock-whales/`](stock-whales/) | Hourly in market hours, plus ~8:20pm ET | See metadata |
 | **ETF Fund Flows** | `etf-fund-flows/etf_flows_latest.json`, `etf_flows_history.json`, `daily/` | Nightly when ETFIQ publishes a new edition (data: [ETFIQ](https://etfiq.com/flows/), covered funds only; schema in deanfi-collectors `etffundflows/README.md`) | See metadata |
-| **Support / Resistence** | [`supportresistence/support_resistence.json`](supportresistence/support_resistence.json) | Daily (weekdays) | See metadata |
+| **Support / Resistence** | [`supportresistence/support_resistence.json`](supportresistence/support_resistence.json) | Weekdays (5am ET) | See metadata |
+| **Education Facts** | [`education/facts.json`](education/facts.json) | Weekly (Wednesday night) | — |
+| **Education Topics** | [`education/topics.json`](education/topics.json) | Sunday and Wednesday nights | — |
+
+Schedules are set in deanfi-collectors (`docs/workflows.md`); evening times are when the deanfi-actions-backstop Worker dispatches the run on NYSE trading days.
 
 ## 🚀 Quick Start
 
 ### 📦 Combined Daily Snapshot (Easiest!)
 
-**NEW:** Get all daily market data in a single API call:
+Get all daily market data in a single API call:
 
 ```javascript
 // Single request for all market data
@@ -53,7 +59,7 @@ console.log(snapshot.data.economy);           // Economic indicators
 console.log(snapshot.data.support_resistence); // Pivot points + SMAs (support/resistence)
 ```
 
-**Includes:** Market breadth, major indexes, mean reversion, implied volatility, news, economy data, and weekly earnings data. Updated each trading-day evening after daily-news (from about 9pm ET).
+**Includes:** Market breadth, major indexes, mean reversion, support/resistence, implied volatility, news, economy data, fund flows, options and stock whales, weekly earnings data, market catalysts and writer-ready tables. Updated each trading-day evening after daily-news (from about 9pm ET).
 
 See [`dailycombined/README.md`](dailycombined/README.md) for full documentation, including the Market Pulse input's `metadata.next_market_date`, `catalysts.events` (the next session's scheduled releases and before-open earnings), `catalysts.ranker_outcome`, `catalysts.stale_demoted_count` and `validation.warnings` (e.g. the macro release calendar expiry warning).
 
@@ -61,10 +67,10 @@ See [`dailycombined/README.md`](dailycombined/README.md) for full documentation,
 
 ### Cloudflare R2 Access (Recommended)
 
-High-performance edge access via Cloudflare R2:
+**Base URL:** `https://r2.deanfi.com/` followed by the file's path in this repository (for example `daily-news/top_news.json`).
 
 ```javascript
-// Fetch individual datasets from R2 (faster, no rate limits)
+// Fetch individual datasets from R2
 const url = 'https://r2.deanfi.com/daily-news/top_news.json';
 const response = await fetch(url);
 const data = await response.json();
@@ -73,19 +79,13 @@ console.log(data.metadata); // Check last update time
 console.log(data.articles); // Array of news articles
 ```
 
-**Benefits:**
-- ⚡ **Faster**: ~50ms latency (global edge network)
-- 🚀 **No rate limits**: Unlimited requests
-- 💰 **Free egress**: To Cloudflare services
-- 🌍 **Global CDN**: Cached at 300+ locations
-
 ### Direct JSON Access (GitHub Raw)
 
-Alternative access via GitHub raw URLs:
+Fallback base URL: `https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/`, with the same paths.
 
 ```javascript
 // Fetch latest news from GitHub
-const url = 'https://raw.githubusercontent.com/GibsonNeo/deanfi-data/main/daily-news/top_news.json';
+const url = 'https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/daily-news/top_news.json';
 const response = await fetch(url);
 const data = await response.json();
 
@@ -99,26 +99,24 @@ console.log(data.articles); // Array of news articles
 import requests
 
 # Fetch earnings calendar
-url = 'https://raw.githubusercontent.com/GibsonNeo/deanfi-data/main/earnings-calendar/earnings_calendar.json'
+url = 'https://r2.deanfi.com/earnings-calendar/earnings_calendar.json'
 response = requests.get(url)
 earnings = response.json()
 
 print(f"Last updated: {earnings['metadata']['generated_at']}")
-print(f"Total companies: {earnings['metadata']['total_companies']}")
+print(f"Total events: {earnings['metadata']['total_earnings_events']}")
 ```
 
 ### With Edge Caching (Production)
 
 Fetch from R2 with Cloudflare edge caching (recommended for production):
 
-> **Note**: R2 bucket must contain uploaded files. Verify upload via [Cloudflare Dashboard](https://dash.cloudflare.com) → R2 → your-bucket or run workflow manually from GitHub Actions.
-
 ```javascript
 // Cloudflare Worker or Pages Function
 async function fetchMarketData(category, file) {
   // Prefer R2 for better performance
-  const r2Url = `https://pub-xxxxx.r2.dev/${category}/${file}`;
-  const githubUrl = `https://raw.githubusercontent.com/GibsonNeo/deanfi-data/main/${category}/${file}`;
+  const r2Url = `https://r2.deanfi.com/${category}/${file}`;
+  const githubUrl = `https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/${category}/${file}`;
   
   try {
     // Try R2 first with 15-min cache
@@ -147,127 +145,26 @@ const data = await response.json();
 
 ## 📈 Data Formats
 
-All datasets follow a consistent structure:
+Files do not share one schema. Most have a `metadata` object; the payload key varies by dataset, for example:
 
-### News Data
-```json
-{
-  "metadata": {
-    "generated_at": "2025-11-17T14:30:00Z",
-    "source": "Finnhub API",
-    "total_articles": 100,
-    "lookback_days": 7
-  },
-  "articles": [
-    {
-      "category": "company news",
-      "datetime": 1700236800,
-      "headline": "Apple announces new product line",
-      "id": 123456789,
-      "image": "https://...",
-      "related": "AAPL",
-      "source": "Bloomberg",
-      "summary": "Apple Inc. announced...",
-      "url": "https://..."
-    }
-  ]
-}
-```
+| File | Top-level keys |
+|------|----------------|
+| `daily-news/top_news.json` | `metadata`, `articles` |
+| `earnings-calendar/earnings_calendar.json` | `_README`, `metadata`, `timing_legend`, `earnings_calendar` |
+| `advance-decline/daily_breadth.json` | `metadata`, `field_descriptions`, `data` |
+| `implied-volatility/*_snapshot.json` | `_README`, `data` |
 
-### Earnings Calendar
-```json
-{
-  "metadata": {
-    "generated_at": "2025-11-17T22:00:00Z",
-    "source": "Finnhub API",
-    "total_companies": 250,
-    "date_range": {
-      "from": "2025-11-17",
-      "to": "2025-12-17"
-    }
-  },
-  "data": [
-    {
-      "symbol": "AAPL",
-      "date": "2025-11-20",
-      "epsActual": null,
-      "epsEstimate": 1.52,
-      "hour": "amc",
-      "quarter": 4,
-      "revenueActual": null,
-      "revenueEstimate": 85000000000,
-      "year": 2025
-    }
-  ]
-}
-```
-
-### Market Breadth
-```json
-{
-  "metadata": {
-    "generated_at": "2025-11-17T15:00:00Z",
-    "source": "Yahoo Finance",
-    "total_tickers": 503,
-    "trading_day": "2025-11-17"
-  },
-  "summary": {
-    "advances": 320,
-    "declines": 150,
-    "unchanged": 33,
-    "advance_decline_ratio": 2.13,
-    "advancing_volume": 8500000000,
-    "declining_volume": 3200000000
-  }
-}
-```
-
-## 🔗 API Endpoints
-
-### Cloudflare R2 (Recommended)
-
-**Base URL:** `https://pub-xxxxx.r2.dev/` (replace with your R2 public URL)
-
-Alternative: Configure custom domain → `https://data.deanfinancials.com/`
-
-| Endpoint | Description |
-|----------|-------------|
-| `daily-news/top_news.json` | Top 100 market news articles |
-| `daily-news/sector_news.json` | News grouped by sector (max 9/sector) |
-| `analyst-trends/recommendation_trends.json` | Buy/hold/sell recommendation changes |
-| `analyst-trends/sector_recommendation_trends.json` | Aggregated by GICS sector |
-| `earnings-calendar/earnings_calendar.json` | 30 days forward earnings releases |
-| `earnings-surprises/earnings_surprises.json` | Last 4 quarters EPS vs estimates |
-| `advance-decline/daily_breadth.json` | Daily market breadth metrics |
-| `advance-decline/ad_line_historical.json` | 1-year advance/decline line |
-| `advance-decline/ma_percentage_historical.json` | Moving average breadth (50/200 day) |
-| `major-indexes/` | Multiple index tracking files |
-| `implied-volatility/` | VIX and options volatility data |
-
-### GitHub Raw URLs (Fallback)
-
-**Base URL:** `https://raw.githubusercontent.com/GibsonNeo/deanfi-data/main/`
-
-Same endpoints as above, append to base URL.
-
-## 📅 Update Schedule
-
-| Frequency | Time (ET) | Datasets |
-|-----------|-----------|----------|
-| **Every 15 min** | 9:30am - 4:15pm Mon-Fri | Market breadth, Major indexes, Implied volatility |
-| **Trading-day evenings** | from ~9pm (deanfi-collectors `daily-news.yml`) | Daily news, Sector news, catalysts |
-| **Weekly** | Sunday 12:00pm | Analyst trends, Earnings calendar, Earnings surprises |
+For fields, see each directory's README and the file's own `_README` or `field_descriptions` block.
 
 ## 📊 Data Freshness
 
-Check the `metadata.generated_at` field in each JSON file for the exact update timestamp:
+Most files record their update time in `metadata.generated_at`; [`data_freshness.json`](data_freshness.json) holds the `last_updated` time of most collector sections.
 
 ```javascript
-const response = await fetch('https://raw.githubusercontent.com/GibsonNeo/deanfi-data/main/daily-news/top_news.json');
+const response = await fetch('https://r2.deanfi.com/daily-news/top_news.json');
 const data = await response.json();
 
 console.log(`Data updated: ${data.metadata.generated_at}`);
-// Output: "Data updated: 2025-11-17T14:30:00Z"
 ```
 
 ## 🔄 Historical Data
@@ -276,7 +173,7 @@ All historical data is available via git history:
 
 ```bash
 # Clone the repository
-git clone https://github.com/GibsonNeo/deanfi-data.git
+git clone https://github.com/DeanFinancials/deanfi-data.git
 
 # View history of a specific file
 git log --follow earnings-calendar/earnings_calendar.json
@@ -288,64 +185,18 @@ cat daily-news/top_news.json
 
 ## 🛠️ How It Works
 
-1. **Data Collection:** [deanfi-collectors](https://github.com/GibsonNeo/deanfi-collectors) runs on GitHub Actions
+1. **Data Collection:** [deanfi-collectors](https://github.com/DeanFinancials/deanfi-collectors) runs on GitHub Actions
 2. **Processing:** Python scripts fetch, validate, and format data
 3. **Git Storage:** Automated commits push JSON files to this repository (only changed files)
-4. **R2 Sync:** GitHub Action uploads changed files to Cloudflare R2 bucket
+4. **R2 Sync:** GitHub Action uploads changed files to Cloudflare R2 bucket; `combine-daily-snapshots.yml` builds and uploads `dailycombined/` itself
 5. **Distribution:** R2 serves files via global edge network (primary) + GitHub raw URLs (fallback)
 6. **Consumption:** Your app fetches JSON from R2 for optimal performance
 
-```
-┌─────────────────────────────────────────────────────┐
-│  GitHub Actions (deanfi-collectors)                 │
-│  ├─ Fetch from APIs (Finnhub, Yahoo Finance)       │
-│  ├─ Process & validate data                        │
-│  └─ Generate JSON outputs                          │
-└────────────┬────────────────────────────────────────┘
-             │ git commit (only changed files)
-             ▼
-┌─────────────────────────────────────────────────────┐
-│  deanfi-data repository (this repo)                 │
-│  ├─ Store JSON files in Git                        │
-│  ├─ Version control & history                      │
-│  └─ Trigger R2 sync workflow                       │
-└────────────┬────────────────────────────────────────┘
-             │ GitHub Action: sync-to-r2.yml
-             │ (uploads only changed files)
-             ▼
-┌─────────────────────────────────────────────────────┐
-│  Cloudflare R2 Bucket                               │
-│  ├─ Global edge caching                            │
-│  ├─ Low latency (~50ms)                            │
-│  └─ No rate limits                                 │
-└────────────┬────────────────────────────────────────┘
-             │
-             ├──────────────────┬─────────────────────┐
-             ▼                  ▼                     ▼
-┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
-│  Your Web App    │  │  Mobile App      │  │  Data Analysis   │
-│  (Astro/React)   │  │  (Native/Web)    │  │  (Python/R)      │
-└──────────────────┘  └──────────────────┘  └──────────────────┘
-```
+### R2 Sync and Reconcile
 
-### R2 Sync Details
+`.github/workflows/sync-to-r2.yml` runs `scripts/r2_mirror.py sync` on each push to `main` that changes JSON: it uploads the added and changed files and deletes the R2 keys of deleted ones, behind delete guards. `.github/workflows/r2-reconcile.yml` (manual, `main` only) finds and deletes orphaned JSON in R2. Triggers, exclusions, protected prefixes, caps and dispatch inputs are in [DEVELOPER_REQUIREMENTS.md](DEVELOPER_REQUIREMENTS.md#github-actions-workflows).
 
-The R2 sync workflow (`.github/workflows/sync-to-r2.yml`) runs `scripts/r2_mirror.py sync` and mirrors only what changed:
-
-- **Trigger**: On push to `main` when `*.json` files change (no cron; see below)
-- **Detection**: `git diff -z --no-renames` across the whole push (`github.event.before..github.sha`); paths are read NUL-delimited and kept verbatim
-- **Upload**: Uploads the JSON files added or changed in the push
-- **Delete**: Deletes the R2 keys of JSON files deleted in the push (a rename deletes the old key). Only paths deleted in git are deleted, and only when every upload succeeded and the push's before SHA was verified (otherwise it uploads `HEAD^..HEAD` only and warns)
-- **Delete guards** (shared with the reconcile workflow): a key must pass a strict allowlist (segments of `[A-Za-z0-9_-]` with single inner dots; no spaces, `%`, `?`, `#`, `.` or `..`), sit under a prefix deanfi-data owns (`OWNED_PREFIXES` / `OWNED_ROOT_KEYS` in `scripts/r2_mirror.py`), not be protected, and not be tracked in `origin/main`, which is re-fetched just before deleting. If `main` moves during the batch, deleting stops and the job fails. Refused and kept keys are logged
-- **Cap**: A push that deletes more than 200 keys uploads but deletes nothing and fails. To apply it, run the workflow manually on `main` with `replay_from_sha` (the push's before SHA) and `allow_large_delete`
-- **Exclusions**: `cache/`, test fixtures (any path containing `/tests/`) and combine's own outputs are never uploaded
-- **Protected keys**: never deleted: `marketpulse/` and `defaults/` (deanfi-website), `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json` and `dailycombined/archive/` (combine-daily-snapshots.yml)
-- **Fallback**: Manual trigger without inputs uploads every tracked JSON file (same exclusions, no deletions)
-- **Combine outputs**: `combine-daily-snapshots.yml` commits with `GITHUB_TOKEN`, which does not trigger this workflow, and uploads `dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json` (only after validation) and `dailycombined/archive/<market_date>/market_pulse_input.json` to R2 itself, so the mirror never uploads them and cannot overwrite a validated input
-
-### R2 Reconcile (orphan cleanup)
-
-`.github/workflows/r2-reconcile.yml` (manual, `main` only) lists the whole bucket through the Cloudflare API and finds orphans: `.json` keys under a prefix deanfi-data owns that are not tracked in the repo and not protected. Non-JSON keys are never touched. Keys outside the owned list are reported as "unowned", and tracked files excluded from the mirror (test fixtures) that are in R2 are reported as "excluded but present"; neither is deleted.
+To clean up orphans:
 
 1. Actions → **R2 Reconcile** → Run workflow on `main` with `apply` unchecked (dry run). Read the job summary; the full plan is in the `r2-reconcile-plan` artifact (`orphans.txt`, `report.json`, `summary.md`).
 2. If the orphan list is right, run it again with `apply` checked. More than 500 orphans also needs `confirm_large_delete`. Apply aborts if `main` moved between planning and deleting; re-run it.
@@ -376,20 +227,15 @@ No Workers or Zone permissions are required for pure bucket/object operations.
 5. Scope: The target account containing the `deanfi-data` bucket
 6. Create & copy token → store as GitHub Secret `CLOUDFLARE_API_TOKEN`
 
-#### CI Secret Requirements
-| Secret | Description |
-|--------|-------------|
-| `CLOUDFLARE_ACCOUNT_ID` | Account ID (from dashboard URL) |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API Token (not R2 access key) |
-| `R2_BUCKET_NAME` | Bucket name (e.g. `deanfi-data`) |
-
-#### Validation Step (Added)
-Workflow now runs:
-```bash
-wrangler whoami
-wrangler r2 bucket list --remote
-```
-If bucket not found or auth fails, the job stops early with guidance.
+#### CI Secrets and Variables
+| Name | Kind | Used by | Description |
+|------|------|---------|-------------|
+| `CLOUDFLARE_ACCOUNT_ID` | Secret | all three workflows | Account ID (from dashboard URL) |
+| `CLOUDFLARE_API_TOKEN` | Secret | all three workflows | Cloudflare API Token (not R2 access key) |
+| `R2_BUCKET_NAME` | Secret | all three workflows | Bucket name (e.g. `deanfi-data`) |
+| `OPENAI_API_KEY` | Secret (optional) | `combine-daily-snapshots.yml` | AI catalyst ranker; unset skips the ranker |
+| `MARKET_PULSE_DISPATCH_TOKEN` | Secret (optional) | `combine-daily-snapshots.yml` | Fine-grained PAT with Actions read/write on `DeanFinancials/deanfi-website`, to dispatch `market-pulse-daily.yml`; unset leaves the website's scheduled run |
+| `MARKET_PULSE_RANKER_MODEL` | Variable (optional) | `combine-daily-snapshots.yml` | Ranker model ID; unset uses the default in `dailycombined/catalyst_ranker.py` |
 
 #### Troubleshooting Matrix
 | Symptom | Likely Cause | Fix |
@@ -399,53 +245,48 @@ If bucket not found or auth fails, the job stops early with guidance.
 | Uploads show success but objects missing | Missing `--remote` flag (local mode) | Ensure `--remote` is present |
 | Bucket not listed | Wrong account or bucket name | Verify `CLOUDFLARE_ACCOUNT_ID` and bucket exists |
 
-#### Optional Improvement
-You can rename the secret to `CLOUDFLARE_R2_API_TOKEN` for clarity (workflow currently uses `CLOUDFLARE_API_TOKEN`).
-
 
 ## 🤝 Contributing
 
 This is a data repository - automated commits only. To improve the data collection:
 
-- **See the code repository:** [deanfi-collectors](https://github.com/GibsonNeo/deanfi-collectors)
-- **Report data issues:** [Open an issue](https://github.com/GibsonNeo/deanfi-data/issues)
-- **Request new datasets:** [Start a discussion](https://github.com/GibsonNeo/deanfi-data/discussions)
+- **See the code repository:** [deanfi-collectors](https://github.com/DeanFinancials/deanfi-collectors)
+- **Report data issues or request new datasets:** [Open an issue](https://github.com/DeanFinancials/deanfi-data/issues)
 
 ## ⚠️ Disclaimers
 
 ### Data Attribution
 - **Finnhub API:** News, earnings, analyst data - [Finnhub Terms](https://finnhub.io/terms)
-- **Yahoo Finance:** Market data, indexes, breadth - [Yahoo Terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+- **Yahoo Finance (yfinance):** Market data, indexes, breadth, implied volatility - [Yahoo Terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+- **FRED (Federal Reserve Bank of St. Louis):** Economy, consumer credit and housing affordability data
+- **Alpaca:** Options and stock whale trades, support/resistence bars
+- **ETFIQ:** ETF fund flows
+- **SEC EDGAR:** S&P 100/500 growth fundamentals
+- **U.S. Treasury, BLS and BEA:** Education facts
+- **RSS feeds:** News and catalysts, alongside Finnhub
 
 ### Usage Terms
 - ✅ Free for personal and commercial use
-- ✅ No rate limits (it's just GitHub hosting!)
 - ✅ No authentication required
 - ⚠️ No guarantees of uptime or accuracy
 - ⚠️ Data is provided as-is for informational purposes
 - ❌ Not financial advice - do your own research
-
-### Rate Limiting
-While there are no API rate limits, please be respectful:
-- ✅ Cache responses (60s recommended)
-- ✅ Use conditional requests (If-Modified-Since header)
-- ❌ Don't hammer the endpoints every second
+- Please be respectful: cache responses (60s recommended), use conditional requests (`If-Modified-Since`), and don't hammer the endpoints every second
 
 ## 📜 License
 
 - **Code:** MIT License (see [LICENSE](LICENSE))
-- **Data:** Subject to original providers' terms (Finnhub, Yahoo Finance)
+- **Data:** Subject to original providers' terms (see Data Attribution)
 
 ## 📞 Support & Contact
 
 - **Website:** [DeanFinancials.com](https://deanfinancials.com)
-- **Code Repository:** [deanfi-collectors](https://github.com/GibsonNeo/deanfi-collectors)
-- **Issues:** [GitHub Issues](https://github.com/GibsonNeo/deanfi-data/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/GibsonNeo/deanfi-data/discussions)
+- **Code Repository:** [deanfi-collectors](https://github.com/DeanFinancials/deanfi-collectors)
+- **Issues:** [GitHub Issues](https://github.com/DeanFinancials/deanfi-data/issues)
 
 ## 🌟 Powered By
 
-- [deanfi-collectors](https://github.com/GibsonNeo/deanfi-collectors) - Data collection automation
+- [deanfi-collectors](https://github.com/DeanFinancials/deanfi-collectors) - Data collection automation
 - [GitHub Actions](https://github.com/features/actions) - Scheduled data updates
 - [Finnhub](https://finnhub.io) - Financial data API
 - [Yahoo Finance](https://finance.yahoo.com) - Market data
@@ -453,4 +294,4 @@ While there are no API rate limits, please be respectful:
 
 ---
 
-**⭐ Star this repo if you find it useful! Updates happen automatically every 15 minutes during market hours.**
+**⭐ Star this repo if you find it useful! Market data updates every 15 minutes on weekdays.**

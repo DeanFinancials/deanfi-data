@@ -4,7 +4,7 @@ Large stock trade ("whale trade") data for S&P 500 constituents with focus on da
 
 ## Overview
 
-This directory contains whale trade data collected by the `stockwhales` collector from `deanfi-collectors`. Data is updated daily during market hours.
+This directory contains whale trade data collected by the `stockwhales` collector from `deanfi-collectors` (methodology: [`stockwhales/README.md`](https://github.com/DeanFinancials/deanfi-collectors/tree/main/stockwhales)). Data is updated hourly in market hours, plus an evening run (see Update Schedule).
 
 ## Data Files
 
@@ -31,6 +31,10 @@ Per-ticker whale trade details including:
   - Inferred direction and confidence
   - Size tier classification
 
+### `sessions/`
+
+The collector's per-session store, `sessions/YYYY-MM-DD.json`, one file per NYSE session (the last 10 are kept, up to 25 trades per ticker each). The collector reads it back to build the 5-session view; consumers should use the two files above.
+
 ## Key Concepts
 
 ### Dark Pool Trades
@@ -52,7 +56,9 @@ Trade direction is inferred using the Lee-Ready algorithm:
 
 - **BUY (95% confidence)**: Trade at/above ask price
 - **SELL (95% confidence)**: Trade at/below bid price
-- **NEUTRAL**: Trade at midpoint
+- **BUY/SELL (50–95% confidence)**: Trade inside the spread, nearer the ask or bid; confidence scales with distance from the midpoint
+- **NEUTRAL (50%)**: Trade at midpoint
+- **UNKNOWN (0%)**: Not yet classified or no valid quote; counted as NEUTRAL. `direction_basis` says why
 
 ### High Confidence Trades
 
@@ -69,8 +75,8 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
 
 ## Collection Parameters
 
-- **Lookback**: 5 trading days (excludes weekends/holidays)
-- **Minimum Thresholds**: 5,000 shares OR $1,000,000 value
+- **Lookback**: 5 NYSE sessions, each the 4:00am–8:00pm ET extended-hours day
+- **Minimum Threshold**: $1,000,000 trade value (share counts are not used); auction, average-price and other non-ordinary prints are excluded (`metadata.excluded_trade_conditions`)
 - **Dynamic Scaling**: Thresholds increase until ≤10 trades per ticker
 - **Max per Ticker**: 20 trades
 
@@ -78,8 +84,8 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
 
 | Time | Description |
 |------|-------------|
-| 12:00 PM ET | Mid-market update |
-| 9:00 PM ET | Post-market update |
+| Hourly at :20, 8:20am–5:20pm EST / 9:20am–6:20pm EDT, weekdays | Session reads during the day |
+| ~8:20 PM ET on NYSE trading days (fallback cron 01:30 UTC) | Evening run that finishes the extended-hours session |
 
 ## Schema Reference
 
@@ -93,8 +99,16 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
     "lookback_start": "ISO date",
     "lookback_end": "ISO date",
     "trading_days": 5,
-    "tickers_scanned": 503,
-    "total_whale_trades": 450
+    "sessions": [ { "date": "ISO date", "complete": true, "in_view": true, "tickers_read": 500 } ],
+    "tickers_scanned": 500,
+    "tickers_skipped": 0,
+    "tickers_rejected": 0,
+    "tickers_cut_by_budget": 0,
+    "total_whale_trades": 2608,
+    "direction_pending": 0,
+    "direction_unknown": { "closing_price": 0, "late_report": 0, "no_quote": 0 },
+    "minimum_value_threshold": 1000000,
+    "excluded_trade_conditions": [ "4", "5", "..." ]
   },
   "overall_sentiment": {
     "direction": "BULLISH|BEARISH|NEUTRAL",
@@ -111,11 +125,13 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
     "pct_of_whale_volume": 50.0
   },
   "sector_sentiment": {
-    "Technology": { /* sentiment stats */ },
-    "Financial Services": { /* ... */ }
+    "Information Technology": { /* sentiment stats */ },
+    "Financials": { /* ... */ }
   }
 }
 ```
+
+Other top-level blocks: `lit_exchange_sentiment`, `top_bullish_trades`, `top_bearish_trades`, `tier_breakdown`, `exchange_breakdown` and `top_sectors`.
 
 ### Trades JSON Structure
 
@@ -126,17 +142,28 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
   "by_ticker": {
     "AAPL": {
       "sentiment": "BULLISH",
+      "high_confidence_sentiment": "BULLISH",
+      "buy_value": 0,
+      "sell_value": 0,
+      "net_value": 0,
+      "buy_sell_ratio": 0,
+      "trade_count": 0,
       "dark_pool_count": 5,
       "dark_pool_value": 40000000,
+      "dark_pool_pct": 0,
+      "sector": "Information Technology",
+      "effective_threshold": { "shares": 0, "value": 1000000 },
       "trades": [
         {
-          "timestamp": "2025-12-17T14:30:00Z",
+          "timestamp": "2026-11-25T19:33:45.222846103Z",
           "price": 175.50,
           "shares": 50000,
           "value": 8775000,
+          "exchange": "D",
           "is_dark_pool": true,
           "direction": "BUY",
           "direction_confidence": 95,
+          "direction_basis": "quote",
           "tier": "Whale"
         }
       ]
@@ -145,16 +172,8 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
 }
 ```
 
-## Use Cases
-
-1. **Institutional Flow Tracking**: Monitor where big money is positioning
-2. **Dark Pool Sentiment**: Identify hidden institutional accumulation/distribution
-3. **Sector Rotation**: Track which sectors are seeing institutional interest
-4. **Trade Ideas**: Follow the smart money into/out of positions
-5. **Risk Management**: Identify potential distribution before price drops
-
 ## Related Data
 
 - `options-whales/`: Large options trades with sweep detection
 - `analyst-trends/`: Analyst recommendations and revisions
-- `major-indexes/`: Market indices and breadth metrics
+- `major-indexes/`: Market indices

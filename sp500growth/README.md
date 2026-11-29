@@ -6,7 +6,7 @@ S&P 500 company growth metrics extracted from SEC EDGAR filings.
 
 | File | Description | Update Frequency |
 |------|-------------|------------------|
-| `sp500growth.json` | Growth metrics for all S&P 500 companies | Nightly (11:15pm ET) |
+| `sp500growth.json` | Growth metrics for all S&P 500 companies | Weeknights (Mon–Fri) at 04:15 UTC (11:15pm EST / 12:15am EDT) |
 
 ## Data Format
 
@@ -14,16 +14,19 @@ S&P 500 company growth metrics extracted from SEC EDGAR filings.
 {
   "_README": { ... },
   "metadata": {
-    "generated_at": "2025-12-08T04:15:00Z",
-    "data_source": "SEC EDGAR + Finnhub",
+    "generated_at": "2026-11-28T13:05:56.694425Z",
+    "data_sources": "SEC EDGAR + yfinance + Alpha Vantage + Finnhub",
     "ticker_count": 500,
-    "successful_extractions": 490,
+    "successful_extractions": 500,
     "universe": "S&P 500"
   },
   "companies": {
     "AAPL": {
       "ticker": "AAPL",
+      "sector": "Information Technology",
+      "cik": "0000320193",
       "company_name": "Apple Inc.",
+      "extracted_at": "...",
       "annual_values": {
         "2024": {"revenue": 391035000000, "eps": 6.08},
         "2023": {"revenue": 383285000000, "eps": 6.13},
@@ -41,11 +44,16 @@ S&P 500 company growth metrics extracted from SEC EDGAR filings.
           "revenue": 383285000000,
           "eps_diluted": 6.11,
           "revenue_yoy": 0.02,
-          "eps_yoy": 0.05
+          "eps_yoy": 0.05,
+          "as_of_quarter": "2024-09-28",
+          "source": "sec"
         },
         "revenue_cagr_3yr": 0.024,
-        "eps_cagr_3yr": 0.019
-      }
+        "eps_cagr_3yr": 0.019,
+        "revenue_cagr_5yr": 0.081,
+        "eps_cagr_5yr": 0.152
+      },
+      "errors": []
     }
   }
 }
@@ -100,14 +108,6 @@ console.log(data.companies.AAPL.growth);
 const highGrowth = Object.values(data.companies).filter(
   c => c.growth.ttm?.revenue_yoy > 0.10
 );
-
-// Group by sector (using sector field from company data)
-const bySector = {};
-for (const company of Object.values(data.companies)) {
-  const sector = company.sector || 'Unknown';
-  if (!bySector[sector]) bySector[sector] = [];
-  bySector[sector].push(company);
-}
 ```
 
 ## Notes

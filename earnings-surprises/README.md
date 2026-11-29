@@ -1,6 +1,6 @@
 # Earnings Surprises
 
-Historical earnings surprises (actual vs estimate) updated weekly on Sundays at 12:00pm ET.
+Historical earnings surprises (actual vs estimate), updated each NYSE trading-day evening (about 8:00pm ET).
 
 ## Files
 
@@ -11,22 +11,25 @@ Historical earnings surprises (actual vs estimate) updated weekly on Sundays at 
 ```json
 {
   "metadata": {
-    "generated_at": "2025-11-17T22:00:00Z",
-    "source": "Finnhub API",
-    "total_tickers": 503,
-    "quarters_to_fetch": 4
+    "data_source": "Finnhub Earnings Surprises API",
+    "api_endpoint": "https://finnhub.io/api/v1/stock/earnings",
+    "generated_at": "2026-11-28 13:02:28",
+    "total_tickers": 500,
+    "quarters_per_ticker": 4,
+    "data_description": "Quarterly earnings surprises for S&P 500 companies"
   },
+  "field_descriptions": { ... },
   "data": {
     "AAPL": [
       {
-        "actual": 1.46,
+        "symbol": "AAPL",
         "estimate": 1.39,
-        "period": "2025-09-30",
-        "quarter": 4,
+        "actual": 1.46,
+        "period": "2026-09-30",
         "surprise": 0.07,
         "surprisePercent": 5.04,
-        "symbol": "AAPL",
-        "year": 2025
+        "year": 2026,
+        "quarter": 3
       }
     ]
   }
@@ -38,20 +41,19 @@ Historical earnings surprises (actual vs estimate) updated weekly on Sundays at 
 - **`actual`** - Reported EPS
 - **`estimate`** - Analyst consensus estimate
 - **`surprise`** - Difference (actual - estimate)
-- **`surprisePercent`** - Percentage surprise ((actual - estimate) / estimate * 100)
+- **`surprisePercent`** - Percentage surprise ((actual - estimate) / |estimate| * 100)
 
 ## Update Schedule
 
-- **Frequency:** Weekly
-- **Day/Time:** Sunday 12:00pm ET
+- **Frequency:** Each NYSE trading day, dispatched about 8:00pm ET (fallback cron weeknights at 04:05 UTC)
 - **History:** Last 4 quarters
 
 ## Access
 
 ```javascript
-const url = 'https://raw.githubusercontent.com/GibsonNeo/deanfi-data/main/earnings-surprises/earnings_surprises.json';
+const url = 'https://r2.deanfi.com/earnings-surprises/earnings_surprises.json';
 ```
 
 ## Collector Script
 
-Data is collected by: [`deanfi-collectors/earningssurprises`](https://github.com/GibsonNeo/deanfi-collectors/tree/main/earningssurprises)
+Data is collected by: [`deanfi-collectors/earningssurprises`](https://github.com/DeanFinancials/deanfi-collectors/tree/main/earningssurprises)

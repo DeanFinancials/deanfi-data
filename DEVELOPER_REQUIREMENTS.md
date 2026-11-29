@@ -15,7 +15,7 @@ This repository serves as a centralized data store for financial market data col
 ```
 ┌─────────────────┐
 │ deanfi-collectors│  ← Python scripts running on GitHub Actions
-│  (Automated)     │     Every 15 min (market hours) or daily/weekly
+│  (Automated)     │     Every 15 min on weekdays, or daily/weekly
 └────────┬─────────┘
          │ git commit & push (only changed files)
          ▼
@@ -30,7 +30,7 @@ This repository serves as a centralized data store for financial market data col
 │  Cloudflare R2   │  ← Cloud object storage
 │  (CDN Storage)   │     Public bucket: deanfi-data
 └────────┬─────────┘
-         │ Direct fetch or custom domain
+         │ https://r2.deanfi.com
          ▼
 ┌──────────────────┐
 │  deanfi-website  │  ← Astro website (SSG/SSR)
@@ -42,73 +42,43 @@ This repository serves as a centralized data store for financial market data col
 
 ```
 deanfi-data/
-├── .github/
-│   └── workflows/
-│       ├── combine-daily-snapshots.yml  # Builds and uploads dailycombined outputs
-│       ├── r2-reconcile.yml        # Manual: find/delete orphaned JSON in R2
-│       └── sync-to-r2.yml          # Mirror changed and deleted JSON to R2
-├── scripts/
-│   └── r2_mirror.py                # Mirror rules, protected prefixes, orphan plan
-├── advance-decline/
-│   ├── ad_line_historical.json
-│   ├── daily_breadth.json
-│   ├── highs_lows_historical.json
-│   └── ma_percentage_historical.json
-├── analyst-trends/
-│   ├── recommendation_trends.json
-│   └── sector_recommendation_trends.json
-├── cache/                           # Metadata cache for collectors
-├── daily-news/
-│   ├── sector_news.json
-│   └── top_news.json
-├── earnings-calendar/
-│   └── earnings_calendar.json
-├── earnings-surprises/
-│   └── earnings_surprises.json
-├── economy-breadth/
-│   ├── growth_output.json
-│   ├── inflation_prices.json
-│   ├── labor_employment.json
-│   └── money_markets.json
-├── implied-volatility/
-│   ├── major_indices_iv_snapshot.json
-│   ├── sector_etfs_iv_snapshot.json
-│   └── vix_options_snapshot.json
-├── major-indexes/
-│   ├── bond_treasury_indices.json
-│   ├── bond_treasury_indices_historical.json
-│   ├── commodity_indices.json
-│   ├── commodity_indices_historical.json
-│   ├── international_major_indices.json
-│   ├── international_major_indices_historical.json
-│   ├── us_growth_value_indices.json
-│   ├── us_growth_value_indices_historical.json
-│   ├── us_major_indices.json
-│   ├── us_major_indices_historical.json
-│   ├── us_sector_indices.json
-│   └── us_sector_indices_historical.json
+├── .github/workflows/
+│   ├── combine-daily-snapshots.yml  # Builds and uploads dailycombined outputs
+│   ├── r2-reconcile.yml             # Manual: find/delete orphaned JSON in R2
+│   └── sync-to-r2.yml               # Mirror changed and deleted JSON to R2
+├── scripts/r2_mirror.py             # Mirror rules, protected prefixes, orphan plan
+├── dailycombined/                   # Combine code, schema, tests and outputs (this repo writes them)
+├── advance-decline/                 # S&P 500 breadth: daily, A/D line, highs/lows, MA %, volume
+├── analyst-trends/                  # Finnhub recommendation trends, per ticker and per sector
+├── consumer-credit/                 # FRED consumer credit
+├── daily-news/                      # Top and sector news, 7-day lookbacks, market_catalysts.json
+├── earnings-calendar/               # Finnhub earnings calendar
+├── earnings-surprises/              # Finnhub EPS surprises
+├── economy-breadth/                 # FRED: growth_output, inflation_prices, labor_employment, money_markets (.json)
+├── education/                       # facts.json, topics.json
+├── etf-fund-flows/                  # ETFIQ flows: latest, history, daily/YYYY-MM-DD.json
+├── housing-affordability/           # FRED housing affordability
+├── implied-volatility/              # VIX, index and sector ETF option IV snapshots
+├── major-indexes/                   # Index snapshots and *_historical.json, ETF prices
+├── meanreversion/                   # Price vs MA and MA spreads, snapshots and history
+├── options-whales/                  # Alpaca options whale summary and trades
+├── sp100growth/, sp500growth/       # Growth fundamentals
+├── stock-whales/                    # Stock whale summary, trades, sessions/ store
+├── supportresistence/               # Pivot points and SMAs
+├── cache/                           # Collector price cache (never mirrored to R2)
+├── data_freshness.json              # Last update per collector section
 ├── metadata.json                    # Global metadata
+├── CHANGELOG_AND_IMPLEMENTATION_LOG.md
+├── DEVELOPER_REQUIREMENTS.md
 ├── LICENSE
 └── README.md
 ```
 
+Producing collector and workflow per directory: deanfi-collectors `docs/collectors.md`.
+
 ## Data Format Standards
 
-All JSON files follow a consistent structure:
-
-```json
-{
-  "metadata": {
-    "generated_at": "ISO 8601 timestamp",
-    "source": "Data source name",
-    "total_records": 0,
-    "...additional metadata..."
-  },
-  "data": [
-    // Array of data records
-  ]
-}
-```
+Files do not share one schema. Most carry a `metadata` object (usually with `generated_at`), many add a `_README` or `field_descriptions` block, and the payload key varies by dataset (`articles`, `earnings_calendar`, `data`, `indices`, `companies`, ...). Check the file itself before relying on a key.
 
 ## GitHub Actions Workflows
 
@@ -125,7 +95,7 @@ All JSON files follow a consistent structure:
 **Trigger**: On push to `main` when `*.json` files change (no schedule; `combine-daily-snapshots.yml` uploads its own outputs); manual dispatch  
 **Runs**: `scripts/r2_mirror.py sync` — upload the push's added/changed JSON, then delete the keys of JSON deleted in it (`git diff -z --no-renames`, paths verbatim)  
 **Upload exclusions**: `cache/`, any path containing `/tests/`, and combine's outputs (`dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json`, `dailycombined/archive/`)  
-**Deletes only when**: every planned upload succeeded; the push's before SHA was verified (else upload-only with a warning); the key passes `guarded_delete` (below); the push deletes at most 200 keys  
+**Deletes only when**: every planned upload succeeded; the push's before SHA was verified (else it uploads `HEAD^..HEAD` only, deletes nothing and warns); the key passes `guarded_delete` (below); the push deletes at most 200 keys  
 **Manual dispatch**: no inputs uploads every tracked JSON file and deletes nothing. `replay_from_sha` (full SHA, `main` only) replays one push; `allow_large_delete` lifts the 200 cap  
 **Concurrency**: Single sync at a time (`r2-sync` group, shared with `r2-reconcile.yml`)
 
@@ -161,13 +131,15 @@ Both lists live in `scripts/r2_mirror.py`:
 
 deanfi-collectors writes to R2 only by pushing to this repo. Add any new external writer's prefix to `PROTECTED_PREFIXES`.
 
-**Required Secrets** (Organization or Repository level):
+**Required Secrets** (Organization or Repository level), used by all three workflows:
 - `CLOUDFLARE_ACCOUNT_ID` - Cloudflare account ID
 - `CLOUDFLARE_API_TOKEN` - API token with R2 read and write permissions (reconcile needs to list objects)
 - `R2_BUCKET_NAME` - Target R2 bucket name (e.g., `deanfi-data`)
 
-**Environment Variables**:
-- None (all configuration via secrets)
+**Optional, `combine-daily-snapshots.yml` only**:
+- Secret `OPENAI_API_KEY` - AI catalyst ranker; unset skips the ranker
+- Secret `MARKET_PULSE_DISPATCH_TOKEN` - fine-grained PAT with Actions read/write on `DeanFinancials/deanfi-website`, to dispatch `market-pulse-daily.yml`; unset leaves the website's scheduled run
+- Repository variable `MARKET_PULSE_RANKER_MODEL` - ranker model ID; unset uses the default in `dailycombined/catalyst_ranker.py`
 
 ## Cloudflare R2 Configuration
 
@@ -176,7 +148,7 @@ deanfi-collectors writes to R2 only by pushing to this repo. Add any new externa
 - **Bucket Name**: `deanfi-data`
 - **Public Access**: Enabled (for direct fetching)
 - **CORS Policy**: Allow all origins for JSON files
-- **Custom Domain**: (Optional) `data.deanfinancials.com`
+- **Public Domain**: `r2.deanfi.com`
 
 ### R2 API Token Permissions
 
@@ -186,19 +158,13 @@ Required permissions for the API token:
 
 ## Data Access Patterns
 
-### Option 1: Direct R2 Public URL
+### Option 1: R2 (Recommended)
 ```javascript
-const response = await fetch('https://pub-xxxxx.r2.dev/daily-news/top_news.json');
+const response = await fetch('https://r2.deanfi.com/daily-news/top_news.json');
 const data = await response.json();
 ```
 
-### Option 2: Custom Domain (Recommended)
-```javascript
-const response = await fetch('https://data.deanfinancials.com/daily-news/top_news.json');
-const data = await response.json();
-```
-
-### Option 3: Via GitHub Raw (Legacy)
+### Option 2: Via GitHub Raw (Legacy)
 ```javascript
 const response = await fetch('https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/daily-news/top_news.json');
 const data = await response.json();
@@ -208,7 +174,7 @@ const data = await response.json();
 
 ### For AI Assistants
 
-1. **Never modify data files directly** - Only deanfi-collectors should update JSON files
+1. **Never modify data files directly** - Only deanfi-collectors and this repo's `combine-daily-snapshots.yml` (which writes `dailycombined/` outputs) update JSON files
 2. **Always update README.md** when adding new data sources or endpoints
 3. **Maintain metadata consistency** across all JSON files
 4. **Document new workflows** in this file and CHANGELOG_AND_IMPLEMENTATION_LOG.md
@@ -228,7 +194,7 @@ const data = await response.json();
 1. Check GitHub Actions tab for `sync-to-r2.yml` workflow runs
 2. Review workflow logs for upload confirmation
 3. Check Cloudflare R2 dashboard for file timestamps
-4. Test data access via public URL or custom domain
+4. Test data access via `https://r2.deanfi.com/<path>`
 
 ### Common Issues
 
@@ -251,7 +217,3 @@ const data = await response.json();
 - [Wrangler CLI Documentation](https://developers.cloudflare.com/workers/wrangler/)
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [GitHub Actions Secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions)
-
-## Version History
-
-- **v1.0.0** (2025-11-22): Initial documentation with R2 sync implementation
