@@ -112,6 +112,14 @@ All JSON files follow a consistent structure:
 
 ## GitHub Actions Workflows
 
+### combine-daily-snapshots.yml
+
+**Trigger**: `workflow_dispatch` from deanfi-collectors `daily-news.yml` after it pushes catalysts (timed by the deanfi-actions-backstop Worker in deanfi-workers from 21:00 ET on NYSE trading days); the Worker's trading-day morning recovery dispatches at 04:30/05:30 ET; fallback cron `10 5 * * 2-6` (00:10 EST / 01:10 EDT), which skips when the breadth session has not closed or is already built (`dailycombined/scheduled_skip.py`). Conditions: `dailycombined/README.md` (Update Schedule)  
+**Fallback stats**: `dailycombined/archive/<market_date>/fallback_stats.json` whenever the core numbers are valid, even if the main input is blocked (`dailycombined/fallback_stats.py`)  
+**Market date**: from `advance-decline/daily_breadth.json`, not the clock, so a start after midnight ET builds the session it follows  
+**Concurrency**: `combine-daily-snapshots` group with `queue: max` and `cancel-in-progress: false`; pending runs wait their turn (up to GitHub's cap of 100) and none is cancelled  
+**Outputs and publishing**: see `dailycombined/README.md` (Automation)
+
 ### sync-to-r2.yml
 
 **Trigger**: On push to `main` when `*.json` files change (no schedule; `combine-daily-snapshots.yml` uploads its own outputs); manual dispatch  

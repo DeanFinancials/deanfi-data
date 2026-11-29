@@ -110,6 +110,24 @@ The Market Pulse article gained earnings, economy, and SPY-close content that de
 
 ### Rationale
 The push sync skipped deletions and renames, so R2 kept serving JSON that no longer existed in the repo.
+
+---
+
+## [2026-11-28] - Combine Cron Becomes a Late Fallback
+
+### Changed
+- `combine-daily-snapshots.yml` fallback cron moved from `00 23 * * 1-5` to `10 5 * * 2-6` (00:10 EST / 01:10 EDT). daily-news (timed by the deanfi-actions-backstop Worker from 21:00 ET) dispatches it, and the Worker adds trading-day 04:30/05:30 ET morning recovery dispatches.
+- Scheduled runs first run `dailycombined/scheduled_skip.py` in a `scheduled-guard` job and skip the build, upload and website dispatch when the breadth session has not closed (16:00 ET), when the public R2 archive already holds its input (HEAD 200), or, with R2 unreachable, when the committed `market_pulse_input.json` is valid for it. Dispatched runs always build.
+- Every build uploads `dailycombined/archive/<market_date>/fallback_stats.json` (`fallback-stats-v1`, `dailycombined/fallback_stats.py`) when the core numbers are valid, even if the main input is blocked.
+- The commit step commits `market_pulse_input.json` only when it passes validation, so an unpublished input never sets `fund_flows` `last_reported` or looks built.
+- Its concurrency adds `queue: max`, so a recovery dispatch never replaces a pending run.
+- `market_pulse_input.json`: catalysts whose `metadata.market_date` differs from the market date are a blocking validation failure (`catalysts.status` `incomplete`).
+- Stock whales are `stale` unless the summary's `metadata.lookback_end` equals the market date, as options whales already were.
+- `metadata.update_schedule` in `market_snapshot.json` describes the new timing.
+
+### Rationale
+The 23:00 UTC cron could fire as early as 18:00 EST / 19:00 EDT, before options whales and the other evening collectors had published, and started the website article from incomplete data; the website then skips the later, complete run because that day's article already exists. The session checks stop a late or partial run from mixing an older session's catalysts or whale window into the article.
+
 ---
 
 ## [2025-12-08] - SP500 Growth Data Added

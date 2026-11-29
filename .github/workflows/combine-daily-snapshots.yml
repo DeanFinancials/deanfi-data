@@ -2,13 +2,24 @@ name: Combine Daily Snapshots
 
 on:
   schedule:
-    - cron: '00 23 * * 1-5'  # Fallback; deanfi-collectors daily-news.yml dispatches this after pushing catalysts.
-  workflow_dispatch:  # Allow manual trigger
+    # Late fallback only (00:10 EST / 01:10 EDT). deanfi-collectors daily-news.yml
+    # dispatches this after pushing catalysts (the deanfi-actions-backstop Worker
+    # starts daily-news from 21:00 ET on trading days). On trading-day mornings the
+    # Worker dispatches it at 04:30/05:30 ET when the public archive for the previous
+    # session is missing (HTTP 404), no combine run is active, and none created at or
+    # after 04:00 ET that morning has failed; it re-runs daily-news at 04:00/04:45 ET
+    # first when needed. The market date comes from the advance-decline data, not the clock, so a
+    # start after midnight still builds the right session. Scheduled runs skip when that
+    # session has not closed or its input is already built (scheduled-guard).
+    - cron: '10 5 * * 2-6'
+  workflow_dispatch:  # daily-news, the Worker's morning recovery, or manual
 
-# One combine at a time; a manual run queued behind the cron run waits instead of
-# racing it for the R2 keys and the commit.
+# One combine at a time. queue: max keeps pending runs (up to GitHub's cap of 100),
+# so a recovery dispatch never replaces one already waiting, instead of racing for
+# the R2 keys and the commit.
 concurrency:
   group: combine-daily-snapshots
+  queue: max
   cancel-in-progress: false
 
 env:
@@ -20,7 +31,37 @@ env:
   MARKET_PULSE_RANKER_MODEL: "${{ vars.MARKET_PULSE_RANKER_MODEL }}"
 
 jobs:
+  # Scheduled runs only: skip the build when the committed Market Pulse input
+  # already covers the breadth session (dailycombined/scheduled_skip.py).
+  # Dispatched runs (daily-news, Worker recovery, manual) always build, and a
+  # failed guard step builds too (continue-on-error leaves skip empty).
+  scheduled-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - name: Checkout deanfi-data repo
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            advance-decline
+            dailycombined
+
+      - name: Skip if this session's input is already built
+        id: guard
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: python3 dailycombined/scheduled_skip.py --repo . --output "$GITHUB_OUTPUT"
+
   combine-snapshots:
+    needs: scheduled-guard
+    if: needs.scheduled-guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -110,6 +151,21 @@ jobs:
       - name: Install Wrangler
         run: npm install -g wrangler@4
       
+      # Whenever the core numbers are valid for the market date, publish them even if
+      # catalysts or other checks block the main input below (dailycombined/fallback_stats.py),
+      # so the website still has the session's stats. Never fails the job.
+      - name: Upload fallback stats to R2
+        continue-on-error: true
+        run: |
+          OUT="$RUNNER_TEMP/fallback_stats.json"
+          if python3 dailycombined/fallback_stats.py dailycombined/market_pulse_input.json "$OUT"; then
+            STATS_DATE="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["market_date"])' "$OUT")"
+            wrangler r2 object put "$R2_BUCKET_NAME/dailycombined/archive/$STATS_DATE/fallback_stats.json" \
+              --file="$OUT" --content-type application/json --remote
+          else
+            echo "::warning title=No fallback stats::Core market data is not valid for the market date."
+          fi
+
       - name: Upload market snapshot to R2
         run: |
           echo "📤 Uploading market_snapshot.json to R2 bucket: $R2_BUCKET_NAME"
@@ -187,9 +243,15 @@ jobs:
             echo "No market_snapshot.json to commit"
             exit 0
           fi
-          if [ -f dailycombined/market_pulse_input.json ]; then
+          # Commit the Market Pulse input only when it passed validation: fund_flows.py
+          # reads the committed input's last_reported, and the scheduled guard and
+          # daily-news read it as "already built", so an invalid one must not land.
+          if python3 dailycombined/validate_market_pulse_input.py dailycombined/market_pulse_input.json >/dev/null 2>&1; then
             git add dailycombined/market_snapshot.json dailycombined/market_pulse_input.json
           else
+            echo "Market Pulse input missing or invalid; committing market_snapshot.json only"
+            # Drop the unstaged input so the push-race `git pull --rebase` below can run.
+            git checkout -- dailycombined/market_pulse_input.json 2>/dev/null || true
             git add dailycombined/market_snapshot.json
           fi
           

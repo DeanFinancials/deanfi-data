@@ -410,7 +410,8 @@ def test_combine_workflow_validates_and_uploads_market_pulse_input():
         '--file="dailycombined/market_pulse_input.json" --remote'
     ) in workflow
     assert workflow.index("Validate Market Pulse input") < workflow.index("Upload Market Pulse input to R2")
-    assert "cron: '00 23 * * 1-5'" in workflow
+    assert "cron: '10 5 * * 2-6'" in workflow
+    assert "group: combine-daily-snapshots\n  queue: max\n  cancel-in-progress: false" in workflow
     assert "permissions:\n      contents: write" in workflow
     assert workflow.index("git commit -m") < workflow.index("git pull --rebase origin main")
     assert "git push origin HEAD:main" in workflow
@@ -567,3 +568,51 @@ def test_core_sector_counts_cover_all_sectors_not_just_leaders_and_laggards():
     shown = len(core["sector_leaders"]) + len(core["sector_laggards"])
     assert counts["total"] >= shown
     assert counts["up"] + counts["down"] + counts["flat"] == counts["total"]
+
+
+def test_catalysts_for_another_session_block_publication():
+    catalysts = {
+        "metadata": {"market_date": "2026-11-25", "expected_min_catalysts": 1},
+        "ranked": [{"url": "https://a.test", "title": "A", "source_tier": "premium"}],
+    }
+    combined = {"metadata": {"market_date": "2026-11-27"}, "data": {}}
+
+    package = combine_daily_snapshots.build_market_pulse_input(combined, catalysts=catalysts)
+
+    assert package["validation"]["is_valid"] is False
+    assert package["catalysts"]["status"] == "incomplete"
+    assert any("2026-11-25" in f and "2026-11-27" in f for f in package["validation"]["blocking_failures"])
+
+
+def test_catalysts_for_the_market_date_do_not_add_a_session_failure():
+    catalysts = {
+        "metadata": {"market_date": "2026-11-27", "expected_min_catalysts": 1},
+        "ranked": [{"url": "https://a.test", "title": "A", "source_tier": "premium"}],
+    }
+    combined = {"metadata": {"market_date": "2026-11-27"}, "data": {}}
+
+    package = combine_daily_snapshots.build_market_pulse_input(combined, catalysts=catalysts)
+
+    assert not any("not the market date" in f for f in package["validation"]["blocking_failures"])
+
+
+def _write_stock_case(tmp_path, lookback_end):
+    _write_options_case(tmp_path, "2026-11-27")
+    (tmp_path / "stock-whales").mkdir()
+    (tmp_path / "stock-whales" / "stock_whale_summary.json").write_text(json.dumps({
+        "metadata": {"generated_at": "2026-11-28T01:30:00Z", "lookback_end": lookback_end},
+        "summary": {"total_whale_trades": 5},
+    }))
+
+
+def test_stock_whales_window_ending_before_market_date_is_stale(tmp_path):
+    _write_stock_case(tmp_path, "2026-11-25")
+    block = combine_daily_snapshots.combine_snapshots(tmp_path)["metadata"]["blocks"]["stock_whales"]
+    assert block["status"] == "stale"
+    assert "2026-11-25" in block["reason"]
+
+
+def test_stock_whales_window_ending_on_market_date_is_not_stale(tmp_path):
+    _write_stock_case(tmp_path, "2026-11-27")
+    combined = combine_daily_snapshots.combine_snapshots(tmp_path)
+    assert combined["metadata"]["blocks"]["stock_whales"]["status"] != "stale"

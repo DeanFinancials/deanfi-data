@@ -12,9 +12,9 @@ Automated market data collection updated by the [deanfi-collectors](https://gith
 
 | Dataset | File | Update Frequency | Last Updated |
 |---------|------|------------------|--------------|
-| **📦 Combined Snapshot** | [`dailycombined/market_snapshot.json`](dailycombined/market_snapshot.json) | Daily after close (4:38pm ET) | See metadata |
-| **Daily News** | [`daily-news/top_news.json`](daily-news/top_news.json) | Twice daily (9:30am & 4pm ET) | See metadata |
-| **Sector News** | [`daily-news/sector_news.json`](daily-news/sector_news.json) | Twice daily (9:30am & 4pm ET) | See metadata |
+| **📦 Combined Snapshot** | [`dailycombined/market_snapshot.json`](dailycombined/market_snapshot.json) | Trading-day evenings, after daily-news (from ~9pm ET) | See metadata |
+| **Daily News** | [`daily-news/top_news.json`](daily-news/top_news.json) | Trading-day evenings (from ~9pm ET) | See metadata |
+| **Sector News** | [`daily-news/sector_news.json`](daily-news/sector_news.json) | Trading-day evenings (from ~9pm ET) | See metadata |
 | **Major Indexes** | [`major-indexes/`](major-indexes/) | Every 15 min (market hours) | See metadata |
 | **Advance/Decline** | [`advance-decline/daily_breadth.json`](advance-decline/daily_breadth.json) | Every 15 min (market hours) | See metadata |
 | **A/D Line Historical** | [`advance-decline/ad_line_historical.json`](advance-decline/ad_line_historical.json) | Every 15 min (market hours) | See metadata |
@@ -28,7 +28,7 @@ Automated market data collection updated by the [deanfi-collectors](https://gith
 | **SP500 Growth** | [`sp500growth/sp500growth.json`](sp500growth/sp500growth.json) | Nightly (11:15pm ET) | See metadata |
 | **Implied Volatility** | [`implied-volatility/`](implied-volatility/) | Every 15 min (market hours) | See metadata |
 | **Economy Indicators** | [`economy-breadth/`](economy-breadth/) | Twice daily (8am & 12pm ET) | See metadata |
-| **Options Whales** | [`options-whales/`](options-whales/) | Twice daily (12pm & 9pm ET) | See metadata |
+| **Options Whales** | [`options-whales/`](options-whales/) | Trading days after the close (~5:10pm ET) | See metadata |
 | **Stock Whales** | [`stock-whales/`](stock-whales/) | Twice daily (12pm & 9pm ET) | See metadata |
 | **ETF Fund Flows** | `etf-fund-flows/etf_flows_latest.json`, `etf_flows_history.json`, `daily/` | Nightly when ETFIQ publishes a new edition (data: [ETFIQ](https://etfiq.com/flows/), covered funds only; schema in deanfi-collectors `etffundflows/README.md`) | See metadata |
 | **Support / Resistence** | [`supportresistence/support_resistence.json`](supportresistence/support_resistence.json) | Daily (weekdays) | See metadata |
@@ -53,7 +53,7 @@ console.log(snapshot.data.economy);           // Economic indicators
 console.log(snapshot.data.support_resistence); // Pivot points + SMAs (support/resistence)
 ```
 
-**Includes:** Market breadth, major indexes, mean reversion, implied volatility, news, economy data, and weekly earnings data. Updated daily at 4:38pm ET.
+**Includes:** Market breadth, major indexes, mean reversion, implied volatility, news, economy data, and weekly earnings data. Updated each trading-day evening after daily-news (from about 9pm ET).
 
 See [`dailycombined/README.md`](dailycombined/README.md) for full documentation, including the Market Pulse input's `catalysts.ranker_outcome`, `catalysts.stale_demoted_count` and `validation.warnings` (e.g. the macro release calendar expiry warning).
 
@@ -255,7 +255,7 @@ Same endpoints as above, append to base URL.
 | Frequency | Time (ET) | Datasets |
 |-----------|-----------|----------|
 | **Every 15 min** | 9:30am - 4:15pm Mon-Fri | Market breadth, Major indexes, Implied volatility |
-| **Twice daily** | 9:30am & 4:00pm Mon-Fri | Daily news, Sector news |
+| **Trading-day evenings** | from ~9pm (deanfi-collectors `daily-news.yml`) | Daily news, Sector news, catalysts |
 | **Weekly** | Sunday 12:00pm | Analyst trends, Earnings calendar, Earnings surprises |
 
 ## 📊 Data Freshness

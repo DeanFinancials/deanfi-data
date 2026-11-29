@@ -6,8 +6,8 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 
 | File | Description | Update Frequency |
 |------|-------------|------------------|
-| `options_whale_summary.json` | Aggregate sentiment and sector analysis | Weekdays @ 23:00 UTC (after the close) |
-| `options_whale_trades.json` | Per-ticker whale trades with full details | Weekdays @ 23:00 UTC (after the close) |
+| `options_whale_summary.json` | Aggregate sentiment and sector analysis | Trading days after the close (deanfi-collectors `options-whales.yml`, ~17:10 ET) |
+| `options_whale_trades.json` | Per-ticker whale trades with full details | Trading days after the close (deanfi-collectors `options-whales.yml`, ~17:10 ET) |
 
 ## Data Source
 
@@ -105,4 +105,4 @@ This directory contains S&P 500 options whale trade data collected from Alpaca M
 
 ## Data Collection
 
-Collected via [deanfi-collectors](../../../deanfi-collectors/optionswhales/) using Alpaca Markets API.
+Collected via [deanfi-collectors](https://github.com/GibsonNeo/deanfi-collectors/tree/main/optionswhales) using Alpaca Markets API.

@@ -8,9 +8,11 @@ The `market_snapshot.json` file combines all daily snapshot data from various ma
 
 ## Update Schedule
 
-- **Frequency:** Every weekday (Monday-Friday) at **4:38 PM ET** (21:38 UTC)
-- **Timing:** Runs 3 minutes after the last daily market data workflow completes
-- **Weekends:** No updates on Saturday/Sunday (markets closed)
+- **Primary trigger:** deanfi-collectors `daily-news.yml` dispatches it after pushing the catalysts. The deanfi-actions-backstop Worker (deanfi-workers) starts daily-news from 21:00 ET on NYSE trading days once the evening collectors (market data close, options whales, ETF flows, earnings, stock whales) have finished; it waits for them until 22:30 ET, then dispatches anyway, and retries a failed daily-news run until 23:30 ET.
+- **Morning recovery:** On trading-day mornings the Worker dispatches combine at 04:30/05:30 ET when the public archive for the previous session is missing (HTTP 404) and no combine run is active and none created at or after 04:00 ET that morning has failed; it also re-runs daily-news at 04:00/04:45 ET first when needed (Friday's session is recovered Monday).
+- **Fallback:** cron `10 5 * * 2-6` (00:10 EST / 01:10 EDT). The market date comes from `advance-decline/daily_breadth.json`, so a run after midnight still builds the session it follows. A scheduled run skips (no upload, no website dispatch) when that session has not closed (16:00 ET, conservative on early-close days), when the public archive already holds its `market_pulse_input.json` (HTTP 200), or, if R2 is unreachable, when the committed `dailycombined/market_pulse_input.json` is valid for it (`dailycombined/scheduled_skip.py`).
+- **Fallback stats:** whenever the core numbers are valid for the market date (S&P 500 close and change, breadth for that date, sector counts), every build uploads `dailycombined/archive/<market_date>/fallback_stats.json` (`schema: fallback-stats-v1`; `dailycombined/fallback_stats.py`), even when catalysts or other checks block the main input.
+- **Weekends and holidays:** no new session, so no new article input
 
 ## Data Included
 
@@ -96,7 +98,7 @@ Daily support/resistence reference levels for major index ETFs:
     "timezone": "America/New_York",
     "generated_at": "2025-11-25T21:38:00.000000+00:00",
     "description": "Combined daily market snapshot from all data collectors",
-    "update_schedule": "Updated after market close (approximately 4:38pm ET on weekdays)",
+    "update_schedule": "Trading-day evenings after daily-news (from 9pm ET), with morning recovery runs",
     "blocks": {
       "market_breadth": { "status": "ok" },
       "major_indexes": { "status": "ok" },
@@ -308,9 +310,10 @@ With gzip compression (automatic with most CDNs): typically **~150–350 KB**
 
 ### GitHub Actions Workflow
 - **Location:** `.github/workflows/combine-daily-snapshots.yml`
-- **Schedule:** `00 23 * * 1-5` (after the daily-news catalysts run; GitHub often starts it hours late)
-- **Deployment:** Uploads `dailycombined/market_snapshot.json` to R2, validates `dailycombined/market_pulse_input.json`, and only then uploads it (plus `dailycombined/archive/<market_date>/market_pulse_input.json`) and dispatches the website's `market-pulse-daily.yml`
-- **Commit:** Also commits both files to this repository. That commit uses `GITHUB_TOKEN`, so it does not trigger `sync-to-r2.yml`
+- **Triggers:** dispatched by deanfi-collectors `daily-news.yml` (Worker-timed from 21:00 ET), the Worker's trading-day 04:30/05:30 ET morning recovery (see Update Schedule), and the fallback cron `10 5 * * 2-6` (see Update Schedule)
+- **Concurrency:** group `combine-daily-snapshots` with `queue: max` and `cancel-in-progress: false`, so pending runs wait in order (up to GitHub's cap of 100) and none is cancelled
+- **Deployment:** Uploads `dailycombined/archive/<market_date>/fallback_stats.json` when the core is valid (see Update Schedule) and `dailycombined/market_snapshot.json` to R2, validates `dailycombined/market_pulse_input.json`, and only then uploads it (plus `dailycombined/archive/<market_date>/market_pulse_input.json`) and dispatches the website's `market-pulse-daily.yml`
+- **Commit:** Also commits both files to this repository, `market_pulse_input.json` only when it passes validation (`fund_flows.py` and the scheduled guard read the committed copy). That commit uses `GITHUB_TOKEN`, so it does not trigger `sync-to-r2.yml`
 
 ## Market Pulse Input (`market_pulse_input.json`)
 
@@ -320,10 +323,13 @@ With gzip compression (automatic with most CDNs): typically **~150–350 KB**
 - `coverage.short` gives the share of US ETF assets as the nearest whole percent, halves rounded up (57.5 becomes ~58%), the same rule as the website dashboard
 - Covered funds only (about 57.5% of US ETF assets on 2026-11-25): never call the total "US ETF flows". Null means no data, never 0. The schema requires the block's shape when `included`, and the validator requires an etfiq.com source link
 
+**`optional_context.options_whales` / `stock_whales`**: `omitted_stale` when the summary's `metadata.lookback_end` is not the market date (the window describes another session)
+
 Schema: `dailycombined/market_pulse_input.schema.json`. Besides `core` and `optional_context`, two more blocks matter for publishing:
 
 **`catalysts`** (built from `daily-news/market_catalysts.json`):
 - `status`: `ready`, `incomplete`, `load_error`, or `phase_2_pending`
+- The file's `metadata.market_date` must equal the market date; otherwise `status` is `incomplete` and validation blocks publication, so an article never mixes sessions
 - `ranked`, `ranking_method` (`deterministic` or `ai`), `official_release_today`, `official_release_kinds`, `completeness`
 - `ranker_outcome` *(when present)*: what the optional AI ranker did, with `model` and `status`: `ai` (model order applied; `ranked_by_model` / `omitted_by_model` counts), `fallback` (deterministic order kept; `reason` says why), or `skipped` (`reason`, e.g. `OPENAI_API_KEY not set`)
 - `stale_demoted_count` *(when present)*: how many stale catalysts were moved to the end of `ranked` (items are demoted, never removed)
@@ -340,9 +346,9 @@ Each data source includes its own `last_updated` timestamp in the metadata. The 
 
 **Typical Update Times (ET):**
 - Economy indicators: 8:00am, 12:00pm
-- Daily news: 9:30am, 4:00pm
+- Daily news: trading-day evenings from about 9pm
 - Market data (15-min updates): 9:03am - 4:33pm
-- **Combined snapshot:** 4:38pm (all daily data included)
+- **Combined snapshot:** trading-day evenings from about 9pm (after daily-news; see Update Schedule)
 
 ## Error Handling
 
