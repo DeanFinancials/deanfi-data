@@ -371,7 +371,7 @@ Each data source includes its own `last_updated` timestamp in the metadata. The 
 **Typical Update Times (ET):**
 - Economy indicators: weekdays 9am & 12pm EST / 10am & 1pm EDT
 - Daily news: trading-day evenings from about 9pm
-- Market data (15-min updates): weekdays 8:00am - 5:00pm, plus a post-close run (~5:05pm)
+- Market data (15-min updates): weekdays 8:00am - 5:00pm, plus post-close runs (~5:05pm on trading days, and 4:20pm EST / 5:20pm EDT by cron)
 - **Combined snapshot:** trading-day evenings from about 9pm (after daily-news; see Update Schedule)
 
 ## Error Handling

@@ -1,6 +1,6 @@
 # Implied Volatility
 
-At-the-money option implied volatility, updated every 15 minutes on weekdays from 8:00am to 5:00pm ET, plus a post-close run (~5:05pm ET on NYSE trading days).
+At-the-money option implied volatility, updated every 15 minutes on weekdays from 8:00am to 5:00pm ET, plus post-close runs (~5:05pm ET on NYSE trading days, and Mon–Fri at 4:20pm EST / 5:20pm EDT by cron).
 
 ## Files
 
@@ -38,7 +38,7 @@ Outside the session, IV that cannot be read is carried forward from the last sna
 
 ## Update Schedule
 
-- **Frequency:** Every 15 minutes, plus a post-close run (~5:05pm ET)
+- **Frequency:** Every 15 minutes, plus post-close runs (~5:05pm ET on NYSE trading days, and 4:20pm EST / 5:20pm EDT by cron)
 - **Hours:** 8:00am - 5:00pm ET
 - **Days:** Monday - Friday
 

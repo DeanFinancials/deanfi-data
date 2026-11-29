@@ -15,29 +15,29 @@ Automated market data collection updated by the [deanfi-collectors](https://gith
 | **Daily News** | [`daily-news/top_news.json`](daily-news/top_news.json) | Trading-day evenings (from ~9pm ET) | See metadata |
 | **Sector News** | [`daily-news/sector_news.json`](daily-news/sector_news.json) | Trading-day evenings (from ~9pm ET) | See metadata |
 | **Market Catalysts** | [`daily-news/market_catalysts.json`](daily-news/market_catalysts.json) | Trading-day evenings (from ~9pm ET) | See metadata |
-| **Major Indexes** | [`major-indexes/`](major-indexes/) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
-| **Advance/Decline** | [`advance-decline/daily_breadth.json`](advance-decline/daily_breadth.json) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
-| **A/D Line Historical** | [`advance-decline/ad_line_historical.json`](advance-decline/ad_line_historical.json) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
-| **MA % Historical** | [`advance-decline/ma_percentage_historical.json`](advance-decline/ma_percentage_historical.json) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
-| **Mean Reversion** | [`meanreversion/`](meanreversion/) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
-| **Implied Volatility** | [`implied-volatility/`](implied-volatility/) | Every 15 min, weekdays 8am–5pm ET, plus a post-close run (~5:05pm ET) | See metadata |
+| **Major Indexes** | [`major-indexes/`](major-indexes/) | Every 15 min, weekdays 8am–5pm ET, plus ~5:05pm ET and 4:20pm EST / 5:20pm EDT | See metadata |
+| **Advance/Decline** | [`advance-decline/daily_breadth.json`](advance-decline/daily_breadth.json) | Every 15 min, weekdays 8am–5pm ET, plus ~5:05pm ET and 4:20pm EST / 5:20pm EDT | See metadata |
+| **A/D Line Historical** | [`advance-decline/ad_line_historical.json`](advance-decline/ad_line_historical.json) | Every 15 min, weekdays 8am–5pm ET, plus ~5:05pm ET and 4:20pm EST / 5:20pm EDT | See metadata |
+| **MA % Historical** | [`advance-decline/ma_percentage_historical.json`](advance-decline/ma_percentage_historical.json) | Every 15 min, weekdays 8am–5pm ET, plus ~5:05pm ET and 4:20pm EST / 5:20pm EDT | See metadata |
+| **Mean Reversion** | [`meanreversion/`](meanreversion/) | Every 15 min, weekdays 8am–5pm ET, plus ~5:05pm ET and 4:20pm EST / 5:20pm EDT | See metadata |
+| **Implied Volatility** | [`implied-volatility/`](implied-volatility/) | Every 15 min, weekdays 8am–5pm ET, plus ~5:05pm ET and 4:20pm EST / 5:20pm EDT | See metadata |
 | **Analyst Trends** | [`analyst-trends/recommendation_trends.json`](analyst-trends/recommendation_trends.json) | Weeknights (10pm ET) | See metadata |
 | **Sector Analysis** | [`analyst-trends/sector_recommendation_trends.json`](analyst-trends/sector_recommendation_trends.json) | Weeknights (10pm ET) | See metadata |
-| **Earnings Calendar** | [`earnings-calendar/earnings_calendar.json`](earnings-calendar/earnings_calendar.json) | Trading-day evenings (~8pm ET) | See metadata |
-| **Earnings Surprises** | [`earnings-surprises/earnings_surprises.json`](earnings-surprises/earnings_surprises.json) | Trading-day evenings (~8pm ET) | See metadata |
+| **Earnings Calendar** | [`earnings-calendar/earnings_calendar.json`](earnings-calendar/earnings_calendar.json) | Trading-day evenings (~8pm ET), plus 10:45pm EST / 11:45pm EDT | See metadata |
+| **Earnings Surprises** | [`earnings-surprises/earnings_surprises.json`](earnings-surprises/earnings_surprises.json) | Trading-day evenings (~8pm ET), plus 11:05pm EST / 12:05am EDT | See metadata |
 | **SP100 Growth** | [`sp100growth/sp100growth.json`](sp100growth/sp100growth.json) | Weeknights (11:15pm EST / 12:15am EDT) | See metadata |
 | **SP500 Growth** | [`sp500growth/sp500growth.json`](sp500growth/sp500growth.json) | Weeknights (11:15pm EST / 12:15am EDT) | See metadata |
 | **Economy Indicators** | [`economy-breadth/`](economy-breadth/) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
 | **Consumer Credit** | [`consumer-credit/consumer_credit.json`](consumer-credit/consumer_credit.json) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
 | **Housing Affordability** | [`housing-affordability/housing_affordability.json`](housing-affordability/housing_affordability.json) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
-| **Options Whales** | [`options-whales/`](options-whales/) | Trading days after the close (~5:10pm ET) | See metadata |
-| **Stock Whales** | [`stock-whales/`](stock-whales/) | Hourly in market hours, plus ~8:20pm ET | See metadata |
+| **Options Whales** | [`options-whales/`](options-whales/) | Weekdays after the close (4:15pm EST / 5:15pm EDT), plus ~5:10pm ET on trading days (retry ~5:15pm ET) | See metadata |
+| **Stock Whales** | [`stock-whales/`](stock-whales/) | Hourly, 8:20am–5:20pm EST / 9:20am–6:20pm EDT, plus ~8:20pm ET and 8:30pm EST / 9:30pm EDT | See metadata |
 | **ETF Fund Flows** | `etf-fund-flows/etf_flows_latest.json`, `etf_flows_history.json`, `daily/` | Nightly when ETFIQ publishes a new edition (data: [ETFIQ](https://etfiq.com/flows/), covered funds only; schema in deanfi-collectors `etffundflows/README.md`) | See metadata |
 | **Support / Resistence** | [`supportresistence/support_resistence.json`](supportresistence/support_resistence.json) | Weekdays (5am ET) | See metadata |
 | **Education Facts** | [`education/facts.json`](education/facts.json) | Weekly (Wednesday night) | — |
 | **Education Topics** | [`education/topics.json`](education/topics.json) | Sunday and Wednesday nights | — |
 
-Schedules are set in deanfi-collectors (`docs/workflows.md`); evening times are when the deanfi-actions-backstop Worker dispatches the run on NYSE trading days.
+Schedules are set in deanfi-collectors (`docs/workflows.md`); evening times are when the deanfi-actions-backstop Worker dispatches the run on NYSE trading days. Each workflow's weekday cron also runs whether or not the Worker did.
 
 ## 🚀 Quick Start
 

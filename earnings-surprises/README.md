@@ -45,7 +45,7 @@ Historical earnings surprises (actual vs estimate), updated each NYSE trading-da
 
 ## Update Schedule
 
-- **Frequency:** Each NYSE trading day, dispatched about 8:00pm ET (fallback cron weeknights at 04:05 UTC)
+- **Frequency:** On NYSE trading days the deanfi-actions-backstop Worker dispatches the workflow at about 8:00pm ET; it also runs on cron `5 4 * * 2-6` (11:05pm EST Mon–Fri / 12:05am EDT Tue–Sat)
 - **History:** Last 4 quarters
 
 ## Access

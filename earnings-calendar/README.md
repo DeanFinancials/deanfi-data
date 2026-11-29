@@ -1,14 +1,12 @@
 # Earnings Calendar
 
-S&P 500 earnings releases, updated each NYSE trading-day evening (about 8:00pm ET).
+Earnings release dates for S&P 500 companies from the Finnhub Earnings Calendar API, with EPS and revenue estimates and, once reported, actuals.
 
 ## Files
 
-- **`earnings_calendar.json`** - Earnings releases from 30 days back to 30 days forward, with EPS and revenue estimates; past events carry actuals
+- **`earnings_calendar.json`** - Earnings events from 30 days before to 30 days after the run date
 
 ## Data Format
-
-Events are sorted newest date first.
 
 ```json
 {
@@ -22,11 +20,10 @@ Events are sorted newest date first.
     "total_earnings_events": 296,
     "api_calls_made": 503
   },
-  "timing_legend": { ... },
+  "timing_legend": { "bmo": "...", "amc": "...", "dmh": "..." },
   "earnings_calendar": [
     {
       "symbol": "CCL",
-      "companyName": "...",
       "date": "2026-12-18",
       "hour": "amc",
       "quarter": 4,
@@ -34,25 +31,31 @@ Events are sorted newest date first.
       "epsEstimate": 0.2215,
       "epsActual": null,
       "revenueEstimate": 6457063320,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "..."
     }
   ]
 }
 ```
 
-`generated_at` is UTC without a zone suffix. `companyName` comes from the Schwab ticker list and is null when the ticker is not listed there.
+- `_README` holds field descriptions, usage notes and the Finnhub free-tier note (one month of history).
+- `generated_at` is UTC without a zone suffix.
+- `earnings_calendar` is sorted by `date`, newest first. Tickers with no event in the range are left out.
+- Values pass through from Finnhub as returned: `epsActual` and `revenueActual` are null until Finnhub has the reported figures (which can lag the report), and estimates can also be null. EPS is non-GAAP; revenue is in dollars.
+- `quarter` and `year` are the fiscal quarter and year.
+- `companyName` comes from the live S&P 500 constituents table, falling back to the Schwab ticker list; null when neither has the ticker.
 
-## Timing Codes
+## Timing Codes (`hour`)
 
 - **`bmo`** - Before Market Open
-- **`amc`** - After Market Close  
+- **`amc`** - After Market Close
 - **`dmh`** - During Market Hours
-- **`""`** (empty string) - Time Not Specified
+- **`""`** (empty string) - Time not specified (not listed in `timing_legend`)
 
-## Update Schedule
+## Coverage and Schedule
 
-- **Frequency:** Each NYSE trading day, dispatched about 8:00pm ET (fallback cron weeknights at 03:45 UTC)
-- **Range:** 30 days back to 30 days forward
+- **Universe:** the current S&P 500 list (Wikipedia, falling back to the Schwab CSV, a GitHub dataset, then a built-in list), one Finnhub call per ticker
+- **Schedule:** on NYSE trading days the deanfi-actions-backstop Worker dispatches the workflow at 8:00pm ET; it also runs on cron `45 3 * * 2-6` (10:45pm EST / 11:45pm EDT, Monday-Friday nights)
 
 ## Access
 
@@ -62,4 +65,4 @@ const url = 'https://r2.deanfi.com/earnings-calendar/earnings_calendar.json';
 
 ## Collector Script
 
-Data is collected by: [`deanfi-collectors/earningscalendar`](https://github.com/DeanFinancials/deanfi-collectors/tree/main/earningscalendar)
+[`deanfi-collectors/earningscalendar`](https://github.com/DeanFinancials/deanfi-collectors/tree/main/earningscalendar), run by `.github/workflows/earnings-calendar.yml`

@@ -1,6 +1,6 @@
 # Advance/Decline Data
 
-S&P 500 market breadth indicators, updated every 15 minutes on weekdays from 8:00am to 5:00pm ET, plus a post-close run (~5:05pm ET on NYSE trading days).
+S&P 500 market breadth indicators, updated every 15 minutes on weekdays from 8:00am to 5:00pm ET, plus post-close runs (~5:05pm ET on NYSE trading days, and Mon–Fri at 4:20pm EST / 5:20pm EDT by cron).
 
 ## Files
 
@@ -39,7 +39,7 @@ Trimmed; each block also has an `interpretation`, and `field_descriptions` expla
 
 ## Update Schedule
 
-- **Frequency:** Every 15 minutes, plus a post-close run (~5:05pm ET)
+- **Frequency:** Every 15 minutes, plus post-close runs (~5:05pm ET on NYSE trading days, and 4:20pm EST / 5:20pm EDT by cron)
 - **Hours:** 8:00am - 5:00pm ET
 - **Days:** Monday - Friday
 

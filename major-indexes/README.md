@@ -1,6 +1,6 @@
 # Major Indexes
 
-Market index tracking, updated every 15 minutes on weekdays from 8:00am to 5:00pm ET, plus a post-close run (~5:05pm ET on NYSE trading days).
+Market index tracking, updated every 15 minutes on weekdays from 8:00am to 5:00pm ET, plus post-close runs (~5:05pm ET on NYSE trading days, and Mon–Fri at 4:20pm EST / 5:20pm EDT by cron).
 
 ## Files
 
@@ -50,7 +50,7 @@ Each snapshot has a `_historical.json` companion with 252 trading days (about 1 
 
 ## Update Schedule
 
-- **Frequency:** Every 15 minutes, plus a post-close run (~5:05pm ET)
+- **Frequency:** Every 15 minutes, plus post-close runs (~5:05pm ET on NYSE trading days, and 4:20pm EST / 5:20pm EDT by cron)
 - **Hours:** 8:00am - 5:00pm ET
 - **Days:** Monday - Friday
 

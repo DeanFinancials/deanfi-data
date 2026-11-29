@@ -10,7 +10,7 @@ doc-sync reads this file. Keep it under 60 lines. Put each glob or phrase in bac
 | Dataset inventory and cadence for consumers | `README.md` (Available Data table) |
 | Combine outputs, Market Pulse input contract | `dailycombined/README.md` |
 | One dataset's files and fields | `<dataset>/README.md` |
-| Collector schedules (source of truth) | deanfi-collectors `docs/workflows.md`; Worker times in deanfi-workers `deanfi-actions-backstop/src/backstop.ts` |
+| Collector schedules (source of truth) | deanfi-collectors `docs/workflows.md` (consumer wording: `shared/update_schedules.py`); Worker times in deanfi-workers `deanfi-actions-backstop/src/backstop.ts` |
 
 ## Code to docs
 

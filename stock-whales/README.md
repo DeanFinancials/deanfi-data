@@ -4,7 +4,7 @@ Large stock trade ("whale trade") data for S&P 500 constituents with focus on da
 
 ## Overview
 
-This directory contains whale trade data collected by the `stockwhales` collector from `deanfi-collectors` (methodology: [`stockwhales/README.md`](https://github.com/DeanFinancials/deanfi-collectors/tree/main/stockwhales)). Data is updated hourly in market hours, plus an evening run (see Update Schedule).
+This directory contains whale trade data collected by the `stockwhales` collector from `deanfi-collectors` (methodology: [`stockwhales/README.md`](https://github.com/DeanFinancials/deanfi-collectors/tree/main/stockwhales)). Data is updated hourly at :20, 8:20am–5:20pm EST / 9:20am–6:20pm EDT on weekdays, plus evening runs (two on NYSE trading days; see Update Schedule).
 
 ## Data Files
 
@@ -77,7 +77,7 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
 
 - **Lookback**: 5 NYSE sessions, each the 4:00am–8:00pm ET extended-hours day
 - **Minimum Threshold**: $1,000,000 trade value (share counts are not used); auction, average-price and other non-ordinary prints are excluded (`metadata.excluded_trade_conditions`)
-- **Dynamic Scaling**: Thresholds increase until ≤10 trades per ticker
+- **Dynamic Scaling**: Thresholds increase until ≤10 trades per ticker; if even the top tier leaves more, up to the 20 largest are kept
 - **Max per Ticker**: 20 trades
 
 ## Update Schedule
@@ -85,7 +85,7 @@ Trades with ≥80% direction confidence are considered "high confidence" and tra
 | Time | Description |
 |------|-------------|
 | Hourly at :20, 8:20am–5:20pm EST / 9:20am–6:20pm EDT, weekdays | Session reads during the day |
-| ~8:20 PM ET on NYSE trading days (fallback cron 01:30 UTC) | Evening run that finishes the extended-hours session |
+| ~8:20pm ET on NYSE trading days (Worker dispatch), and Mon–Fri at 8:30pm EST / 9:30pm EDT (cron) | Evening runs that read the rest of the extended-hours session; a run cut by its scan budget publishes partial progress (`metadata.sessions`) |
 
 ## Schema Reference
 

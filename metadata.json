@@ -4,23 +4,29 @@
   "categories": {
     "daily-news": {
       "last_updated": null,
-      "files": ["top_news.json", "sector_news.json"],
-      "update_frequency": "Every 15 minutes during market hours (9:30am-4:00pm ET)"
+      "files": [
+        "top_news.json",
+        "sector_news.json",
+        "top_news_lookback.json",
+        "sector_news_lookback.json",
+        "market_catalysts.json"
+      ],
+      "update_frequency": "Trading-day evenings from ~9:00pm ET, waiting for the evening collectors until 10:30pm ET, with retries until 11:30pm ET and 4:00am/4:45am ET recovery runs the next trading-day morning if needed; plus a cron run at 11:35pm EST Mon-Fri / 12:35am EDT Tue-Sat (skips holiday nights)"
     },
     "analyst-trends": {
       "last_updated": null,
       "files": ["recommendation_trends.json", "sector_recommendation_trends.json"],
-      "update_frequency": "Daily at 5:00pm ET"
+      "update_frequency": "Weeknights at 10:00pm ET"
     },
     "earnings-calendar": {
       "last_updated": null,
       "files": ["earnings_calendar.json"],
-      "update_frequency": "Daily at 5:00pm ET"
+      "update_frequency": "Trading-day evenings (~8:00pm ET), plus a cron run Mon-Fri at 10:45pm EST / 11:45pm EDT"
     },
     "earnings-surprises": {
       "last_updated": null,
       "files": ["earnings_surprises.json"],
-      "update_frequency": "Daily at 5:00pm ET"
+      "update_frequency": "Trading-day evenings (~8:00pm ET), plus a cron run at 11:05pm EST Mon-Fri / 12:05am EDT Tue-Sat"
     },
     "advance-decline": {
       "last_updated": null,
@@ -28,31 +34,39 @@
         "daily_breadth.json",
         "ad_line_historical.json",
         "ma_percentage_historical.json",
-        "highs_lows_historical.json"
+        "highs_lows_historical.json",
+        "volume_metrics_historical.json"
       ],
-      "update_frequency": "Hourly during market hours (9:00am-5:00pm ET)"
+      "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and Mon-Fri at 4:20pm EST / 5:20pm EDT (cron)"
     },
     "major-indexes": {
       "last_updated": null,
       "files": [
-        "us_major.json",
-        "sectors.json",
-        "growth_value.json",
-        "international.json",
-        "bonds.json",
-        "commodities.json"
+        "us_major_indices.json",
+        "us_major_indices_historical.json",
+        "us_major_etf_prices.json",
+        "us_sector_indices.json",
+        "us_sector_indices_historical.json",
+        "us_growth_value_indices.json",
+        "us_growth_value_indices_historical.json",
+        "international_major_indices.json",
+        "international_major_indices_historical.json",
+        "bond_treasury_indices.json",
+        "bond_treasury_indices_historical.json",
+        "commodity_indices.json",
+        "commodity_indices_historical.json"
       ],
-      "update_frequency": "Every 15 minutes during market hours (9:30am-4:00pm ET)"
+      "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and Mon-Fri at 4:20pm EST / 5:20pm EDT (cron)"
     },
     "implied-volatility": {
       "last_updated": null,
-      "files": ["vix_data.json", "major_indices_iv.json", "sector_etfs_iv.json"],
-      "update_frequency": "Hourly during market hours (9:00am-5:00pm ET)"
+      "files": ["vix_options_snapshot.json", "major_indices_iv_snapshot.json", "sector_etfs_iv_snapshot.json"],
+      "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and Mon-Fri at 4:20pm EST / 5:20pm EDT (cron)"
     }
   },
   "stats": {
     "total_categories": 7,
-    "total_files": 0,
+    "total_files": 30,
     "repository_size_mb": 0
   },
   "data_sources": {

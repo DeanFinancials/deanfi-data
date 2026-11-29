@@ -117,7 +117,7 @@ Lookback: 252 days
 ## 📅 Data Specifications
 
 - **Instruments**: ETFs (SPY, QQQ, IWM) tracking major US indices
-- **Update Frequency**: Every 15 minutes on weekdays, 8:00am - 5:00pm ET, plus a post-close run (~5:05pm ET on NYSE trading days)
+- **Update Frequency**: Every 15 minutes on weekdays, 8:00am - 5:00pm ET, plus post-close runs (~5:05pm ET on NYSE trading days, and Mon–Fri at 4:20pm EST / 5:20pm EDT by cron)
 - **Historical Period**: 504 trading days (~2 years of clean data)
 - **Fetch Period**: 956 trading days (includes 452-day warmup for calculations)
 - **Z-Score Lookback**: 252 trading days (1 year)
