@@ -6,7 +6,7 @@ S&P 500 company growth metrics extracted from SEC EDGAR filings.
 
 | File | Description | Update Frequency |
 |------|-------------|------------------|
-| `sp500growth.json` | Growth metrics for all S&P 500 companies | Weeknights at 04:15 UTC (11:15pm EST Mon–Fri / 12:15am EDT Tue–Sat) |
+| `sp500growth.json` | Growth metrics for all S&P 500 companies | Weekdays at 21:40 UTC (4:40pm EST / 5:40pm EDT), after the close |
 
 ## Data Format
 

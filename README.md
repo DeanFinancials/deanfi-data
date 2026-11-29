@@ -25,8 +25,8 @@ Automated market data collection updated by the [deanfi-collectors](https://gith
 | **Sector Analysis** | [`analyst-trends/sector_recommendation_trends.json`](analyst-trends/sector_recommendation_trends.json) | Weeknights (10pm ET) | See metadata |
 | **Earnings Calendar** | [`earnings-calendar/earnings_calendar.json`](earnings-calendar/earnings_calendar.json) | Trading-day evenings (~8pm ET), plus 10:45pm EST / 11:45pm EDT | See metadata |
 | **Earnings Surprises** | [`earnings-surprises/earnings_surprises.json`](earnings-surprises/earnings_surprises.json) | Trading-day evenings (~8pm ET), plus 11:05pm EST / 12:05am EDT | See metadata |
-| **SP100 Growth** | [`sp100growth/sp100growth.json`](sp100growth/sp100growth.json) | Weeknights (11:15pm EST / 12:15am EDT) | See metadata |
-| **SP500 Growth** | [`sp500growth/sp500growth.json`](sp500growth/sp500growth.json) | Weeknights (11:15pm EST / 12:15am EDT) | See metadata |
+| **SP100 Growth** | [`sp100growth/sp100growth.json`](sp100growth/sp100growth.json) | Weekdays after the close (4:40pm EST / 5:40pm EDT) | See metadata |
+| **SP500 Growth** | [`sp500growth/sp500growth.json`](sp500growth/sp500growth.json) | Weekdays after the close (4:40pm EST / 5:40pm EDT) | See metadata |
 | **Economy Indicators** | [`economy-breadth/`](economy-breadth/) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
 | **Consumer Credit** | [`consumer-credit/consumer_credit.json`](consumer-credit/consumer_credit.json) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
 | **Housing Affordability** | [`housing-affordability/housing_affordability.json`](housing-affordability/housing_affordability.json) | Weekdays, 9am & 12pm EST / 10am & 1pm EDT | See metadata |
