@@ -7,11 +7,12 @@
     "field_descriptions": {
       "date": "Earnings release date (YYYY-MM-DD)",
       "symbol": "Stock ticker symbol",
+      "companyName": "Company name from the live S&P 500 constituents table, falling back to the Schwab ticker list (null when neither lists the ticker)",
       "epsActual": "Actual non-GAAP earnings per share (null if not yet reported)",
       "epsEstimate": "Estimated earnings per share from analyst consensus",
       "revenueActual": "Actual revenue in dollars (null if not yet reported)",
       "revenueEstimate": "Revenue estimate including Finnhub's proprietary estimates",
-      "hour": "Timing of announcement: bmo (before market open), amc (after market close), dmh (during market hours)",
+      "hour": "Timing of announcement: bmo (before market open), amc (after market close), dmh (during market hours), or \"\" (time not specified)",
       "quarter": "Fiscal quarter (1, 2, 3, or 4)",
       "year": "Fiscal year"
     },
@@ -22,20 +23,20 @@
       "timing_patterns": "Group by hour to see which companies report bmo vs amc",
       "calendar_planning": "Use date field to plan trading around earnings events"
     },
-    "update_frequency": "Daily recommended to capture new earnings announcements and updated estimates",
+    "update_frequency": "Trading-day evenings (~8:00pm ET), plus a backup cron run Mon-Fri at 10:45pm EST / 11:45pm EDT that skips when the evening run already succeeded",
     "sorting": "Events sorted by date (most recent first)",
     "note_on_nulls": "epsActual and revenueActual are null for future earnings (not yet reported)"
   },
   "metadata": {
     "data_source": "Finnhub Earnings Calendar API",
-    "generated_at": "2026-11-28 12:29:33",
+    "generated_at": "2026-12-01 01:22:19",
     "date_range": {
-      "from": "2026-10-29",
-      "to": "2026-12-28"
+      "from": "2026-11-01",
+      "to": "2026-12-31"
     },
     "total_tickers_queried": 503,
-    "tickers_with_data": 294,
-    "total_earnings_events": 296,
+    "tickers_with_data": 219,
+    "total_earnings_events": 220,
     "api_calls_made": 503
   },
   "timing_legend": {
@@ -53,7 +54,8 @@
       "epsEstimate": 0.2215,
       "epsActual": null,
       "revenueEstimate": 6457063320,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Carnival Corporation"
     },
     {
       "symbol": "DRI",
@@ -64,7 +66,8 @@
       "epsEstimate": 2.2815,
       "epsActual": null,
       "revenueEstimate": 3303913010,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Darden Restaurants"
     },
     {
       "symbol": "ACN",
@@ -75,7 +78,8 @@
       "epsEstimate": 3.9911,
       "epsActual": null,
       "revenueEstimate": 19584542107,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Accenture"
     },
     {
       "symbol": "CTAS",
@@ -86,7 +90,8 @@
       "epsEstimate": 1.393,
       "epsActual": null,
       "revenueEstimate": 3089232863,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Cintas"
     },
     {
       "symbol": "FDS",
@@ -97,7 +102,8 @@
       "epsEstimate": 5.0447,
       "epsActual": null,
       "revenueEstimate": 649545604,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "FactSet"
     },
     {
       "symbol": "MU",
@@ -108,7 +114,8 @@
       "epsEstimate": 39.3702,
       "epsActual": null,
       "revenueEstimate": 63792594667,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Micron Technology"
     },
     {
       "symbol": "PAYX",
@@ -119,7 +126,8 @@
       "epsEstimate": 1.3009,
       "epsActual": null,
       "revenueEstimate": 1654488603,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Paychex"
     },
     {
       "symbol": "FDX",
@@ -130,7 +138,8 @@
       "epsEstimate": 5.2719,
       "epsActual": null,
       "revenueEstimate": 23855167860,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "FedEx"
     },
     {
       "symbol": "LEN",
@@ -141,7 +150,8 @@
       "epsEstimate": 1.5028,
       "epsActual": null,
       "revenueEstimate": 8927871305,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Lennar"
     },
     {
       "symbol": "NKE",
@@ -152,7 +162,8 @@
       "epsEstimate": 0.3805,
       "epsActual": null,
       "revenueEstimate": 11220683395,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Nike, Inc."
     },
     {
       "symbol": "GIS",
@@ -163,7 +174,8 @@
       "epsEstimate": 0.9563,
       "epsActual": null,
       "revenueEstimate": 4759611678,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "General Mills"
     },
     {
       "symbol": "NDSN",
@@ -174,7 +186,8 @@
       "epsEstimate": 3.5292,
       "epsActual": null,
       "revenueEstimate": 845543076,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Nordson Corporation"
     },
     {
       "symbol": "ORCL",
@@ -185,7 +198,8 @@
       "epsEstimate": 1.934,
       "epsActual": null,
       "revenueEstimate": 21747851113,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Oracle Corporation"
     },
     {
       "symbol": "CIEN",
@@ -196,7 +210,8 @@
       "epsEstimate": 2.1299,
       "epsActual": null,
       "revenueEstimate": 1794467956,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Ciena"
     },
     {
       "symbol": "COST",
@@ -207,7 +222,8 @@
       "epsEstimate": 5.0204,
       "epsActual": null,
       "revenueEstimate": 75976096176,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Costco"
     },
     {
       "symbol": "JBL",
@@ -218,7 +234,8 @@
       "epsEstimate": 4.0907,
       "epsActual": null,
       "revenueEstimate": 11029594910,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Jabil"
     },
     {
       "symbol": "ADBE",
@@ -229,7 +246,8 @@
       "epsEstimate": 6.4551,
       "epsActual": null,
       "revenueEstimate": 6965492239,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Adobe Inc."
     },
     {
       "symbol": "AVGO",
@@ -240,7 +258,8 @@
       "epsEstimate": 3.8912,
       "epsActual": null,
       "revenueEstimate": 35590288667,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Broadcom"
     },
     {
       "symbol": "LULU",
@@ -251,7 +270,8 @@
       "epsEstimate": 1.126,
       "epsActual": null,
       "revenueEstimate": 2361410364,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Lululemon Athletica"
     },
     {
       "symbol": "AZO",
@@ -262,7 +282,8 @@
       "epsEstimate": 35.6189,
       "epsActual": null,
       "revenueEstimate": 4994364655,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "AutoZone"
     },
     {
       "symbol": "CASY",
@@ -273,7 +294,8 @@
       "epsEstimate": 6.0149,
       "epsActual": null,
       "revenueEstimate": 5627288938,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Casey's"
     },
     {
       "symbol": "SNPS",
@@ -284,7 +306,8 @@
       "epsEstimate": 4.2059,
       "epsActual": null,
       "revenueEstimate": 2609825611,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Synopsys"
     },
     {
       "symbol": "BF.B",
@@ -295,7 +318,8 @@
       "epsEstimate": 0.4727,
       "epsActual": null,
       "revenueEstimate": 1063570789,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Brown\u2013Forman"
     },
     {
       "symbol": "DG",
@@ -306,7 +330,8 @@
       "epsEstimate": 1.4558,
       "epsActual": null,
       "revenueEstimate": 11497899743,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Dollar General"
     },
     {
       "symbol": "HRL",
@@ -317,7 +342,8 @@
       "epsEstimate": 0.376,
       "epsActual": null,
       "revenueEstimate": 3170616815,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Hormel Foods"
     },
     {
       "symbol": "KR",
@@ -328,7 +354,8 @@
       "epsEstimate": 1.1929,
       "epsActual": null,
       "revenueEstimate": 35595480374,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Kroger"
     },
     {
       "symbol": "ULTA",
@@ -339,7 +366,8 @@
       "epsEstimate": 5.7471,
       "epsActual": null,
       "revenueEstimate": 3054090079,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Ulta Beauty"
     },
     {
       "symbol": "VEEV",
@@ -350,7 +378,8 @@
       "epsEstimate": 2.3897,
       "epsActual": null,
       "revenueEstimate": 953677223,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Veeva Systems"
     },
     {
       "symbol": "COO",
@@ -361,7 +390,8 @@
       "epsEstimate": 1.0797,
       "epsActual": null,
       "revenueEstimate": 1078919996,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Cooper Companies"
     },
     {
       "symbol": "CRM",
@@ -372,7 +402,8 @@
       "epsEstimate": 3.4717,
       "epsActual": null,
       "revenueEstimate": 11570800208,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Salesforce"
     },
     {
       "symbol": "CPRT",
@@ -383,7 +414,8 @@
       "epsEstimate": 0.4057,
       "epsActual": null,
       "revenueEstimate": 1215628860,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Copart"
     },
     {
       "symbol": "CRWD",
@@ -394,7 +426,8 @@
       "epsEstimate": 0.3176,
       "epsActual": null,
       "revenueEstimate": 1559060616,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "CrowdStrike"
     },
     {
       "symbol": "MRVL",
@@ -405,7 +438,8 @@
       "epsEstimate": 1.1133,
       "epsActual": null,
       "revenueEstimate": 3220033175,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Marvell Technology"
     },
     {
       "symbol": "NTAP",
@@ -416,7 +450,8 @@
       "epsEstimate": 2.6603,
       "epsActual": null,
       "revenueEstimate": 2147955004,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "NetApp"
     },
     {
       "symbol": "OKTA",
@@ -427,7 +462,8 @@
       "epsEstimate": 0.9528,
       "epsActual": null,
       "revenueEstimate": 833961873,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Okta, Inc."
     },
     {
       "symbol": "DE",
@@ -438,7 +474,8 @@
       "epsEstimate": 4.1688,
       "epsActual": 3.89,
       "revenueEstimate": 10677445374,
-      "revenueActual": 10514000000
+      "revenueActual": 10514000000,
+      "companyName": "Deere & Company"
     },
     {
       "symbol": "ADI",
@@ -449,7 +486,8 @@
       "epsEstimate": 3.9221,
       "epsActual": 4.06,
       "revenueEstimate": 4364793608,
-      "revenueActual": 4373420000
+      "revenueActual": 4373420000,
+      "companyName": "Analog Devices"
     },
     {
       "symbol": "ADSK",
@@ -460,7 +498,8 @@
       "epsEstimate": 3.1296,
       "epsActual": 3.2,
       "revenueEstimate": 2176420430,
-      "revenueActual": 2160000000
+      "revenueActual": 2160000000,
+      "companyName": "Autodesk"
     },
     {
       "symbol": "BBY",
@@ -471,7 +510,8 @@
       "epsEstimate": 1.5022,
       "epsActual": 1.62,
       "revenueEstimate": 9995843144,
-      "revenueActual": 10236000000
+      "revenueActual": 10236000000,
+      "companyName": "Best Buy"
     },
     {
       "symbol": "DELL",
@@ -482,7 +522,8 @@
       "epsEstimate": 6.745,
       "epsActual": 9.45,
       "revenueEstimate": 50304742255,
-      "revenueActual": 54937000000
+      "revenueActual": 54937000000,
+      "companyName": "Dell Technologies"
     },
     {
       "symbol": "DLTR",
@@ -493,7 +534,8 @@
       "epsEstimate": 0.9247,
       "epsActual": 1.16,
       "revenueEstimate": 5138517025,
-      "revenueActual": 5073700000
+      "revenueActual": 5073700000,
+      "companyName": "Dollar Tree"
     },
     {
       "symbol": "HPQ",
@@ -504,7 +546,8 @@
       "epsEstimate": 0.7559,
       "epsActual": 0.83,
       "revenueEstimate": 15615902395,
-      "revenueActual": 16004000000
+      "revenueActual": 16004000000,
+      "companyName": "HP Inc."
     },
     {
       "symbol": "MDT",
@@ -515,7 +558,8 @@
       "epsEstimate": 1.3447,
       "epsActual": 1.34,
       "revenueEstimate": 9576144582,
-      "revenueActual": 9364000000
+      "revenueActual": 9364000000,
+      "companyName": "Medtronic"
     },
     {
       "symbol": "SJM",
@@ -526,7 +570,8 @@
       "epsEstimate": 2.5875,
       "epsActual": 3.2,
       "revenueEstimate": 2293681720,
-      "revenueActual": 2283200000
+      "revenueActual": 2283200000,
+      "companyName": "J.M. Smucker Company"
     },
     {
       "symbol": "WDAY",
@@ -537,7 +582,8 @@
       "epsEstimate": 2.7951,
       "epsActual": 2.82,
       "revenueEstimate": 2745429297,
-      "revenueActual": 2705000000
+      "revenueActual": 2705000000,
+      "companyName": "Workday, Inc."
     },
     {
       "symbol": "A",
@@ -548,7 +594,8 @@
       "epsEstimate": 1.7605,
       "epsActual": 1.86,
       "revenueEstimate": 2027654878,
-      "revenueActual": 2040000000
+      "revenueActual": 2040000000,
+      "companyName": "Agilent Technologies"
     },
     {
       "symbol": "HPE",
@@ -559,7 +606,8 @@
       "epsEstimate": 1.2998,
       "epsActual": 1.43,
       "revenueEstimate": 14641233901,
-      "revenueActual": 14547000000
+      "revenueActual": 14547000000,
+      "companyName": "Hewlett Packard Enterprise"
     },
     {
       "symbol": "J",
@@ -570,7 +618,8 @@
       "epsEstimate": 2.1671,
       "epsActual": 2.2,
       "revenueEstimate": 2606261955,
-      "revenueActual": 4712280000
+      "revenueActual": 4712280000,
+      "companyName": "Jacobs Solutions"
     },
     {
       "symbol": "INTU",
@@ -581,7 +630,8 @@
       "epsEstimate": 2.7514,
       "epsActual": 2.91,
       "revenueEstimate": 4391554665,
-      "revenueActual": 4354000000
+      "revenueActual": 4354000000,
+      "companyName": "Intuit"
     },
     {
       "symbol": "KEYS",
@@ -592,7 +642,8 @@
       "epsEstimate": 3.4385,
       "epsActual": 3.61,
       "revenueEstimate": 1984841460,
-      "revenueActual": 1994000000
+      "revenueActual": 1994000000,
+      "companyName": "Keysight Technologies"
     },
     {
       "symbol": "ROST",
@@ -603,7 +654,8 @@
       "epsEstimate": 1.916,
       "epsActual": 1.91,
       "revenueEstimate": 6380494260,
-      "revenueActual": 6255954000
+      "revenueActual": 6255954000,
+      "companyName": "Ross Stores"
     },
     {
       "symbol": "WMT",
@@ -614,7 +666,8 @@
       "epsEstimate": 0.6424,
       "epsActual": 0.65,
       "revenueEstimate": 189143823120,
-      "revenueActual": 188835000000
+      "revenueActual": 188835000000,
+      "companyName": "Walmart"
     },
     {
       "symbol": "WSM",
@@ -625,7 +678,8 @@
       "epsEstimate": 2.2094,
       "epsActual": 2.19,
       "revenueEstimate": 2018551023,
-      "revenueActual": 1991175000
+      "revenueActual": 1991175000,
+      "companyName": "Williams-Sonoma, Inc."
     },
     {
       "symbol": "LOW",
@@ -636,7 +690,8 @@
       "epsEstimate": 2.9103,
       "epsActual": 3.1,
       "revenueEstimate": 22631671212,
-      "revenueActual": 22756000000
+      "revenueActual": 22756000000,
+      "companyName": "Lowe's"
     },
     {
       "symbol": "P",
@@ -647,7 +702,8 @@
       "epsEstimate": 0.7908,
       "epsActual": 0.86,
       "revenueEstimate": 1361374497,
-      "revenueActual": 1459791000
+      "revenueActual": 1459791000,
+      "companyName": "Everpure"
     },
     {
       "symbol": "PANW",
@@ -658,7 +714,8 @@
       "epsEstimate": 0.9907,
       "epsActual": 1.05,
       "revenueEstimate": 3373089754,
-      "revenueActual": 3445000000
+      "revenueActual": 3445000000,
+      "companyName": "Palo Alto Networks"
     },
     {
       "symbol": "TGT",
@@ -669,7 +726,8 @@
       "epsEstimate": 2.0934,
       "epsActual": 2.65,
       "revenueEstimate": 26815677760,
-      "revenueActual": 27067000000
+      "revenueActual": 27067000000,
+      "companyName": "Target Corporation"
     },
     {
       "symbol": "TJX",
@@ -680,7 +738,8 @@
       "epsEstimate": 1.3513,
       "epsActual": 1.34,
       "revenueEstimate": 15998097414,
-      "revenueActual": 15952000000
+      "revenueActual": 15952000000,
+      "companyName": "TJX Companies"
     },
     {
       "symbol": "DIS",
@@ -691,7 +750,8 @@
       "epsEstimate": 1.6909,
       "epsActual": 1.77,
       "revenueEstimate": 25434389599,
-      "revenueActual": 25947000000
+      "revenueActual": 25947000000,
+      "companyName": "Walt Disney Company"
     },
     {
       "symbol": "HD",
@@ -702,7 +762,8 @@
       "epsEstimate": 3.9542,
       "epsActual": 3.86,
       "revenueEstimate": 44088182078,
-      "revenueActual": 43398000000
+      "revenueActual": 43398000000,
+      "companyName": "Home Depot"
     },
     {
       "symbol": "NVDA",
@@ -713,7 +774,8 @@
       "epsEstimate": 2.5252,
       "epsActual": 2.68,
       "revenueEstimate": 111294878734,
-      "revenueActual": 115844000000
+      "revenueActual": 115844000000,
+      "companyName": "Nvidia"
     },
     {
       "symbol": "ATO",
@@ -724,7 +786,8 @@
       "epsEstimate": 1.169,
       "epsActual": 1.09,
       "revenueEstimate": 953947525,
-      "revenueActual": 796206000
+      "revenueActual": 796206000,
+      "companyName": "Atmos Energy"
     },
     {
       "symbol": "TSN",
@@ -735,7 +798,8 @@
       "epsEstimate": 0.5885,
       "epsActual": 0.61,
       "revenueEstimate": 14310637480,
-      "revenueActual": 13536000000
+      "revenueActual": 13536000000,
+      "companyName": "Tyson Foods"
     },
     {
       "symbol": "AMAT",
@@ -746,7 +810,8 @@
       "epsEstimate": 4.1345,
       "epsActual": 4.16,
       "revenueEstimate": 10504570449,
-      "revenueActual": 10409000000
+      "revenueActual": 10409000000,
+      "companyName": "Applied Materials"
     },
     {
       "symbol": "CSCO",
@@ -757,7 +822,8 @@
       "epsEstimate": 1.3524,
       "epsActual": 1.4,
       "revenueEstimate": 18497270172,
-      "revenueActual": 18517000000
+      "revenueActual": 18517000000,
+      "companyName": "Cisco"
     },
     {
       "symbol": "VYLR",
@@ -768,7 +834,8 @@
       "epsEstimate": -0.5415,
       "epsActual": -0.41,
       "revenueEstimate": 936417885,
-      "revenueActual": 938000000
+      "revenueActual": 938000000,
+      "companyName": "Vylor"
     },
     {
       "symbol": "TDG",
@@ -779,7 +846,8 @@
       "epsEstimate": 12.3286,
       "epsActual": 12.44,
       "revenueEstimate": 2976769495,
-      "revenueActual": 2988000000
+      "revenueActual": 2988000000,
+      "companyName": "TransDigm Group"
     },
     {
       "symbol": "CEG",
@@ -790,7 +858,8 @@
       "epsEstimate": 3.8857,
       "epsActual": 5.06,
       "revenueEstimate": 9465329917,
-      "revenueActual": 9550000000
+      "revenueActual": 9550000000,
+      "companyName": "Constellation Energy"
     },
     {
       "symbol": "FERG",
@@ -801,7 +870,8 @@
       "epsEstimate": 3.3704,
       "epsActual": 3.43,
       "revenueEstimate": 8910451362,
-      "revenueActual": 9026000000
+      "revenueActual": 9026000000,
+      "companyName": "Ferguson Enterprises"
     },
     {
       "symbol": "KKR",
@@ -812,7 +882,8 @@
       "epsEstimate": 1.6044,
       "epsActual": 1.78,
       "revenueEstimate": 2622445052,
-      "revenueActual": 1761785000
+      "revenueActual": 1761785000,
+      "companyName": "KKR & Co."
     },
     {
       "symbol": "NRG",
@@ -823,7 +894,8 @@
       "epsEstimate": 3.3634,
       "epsActual": 4.68,
       "revenueEstimate": 9332638612,
-      "revenueActual": 9464000000
+      "revenueActual": 9464000000,
+      "companyName": "NRG Energy"
     },
     {
       "symbol": "OXY",
@@ -834,7 +906,8 @@
       "epsEstimate": 1.4767,
       "epsActual": 1.91,
       "revenueEstimate": 6858446854,
-      "revenueActual": 6772000000
+      "revenueActual": 6772000000,
+      "companyName": "Occidental Petroleum"
     },
     {
       "symbol": "SKYD",
@@ -845,7 +918,8 @@
       "epsEstimate": -0.0527,
       "epsActual": 0.45,
       "revenueEstimate": 16272945360,
-      "revenueActual": 7025000000
+      "revenueActual": 7025000000,
+      "companyName": "Skydance"
     },
     {
       "symbol": "TTWO",
@@ -856,7 +930,8 @@
       "epsEstimate": 0.9574,
       "epsActual": 1,
       "revenueEstimate": 1609635531,
-      "revenueActual": 1601300000
+      "revenueActual": 1601300000,
+      "companyName": "Take-Two Interactive"
     },
     {
       "symbol": "BRK.A",
@@ -867,7 +942,8 @@
       "epsEstimate": 9253.7737,
       "epsActual": 8909.54,
       "revenueEstimate": 99781538400,
-      "revenueActual": 105647000000
+      "revenueActual": 105647000000,
+      "companyName": "Berkshire Hathaway"
     },
     {
       "symbol": "BEN",
@@ -878,7 +954,8 @@
       "epsEstimate": 0.7796,
       "epsActual": 0.94,
       "revenueEstimate": 1879380730,
-      "revenueActual": 1884500000
+      "revenueActual": 1884500000,
+      "companyName": "Franklin Resources"
     },
     {
       "symbol": "CHTR",
@@ -889,7 +966,8 @@
       "epsEstimate": 8.213,
       "epsActual": 21.7,
       "revenueEstimate": 15333057322,
-      "revenueActual": 14922000000
+      "revenueActual": 14922000000,
+      "companyName": "Charter Communications"
     },
     {
       "symbol": "HUM",
@@ -900,7 +978,8 @@
       "epsEstimate": -1.0127,
       "epsActual": -0.7,
       "revenueEstimate": 41298861559,
-      "revenueActual": 41158000000
+      "revenueActual": 41158000000,
+      "companyName": "Humana"
     },
     {
       "symbol": "MRNA",
@@ -911,7 +990,8 @@
       "epsEstimate": -1.2755,
       "epsActual": 0.38,
       "revenueEstimate": 902751816,
-      "revenueActual": 1313000000
+      "revenueActual": 1313000000,
+      "companyName": "Moderna"
     },
     {
       "symbol": "PPL",
@@ -922,7 +1002,8 @@
       "epsEstimate": 0.5368,
       "epsActual": 0.54,
       "revenueEstimate": 2444801788,
-      "revenueActual": 2497000000
+      "revenueActual": 2497000000,
+      "companyName": "PPL Corporation"
     },
     {
       "symbol": "TECH",
@@ -933,7 +1014,8 @@
       "epsEstimate": 0.4488,
       "epsActual": 0.44,
       "revenueEstimate": 297195064,
-      "revenueActual": 299712000
+      "revenueActual": 299712000,
+      "companyName": "Bio-Techne"
     },
     {
       "symbol": "VST",
@@ -944,7 +1026,8 @@
       "epsEstimate": 2.916,
       "epsActual": 3.23,
       "revenueEstimate": 6084287722,
-      "revenueActual": 6347000000
+      "revenueActual": 6347000000,
+      "companyName": "Vistra Corp."
     },
     {
       "symbol": "ABNB",
@@ -955,7 +1038,8 @@
       "epsEstimate": 2.9104,
       "epsActual": 3.16,
       "revenueEstimate": 4843259788,
-      "revenueActual": 4869000000
+      "revenueActual": 4869000000,
+      "companyName": "Airbnb"
     },
     {
       "symbol": "AEE",
@@ -966,7 +1050,8 @@
       "epsEstimate": 2.3173,
       "epsActual": 2.42,
       "revenueEstimate": 2844690250,
-      "revenueActual": 2882000000
+      "revenueActual": 2882000000,
+      "companyName": "Ameren"
     },
     {
       "symbol": "AKAM",
@@ -977,7 +1062,8 @@
       "epsEstimate": 1.706,
       "epsActual": 1.77,
       "revenueEstimate": 1140296046,
-      "revenueActual": 1121961000
+      "revenueActual": 1121961000,
+      "companyName": "Akamai Technologies"
     },
     {
       "symbol": "APD",
@@ -988,7 +1074,8 @@
       "epsEstimate": 3.6466,
       "epsActual": 3.61,
       "revenueEstimate": 3367608538,
-      "revenueActual": 3555600000
+      "revenueActual": 3555600000,
+      "companyName": "Air Products"
     },
     {
       "symbol": "AXON",
@@ -999,7 +1086,8 @@
       "epsEstimate": 1.9234,
       "epsActual": 1.72,
       "revenueEstimate": 956339556,
-      "revenueActual": 908554000
+      "revenueActual": 908554000,
+      "companyName": "Axon Enterprise"
     },
     {
       "symbol": "BDX",
@@ -1010,7 +1098,8 @@
       "epsEstimate": 4.1088,
       "epsActual": 4.15,
       "revenueEstimate": 5164203225,
-      "revenueActual": 5274000000
+      "revenueActual": 5274000000,
+      "companyName": "Becton Dickinson"
     },
     {
       "symbol": "CAH",
@@ -1021,7 +1110,8 @@
       "epsEstimate": 2.9688,
       "epsActual": 3.26,
       "revenueEstimate": 67253874950,
-      "revenueActual": 67513000000
+      "revenueActual": 67513000000,
+      "companyName": "Cardinal Health"
     },
     {
       "symbol": "CI",
@@ -1032,7 +1122,8 @@
       "epsEstimate": 7.7255,
       "epsActual": 7.98,
       "revenueEstimate": 74901432779,
-      "revenueActual": 73793000000
+      "revenueActual": 73793000000,
+      "companyName": "Cigna"
     },
     {
       "symbol": "CMI",
@@ -1043,7 +1134,8 @@
       "epsEstimate": 8.2782,
       "epsActual": 8.25,
       "revenueEstimate": 9948362266,
-      "revenueActual": 9438000000
+      "revenueActual": 9438000000,
+      "companyName": "Cummins"
     },
     {
       "symbol": "COP",
@@ -1054,7 +1146,8 @@
       "epsEstimate": 3.003,
       "epsActual": 3.27,
       "revenueEstimate": 18388283836,
-      "revenueActual": 20057000000
+      "revenueActual": 20057000000,
+      "companyName": "ConocoPhillips"
     },
     {
       "symbol": "CPT",
@@ -1065,7 +1158,8 @@
       "epsEstimate": 0.5319,
       "epsActual": 0.13,
       "revenueEstimate": 391739842,
-      "revenueActual": 381061000
+      "revenueActual": 381061000,
+      "companyName": "Camden Property Trust"
     },
     {
       "symbol": "DTE",
@@ -1076,7 +1170,8 @@
       "epsEstimate": 2.1704,
       "epsActual": 2.3,
       "revenueEstimate": 3561445163,
-      "revenueActual": 3727000000
+      "revenueActual": 3727000000,
+      "companyName": "DTE Energy"
     },
     {
       "symbol": "DUK",
@@ -1087,7 +1182,8 @@
       "epsEstimate": 1.8836,
       "epsActual": 1.99,
       "revenueEstimate": 8997733025,
-      "revenueActual": 9104000000
+      "revenueActual": 9104000000,
+      "companyName": "Duke Energy"
     },
     {
       "symbol": "DVN",
@@ -1098,7 +1194,8 @@
       "epsEstimate": 1.3418,
       "epsActual": 1.42,
       "revenueEstimate": 7036263394,
-      "revenueActual": 6860000000
+      "revenueActual": 6860000000,
+      "companyName": "Devon Energy"
     },
     {
       "symbol": "ED",
@@ -1109,7 +1206,8 @@
       "epsEstimate": 2.0901,
       "epsActual": 2.07,
       "revenueEstimate": 4890634670,
-      "revenueActual": 4913000000
+      "revenueActual": 4913000000,
+      "companyName": "Consolidated Edison"
     },
     {
       "symbol": "EOG",
@@ -1120,7 +1218,8 @@
       "epsEstimate": 4.4996,
       "epsActual": 4.87,
       "revenueEstimate": 7471150285,
-      "revenueActual": 8549000000
+      "revenueActual": 8549000000,
+      "companyName": "EOG Resources"
     },
     {
       "symbol": "EVRG",
@@ -1131,7 +1230,8 @@
       "epsEstimate": 2.3798,
       "epsActual": 2.58,
       "revenueEstimate": 1967678736,
-      "revenueActual": 2096600000
+      "revenueActual": 2096600000,
+      "companyName": "Evergy"
     },
     {
       "symbol": "GPN",
@@ -1142,7 +1242,8 @@
       "epsEstimate": 3.6109,
       "epsActual": 3.58,
       "revenueEstimate": 3213380508,
-      "revenueActual": 3181975000
+      "revenueActual": 3181975000,
+      "companyName": "Global Payments"
     },
     {
       "symbol": "IRM",
@@ -1153,7 +1254,8 @@
       "epsEstimate": 0.6178,
       "epsActual": 0.64,
       "revenueEstimate": 2012227827,
-      "revenueActual": 1991000000
+      "revenueActual": 1991000000,
+      "companyName": "Iron Mountain"
     },
     {
       "symbol": "KMB",
@@ -1164,7 +1266,8 @@
       "epsEstimate": 1.6574,
       "epsActual": 1.7,
       "revenueEstimate": 4167650870,
-      "revenueActual": 4134000000
+      "revenueActual": 4134000000,
+      "companyName": "Kimberly-Clark"
     },
     {
       "symbol": "LYV",
@@ -1175,7 +1278,8 @@
       "epsEstimate": 1.5581,
       "epsActual": 1.69,
       "revenueEstimate": 9688892771,
-      "revenueActual": 10105035000
+      "revenueActual": 10105035000,
+      "companyName": "Live Nation Entertainment"
     },
     {
       "symbol": "MCHP",
@@ -1186,7 +1290,8 @@
       "epsEstimate": 0.9482,
       "epsActual": 0.97,
       "revenueEstimate": 1638920363,
-      "revenueActual": 1621500000
+      "revenueActual": 1621500000,
+      "companyName": "Microchip Technology"
     },
     {
       "symbol": "MNST",
@@ -1197,7 +1302,8 @@
       "epsEstimate": 0.305,
       "epsActual": 0.3,
       "revenueEstimate": 2545326951,
-      "revenueActual": 2563053000
+      "revenueActual": 2563053000,
+      "companyName": "Monster Beverage"
     },
     {
       "symbol": "MTD",
@@ -1208,7 +1314,8 @@
       "epsEstimate": 12.2154,
       "epsActual": 12.57,
       "revenueEstimate": 1082192578,
-      "revenueActual": 1094294000
+      "revenueActual": 1094294000,
+      "companyName": "Mettler Toledo"
     },
     {
       "symbol": "PH",
@@ -1219,7 +1326,8 @@
       "epsEstimate": 8.4342,
       "epsActual": 8.9,
       "revenueEstimate": 5906680127,
-      "revenueActual": 5992000000
+      "revenueActual": 5992000000,
+      "companyName": "Parker Hannifin"
     },
     {
       "symbol": "REG",
@@ -1230,7 +1338,8 @@
       "epsEstimate": 0.6111,
       "epsActual": 0.41,
       "revenueEstimate": 424809898,
-      "revenueActual": 419058000
+      "revenueActual": 419058000,
+      "companyName": "Regency Centers"
     },
     {
       "symbol": "RL",
@@ -1241,7 +1350,8 @@
       "epsEstimate": 4.3895,
       "epsActual": 4.64,
       "revenueEstimate": 2185902863,
-      "revenueActual": 2193300000
+      "revenueActual": 2193300000,
+      "companyName": "Ralph Lauren Corporation"
     },
     {
       "symbol": "ROK",
@@ -1252,7 +1362,8 @@
       "epsEstimate": 3.7295,
       "epsActual": 3.88,
       "revenueEstimate": 2433292727,
-      "revenueActual": 2332000000
+      "revenueActual": 2332000000,
+      "companyName": "Rockwell Automation"
     },
     {
       "symbol": "SO",
@@ -1263,7 +1374,8 @@
       "epsEstimate": 1.7621,
       "epsActual": 1.94,
       "revenueEstimate": 8609285096,
-      "revenueActual": 8843000000
+      "revenueActual": 8843000000,
+      "companyName": "Southern Company"
     },
     {
       "symbol": "SOLV",
@@ -1274,7 +1386,8 @@
       "epsEstimate": 1.3807,
       "epsActual": 1.45,
       "revenueEstimate": 1974058856,
-      "revenueActual": 1949000000
+      "revenueActual": 1949000000,
+      "companyName": "Solventum"
     },
     {
       "symbol": "SPG",
@@ -1285,7 +1398,8 @@
       "epsEstimate": 1.7195,
       "epsActual": 1.54,
       "revenueEstimate": 1715617714,
-      "revenueActual": 1681393000
+      "revenueActual": 1681393000,
+      "companyName": "Simon Property Group"
     },
     {
       "symbol": "SRE",
@@ -1296,7 +1410,8 @@
       "epsEstimate": 1.236,
       "epsActual": 1.4,
       "revenueEstimate": 3346082530,
-      "revenueActual": 3191000000
+      "revenueActual": 3191000000,
+      "companyName": "Sempra"
     },
     {
       "symbol": "TPR",
@@ -1307,7 +1422,8 @@
       "epsEstimate": 1.582,
       "epsActual": 1.82,
       "revenueEstimate": 1878690900,
-      "revenueActual": 1894000000
+      "revenueActual": 1894000000,
+      "companyName": "Tapestry, Inc."
     },
     {
       "symbol": "TRGP",
@@ -1318,7 +1434,8 @@
       "epsEstimate": 2.8039,
       "epsActual": 3.04,
       "revenueEstimate": 4849723212,
-      "revenueActual": 5598600000
+      "revenueActual": 5598600000,
+      "companyName": "Targa Resources"
     },
     {
       "symbol": "VMRK",
@@ -1329,7 +1446,8 @@
       "epsEstimate": 0.0442,
       "epsActual": -0.46,
       "revenueEstimate": 1008758947,
-      "revenueActual": 1195484000
+      "revenueActual": 1195484000,
+      "companyName": "Vivmark Residential"
     },
     {
       "symbol": "VRSK",
@@ -1340,7 +1458,8 @@
       "epsEstimate": 1.9648,
       "epsActual": 1.96,
       "revenueEstimate": 821677473,
-      "revenueActual": 809000000
+      "revenueActual": 809000000,
+      "companyName": "Verisk Analytics"
     },
     {
       "symbol": "VTRS",
@@ -1351,7 +1470,8 @@
       "epsEstimate": 0.6495,
       "epsActual": 0.71,
       "revenueEstimate": 3861576057,
-      "revenueActual": 3749500000
+      "revenueActual": 3749500000,
+      "companyName": "Viatris"
     },
     {
       "symbol": "WYNN",
@@ -1362,7 +1482,8 @@
       "epsEstimate": 0.6886,
       "epsActual": 0.33,
       "revenueEstimate": 1787449621,
-      "revenueActual": 1689053000
+      "revenueActual": 1689053000,
+      "companyName": "Wynn Resorts"
     },
     {
       "symbol": "ZTS",
@@ -1373,7 +1494,8 @@
       "epsEstimate": 1.5265,
       "epsActual": 1.75,
       "revenueEstimate": 2326787227,
-      "revenueActual": 2391000000
+      "revenueActual": 2391000000,
+      "companyName": "Zoetis"
     },
     {
       "symbol": "AFL",
@@ -1384,7 +1506,8 @@
       "epsEstimate": 1.8098,
       "epsActual": 2.43,
       "revenueEstimate": 4162761793,
-      "revenueActual": 3271000000
+      "revenueActual": 3271000000,
+      "companyName": "Aflac"
     },
     {
       "symbol": "ALB",
@@ -1395,7 +1518,8 @@
       "epsEstimate": 2.5643,
       "epsActual": 2.58,
       "revenueEstimate": 1531790411,
-      "revenueActual": 1553097000
+      "revenueActual": 1553097000,
+      "companyName": "Albemarle Corporation"
     },
     {
       "symbol": "ALL",
@@ -1406,7 +1530,8 @@
       "epsEstimate": 6.9653,
       "epsActual": 9.76,
       "revenueEstimate": 16224261250,
-      "revenueActual": 16020000000
+      "revenueActual": 16020000000,
+      "companyName": "Allstate"
     },
     {
       "symbol": "AMCR",
@@ -1417,18 +1542,20 @@
       "epsEstimate": 0.9852,
       "epsActual": null,
       "revenueEstimate": 6192472703,
-      "revenueActual": null
+      "revenueActual": null,
+      "companyName": "Amcor"
     },
     {
       "symbol": "AMCR",
       "date": "2026-11-04",
       "hour": "amc",
-      "quarter": 1,
-      "year": 2027,
-      "epsEstimate": 0.9852,
-      "epsActual": null,
-      "revenueEstimate": 6192472703,
-      "revenueActual": null
+      "quarter": 3,
+      "year": 2026,
+      "epsEstimate": 0.986,
+      "epsActual": 0.95,
+      "revenueEstimate": 5866224000,
+      "revenueActual": 6129000000,
+      "companyName": "Amcor"
     },
     {
       "symbol": "APA",
@@ -1439,7 +1566,8 @@
       "epsEstimate": 1.5671,
       "epsActual": 1.94,
       "revenueEstimate": 2528307962,
-      "revenueActual": 2769000000
+      "revenueActual": 2769000000,
+      "companyName": "APA Corporation"
     },
     {
       "symbol": "APP",
@@ -1450,7 +1578,8 @@
       "epsEstimate": 4.0795,
       "epsActual": 4.3,
       "revenueEstimate": 2097808380,
-      "revenueActual": 2184815000
+      "revenueActual": 2184815000,
+      "companyName": "AppLovin"
     },
     {
       "symbol": "CDW",
@@ -1461,7 +1590,8 @@
       "epsEstimate": 3.0092,
       "epsActual": 3.26,
       "revenueEstimate": 6281020208,
-      "revenueActual": 6754500000
+      "revenueActual": 6754500000,
+      "companyName": "CDW Corporation"
     },
     {
       "symbol": "CF",
@@ -1472,7 +1602,8 @@
       "epsEstimate": 3.02,
       "epsActual": 2.87,
       "revenueEstimate": 1838691583,
-      "revenueActual": 1860000000
+      "revenueActual": 1860000000,
+      "companyName": "CF Industries"
     },
     {
       "symbol": "COHR",
@@ -1483,7 +1614,8 @@
       "epsEstimate": 2.0134,
       "epsActual": 2.09,
       "revenueEstimate": 2355866623,
-      "revenueActual": 2370300000
+      "revenueActual": 2370300000,
+      "companyName": "Coherent Corp."
     },
     {
       "symbol": "COR",
@@ -1494,7 +1626,8 @@
       "epsEstimate": 4.6255,
       "epsActual": 4.66,
       "revenueEstimate": 88910598960,
-      "revenueActual": 88354530000
+      "revenueActual": 88354530000,
+      "companyName": "Cencora"
     },
     {
       "symbol": "CPAY",
@@ -1505,7 +1638,8 @@
       "epsEstimate": 7.3473,
       "epsActual": 7.54,
       "revenueEstimate": 1385367202,
-      "revenueActual": 1381931000
+      "revenueActual": 1381931000,
+      "companyName": "Corpay"
     },
     {
       "symbol": "CRL",
@@ -1516,7 +1650,8 @@
       "epsEstimate": 3.0028,
       "epsActual": 3.09,
       "revenueEstimate": 968279616,
-      "revenueActual": 982732000
+      "revenueActual": 982732000,
+      "companyName": "Charles River Laboratories"
     },
     {
       "symbol": "CVS",
@@ -1527,7 +1662,8 @@
       "epsEstimate": 1.6687,
       "epsActual": 2.09,
       "revenueEstimate": 105741861120,
-      "revenueActual": 108399000000
+      "revenueActual": 108399000000,
+      "companyName": "CVS Health"
     },
     {
       "symbol": "DDOG",
@@ -1538,7 +1674,8 @@
       "epsEstimate": 0.6664,
       "epsActual": 0.81,
       "revenueEstimate": 1168886982,
-      "revenueActual": 1197090000
+      "revenueActual": 1197090000,
+      "companyName": "Datadog"
     },
     {
       "symbol": "EMR",
@@ -1549,7 +1686,8 @@
       "epsEstimate": 1.8724,
       "epsActual": 1.86,
       "revenueEstimate": 5169216117,
-      "revenueActual": 5201000000
+      "revenueActual": 5201000000,
+      "companyName": "Emerson Electric"
     },
     {
       "symbol": "ES",
@@ -1560,7 +1698,8 @@
       "epsEstimate": 0.9307,
       "epsActual": 0.92,
       "revenueEstimate": 3316512450,
-      "revenueActual": 2978890000
+      "revenueActual": 2978890000,
+      "companyName": "Eversource Energy"
     },
     {
       "symbol": "EW",
@@ -1571,7 +1710,8 @@
       "epsEstimate": 0.759,
       "epsActual": 0.8,
       "revenueEstimate": 1726555658,
-      "revenueActual": 1715500000
+      "revenueActual": 1715500000,
+      "companyName": "Edwards Lifesciences"
     },
     {
       "symbol": "EXPE",
@@ -1582,7 +1722,8 @@
       "epsEstimate": 9.069,
       "epsActual": 9.39,
       "revenueEstimate": 4831288731,
-      "revenueActual": 4938000000
+      "revenueActual": 4938000000,
+      "companyName": "Expedia Group"
     },
     {
       "symbol": "FICO",
@@ -1593,7 +1734,8 @@
       "epsEstimate": 10.9197,
       "epsActual": 11.1,
       "revenueEstimate": 664712937,
-      "revenueActual": 657049000
+      "revenueActual": 657049000,
+      "companyName": "Fair Isaac"
     },
     {
       "symbol": "FIS",
@@ -1604,7 +1746,8 @@
       "epsEstimate": 1.6165,
       "epsActual": 1.61,
       "revenueEstimate": 3466824585,
-      "revenueActual": 3454000000
+      "revenueActual": 3454000000,
+      "companyName": "Fidelity National Information Services"
     },
     {
       "symbol": "GWW",
@@ -1615,7 +1758,8 @@
       "epsEstimate": 11.7819,
       "epsActual": 12.54,
       "revenueEstimate": 5131554348,
-      "revenueActual": 5181000000
+      "revenueActual": 5181000000,
+      "companyName": "W. W. Grainger"
     },
     {
       "symbol": "HST",
@@ -1626,7 +1770,8 @@
       "epsEstimate": 0.101,
       "epsActual": 0.1,
       "revenueEstimate": 1368697076,
-      "revenueActual": 1347000000
+      "revenueActual": 1347000000,
+      "companyName": "Host Hotels & Resorts"
     },
     {
       "symbol": "KHC",
@@ -1637,7 +1782,8 @@
       "epsEstimate": 0.4282,
       "epsActual": 0.53,
       "revenueEstimate": 6150725805,
-      "revenueActual": 6115000000
+      "revenueActual": 6115000000,
+      "companyName": "Kraft Heinz"
     },
     {
       "symbol": "MCD",
@@ -1648,7 +1794,8 @@
       "epsEstimate": 3.4188,
       "epsActual": 3.57,
       "revenueEstimate": 7357417406,
-      "revenueActual": 7157000000
+      "revenueActual": 7157000000,
+      "companyName": "McDonald's"
     },
     {
       "symbol": "MCK",
@@ -1659,7 +1806,8 @@
       "epsEstimate": 10.8105,
       "epsActual": 11.68,
       "revenueEstimate": 110974079936,
-      "revenueActual": 110957000000
+      "revenueActual": 110957000000,
+      "companyName": "McKesson"
     },
     {
       "symbol": "MET",
@@ -1670,7 +1818,8 @@
       "epsEstimate": 2.801,
       "epsActual": 2.78,
       "revenueEstimate": 20175200460,
-      "revenueActual": 19907000000
+      "revenueActual": 19907000000,
+      "companyName": "MetLife"
     },
     {
       "symbol": "MLM",
@@ -1681,7 +1830,8 @@
       "epsEstimate": 5.8475,
       "epsActual": 5.47,
       "revenueEstimate": 2330882545,
-      "revenueActual": 2369000000
+      "revenueActual": 2369000000,
+      "companyName": "Martin Marietta Materials"
     },
     {
       "symbol": "MSI",
@@ -1692,7 +1842,8 @@
       "epsEstimate": 4.4611,
       "epsActual": 4.69,
       "revenueEstimate": 3295919870,
-      "revenueActual": 3376000000
+      "revenueActual": 3376000000,
+      "companyName": "Motorola Solutions"
     },
     {
       "symbol": "NWSA",
@@ -1703,7 +1854,8 @@
       "epsEstimate": 0.2618,
       "epsActual": 0.28,
       "revenueEstimate": 2318094024,
-      "revenueActual": 2281000000
+      "revenueActual": 2281000000,
+      "companyName": "News Corp"
     },
     {
       "symbol": "NWSA",
@@ -1714,7 +1866,8 @@
       "epsEstimate": 0.2618,
       "epsActual": 0.28,
       "revenueEstimate": 2318094024,
-      "revenueActual": 2281000000
+      "revenueActual": 2281000000,
+      "companyName": "News Corp"
     },
     {
       "symbol": "PODD",
@@ -1725,7 +1878,8 @@
       "epsEstimate": 1.6186,
       "epsActual": 1.99,
       "revenueEstimate": 849338924,
-      "revenueActual": 842000000
+      "revenueActual": 842000000,
+      "companyName": "Insulet Corporation"
     },
     {
       "symbol": "PTC",
@@ -1736,7 +1890,8 @@
       "epsEstimate": 1.9818,
       "epsActual": 2.03,
       "revenueEstimate": 668330130,
-      "revenueActual": 673254000
+      "revenueActual": 673254000,
+      "companyName": "PTC Inc."
     },
     {
       "symbol": "Q",
@@ -1747,7 +1902,8 @@
       "epsEstimate": 1.2273,
       "epsActual": 1.46,
       "revenueEstimate": 1517241075,
-      "revenueActual": 1556000000
+      "revenueActual": 1556000000,
+      "companyName": "Qnity Electronics"
     },
     {
       "symbol": "QCOM",
@@ -1758,7 +1914,8 @@
       "epsEstimate": 2.2012,
       "epsActual": 2.17,
       "revenueEstimate": 10313547715,
-      "revenueActual": 10442000000
+      "revenueActual": 10442000000,
+      "companyName": "Qualcomm"
     },
     {
       "symbol": "STE",
@@ -1769,7 +1926,8 @@
       "epsEstimate": 2.7033,
       "epsActual": 2.94,
       "revenueEstimate": 1577702961,
-      "revenueActual": 1588600000
+      "revenueActual": 1588600000,
+      "companyName": "Steris"
     },
     {
       "symbol": "SWK",
@@ -1780,7 +1938,8 @@
       "epsEstimate": 1.5725,
       "epsActual": 2.31,
       "revenueEstimate": 3777919786,
-      "revenueActual": 3731600000
+      "revenueActual": 3731600000,
+      "companyName": "Stanley Black & Decker"
     },
     {
       "symbol": "TKO",
@@ -1791,7 +1950,8 @@
       "epsEstimate": 1.162,
       "epsActual": 1.33,
       "revenueEstimate": 1391811996,
-      "revenueActual": 1360100000
+      "revenueActual": 1360100000,
+      "companyName": "TKO Group Holdings"
     },
     {
       "symbol": "TPL",
@@ -1802,7 +1962,8 @@
       "epsEstimate": 2.3483,
       "epsActual": 2.42,
       "revenueEstimate": 250480000,
-      "revenueActual": 273390000
+      "revenueActual": 273390000,
+      "companyName": "Texas Pacific Land Corporation"
     },
     {
       "symbol": "TRMB",
@@ -1813,7 +1974,8 @@
       "epsEstimate": 0.8791,
       "epsActual": 0.86,
       "revenueEstimate": 991131582,
-      "revenueActual": 966800000
+      "revenueActual": 966800000,
+      "companyName": "Trimble Inc."
     },
     {
       "symbol": "UBER",
@@ -1824,7 +1986,8 @@
       "epsEstimate": 0.9838,
       "epsActual": 0.25,
       "revenueEstimate": 14987345999,
-      "revenueActual": 14766000000
+      "revenueActual": 14766000000,
+      "companyName": "Uber"
     },
     {
       "symbol": "ZBH",
@@ -1835,7 +1998,8 @@
       "epsEstimate": 1.9005,
       "epsActual": 1.9,
       "revenueEstimate": 2060249116,
-      "revenueActual": 2062900000
+      "revenueActual": 2062900000,
+      "companyName": "Zimmer Biomet"
     },
     {
       "symbol": "ADM",
@@ -1846,7 +2010,8 @@
       "epsEstimate": 1.6194,
       "epsActual": 1.77,
       "revenueEstimate": 22412505798,
-      "revenueActual": 22335000000
+      "revenueActual": 22335000000,
+      "companyName": "Archer Daniels Midland"
     },
     {
       "symbol": "AES",
@@ -1857,7 +2022,8 @@
       "epsEstimate": 0.7368,
       "epsActual": 0.87,
       "revenueEstimate": 3484067720,
-      "revenueActual": 3872000000
+      "revenueActual": 3872000000,
+      "companyName": "AES Corporation"
     },
     {
       "symbol": "AIG",
@@ -1868,7 +2034,8 @@
       "epsEstimate": 1.9046,
       "epsActual": 2.06,
       "revenueEstimate": 7401645216,
-      "revenueActual": 7543000000
+      "revenueActual": 7543000000,
+      "companyName": "American International Group"
     },
     {
       "symbol": "AIZ",
@@ -1879,7 +2046,8 @@
       "epsEstimate": 4.7949,
       "epsActual": 6.15,
       "revenueEstimate": 3511963920,
-      "revenueActual": 3529500000
+      "revenueActual": 3529500000,
+      "companyName": "Assurant"
     },
     {
       "symbol": "AMD",
@@ -1890,7 +2058,8 @@
       "epsEstimate": 1.9704,
       "epsActual": 2.09,
       "revenueEstimate": 13224822708,
-      "revenueActual": 13377000000
+      "revenueActual": 13377000000,
+      "companyName": "Advanced Micro Devices"
     },
     {
       "symbol": "AME",
@@ -1901,7 +2070,8 @@
       "epsEstimate": 2.129,
       "epsActual": 2.21,
       "revenueEstimate": 2146682471,
-      "revenueActual": 2220306000
+      "revenueActual": 2220306000,
+      "companyName": "Ametek"
     },
     {
       "symbol": "AMGN",
@@ -1912,7 +2082,8 @@
       "epsEstimate": 5.9089,
       "epsActual": 6.45,
       "revenueEstimate": 10272321886,
-      "revenueActual": 10365000000
+      "revenueActual": 10365000000,
+      "companyName": "Amgen"
     },
     {
       "symbol": "ANET",
@@ -1923,7 +2094,8 @@
       "epsEstimate": 1.0979,
       "epsActual": 1.2,
       "revenueEstimate": 3397052074,
-      "revenueActual": 3657600000
+      "revenueActual": 3657600000,
+      "companyName": "Arista Networks"
     },
     {
       "symbol": "APO",
@@ -1934,7 +2106,8 @@
       "epsEstimate": 2.2249,
       "epsActual": 2.07,
       "revenueEstimate": 5864241042,
-      "revenueActual": 4739000000
+      "revenueActual": 4739000000,
+      "companyName": "Apollo Global Management"
     },
     {
       "symbol": "APTV",
@@ -1945,7 +2118,8 @@
       "epsEstimate": 1.3547,
       "epsActual": 1.42,
       "revenueEstimate": 3235006816,
-      "revenueActual": 3199000000
+      "revenueActual": 3199000000,
+      "companyName": "Aptiv"
     },
     {
       "symbol": "BALL",
@@ -1956,7 +2130,8 @@
       "epsEstimate": 1.0885,
       "epsActual": 1.1,
       "revenueEstimate": 3859708050,
-      "revenueActual": 4188000000
+      "revenueActual": 4188000000,
+      "companyName": "Ball Corporation"
     },
     {
       "symbol": "BKNG",
@@ -1967,7 +2142,8 @@
       "epsEstimate": 4.5926,
       "epsActual": 4.66,
       "revenueEstimate": 9738989712,
-      "revenueActual": 9793000000
+      "revenueActual": 9793000000,
+      "companyName": "Booking Holdings"
     },
     {
       "symbol": "BR",
@@ -1978,7 +2154,8 @@
       "epsEstimate": 1.4098,
       "epsActual": 1.56,
       "revenueEstimate": 1697406154,
-      "revenueActual": 1668700000
+      "revenueActual": 1668700000,
+      "companyName": "Broadridge Financial Solutions"
     },
     {
       "symbol": "DD",
@@ -1989,7 +2166,8 @@
       "epsEstimate": 1.9238,
       "epsActual": 2.09,
       "revenueEstimate": 1898091807,
-      "revenueActual": 1868000000
+      "revenueActual": 1868000000,
+      "companyName": "DuPont"
     },
     {
       "symbol": "ECHO",
@@ -2000,7 +2178,8 @@
       "epsEstimate": 0.1693,
       "epsActual": -0.92,
       "revenueEstimate": 3599414250,
-      "revenueActual": 1127611000
+      "revenueActual": 1127611000,
+      "companyName": "EchoStar"
     },
     {
       "symbol": "ETN",
@@ -2011,7 +2190,8 @@
       "epsEstimate": 3.5787,
       "epsActual": 3.68,
       "revenueEstimate": 8591447840,
-      "revenueActual": 8947000000
+      "revenueActual": 8947000000,
+      "companyName": "Eaton Corporation"
     },
     {
       "symbol": "EXPD",
@@ -2022,7 +2202,8 @@
       "epsEstimate": 2.2745,
       "epsActual": 2.65,
       "revenueEstimate": 3639767745,
-      "revenueActual": 4107649000
+      "revenueActual": 4107649000,
+      "companyName": "Expeditors International"
     },
     {
       "symbol": "FISV",
@@ -2033,7 +2214,8 @@
       "epsEstimate": 1.7523,
       "epsActual": 1.75,
       "revenueEstimate": 4938848802,
-      "revenueActual": 4852000000
+      "revenueActual": 4852000000,
+      "companyName": "Fiserv"
     },
     {
       "symbol": "HSIC",
@@ -2044,7 +2226,8 @@
       "epsEstimate": 1.3849,
       "epsActual": 1.56,
       "revenueEstimate": 3545631475,
-      "revenueActual": 3471000000
+      "revenueActual": 3471000000,
+      "companyName": "Henry Schein"
     },
     {
       "symbol": "IFF",
@@ -2055,7 +2238,8 @@
       "epsEstimate": 0.8042,
       "epsActual": 0.83,
       "revenueEstimate": 1927506533,
-      "revenueActual": 1942000000
+      "revenueActual": 1942000000,
+      "companyName": "International Flavors & Fragrances"
     },
     {
       "symbol": "IT",
@@ -2066,7 +2250,8 @@
       "epsEstimate": 2.9279,
       "epsActual": 3.59,
       "revenueEstimate": 1530760765,
-      "revenueActual": 1505000000
+      "revenueActual": 1505000000,
+      "companyName": "Gartner"
     },
     {
       "symbol": "JKHY",
@@ -2077,7 +2262,8 @@
       "epsEstimate": 2.0987,
       "epsActual": 2.28,
       "revenueEstimate": 697052638,
-      "revenueActual": 701547000
+      "revenueActual": 701547000,
+      "companyName": "Jack Henry & Associates"
     },
     {
       "symbol": "KDP",
@@ -2088,7 +2274,8 @@
       "epsEstimate": 0.6247,
       "epsActual": 0.66,
       "revenueEstimate": 7403832603,
-      "revenueActual": 7344000000
+      "revenueActual": 7344000000,
+      "companyName": "Keurig Dr Pepper"
     },
     {
       "symbol": "LDOS",
@@ -2099,7 +2286,8 @@
       "epsEstimate": 3.091,
       "epsActual": 3.62,
       "revenueEstimate": 4808406816,
-      "revenueActual": 4630000000
+      "revenueActual": 4630000000,
+      "companyName": "Leidos"
     },
     {
       "symbol": "MOS",
@@ -2110,7 +2298,8 @@
       "epsEstimate": 0.0244,
       "epsActual": -0.19,
       "revenueEstimate": 3090743056,
-      "revenueActual": 3100600000
+      "revenueActual": 3100600000,
+      "companyName": "Mosaic Company"
     },
     {
       "symbol": "MPC",
@@ -2121,7 +2310,8 @@
       "epsEstimate": 24.7151,
       "epsActual": 26.93,
       "revenueEstimate": 46495403418,
-      "revenueActual": 56487000000
+      "revenueActual": 56487000000,
+      "companyName": "Marathon Petroleum"
     },
     {
       "symbol": "PFE",
@@ -2132,7 +2322,8 @@
       "epsEstimate": 0.7399,
       "epsActual": 0.87,
       "revenueEstimate": 16032468724,
-      "revenueActual": 16583000000
+      "revenueActual": 16583000000,
+      "companyName": "Pfizer"
     },
     {
       "symbol": "PNW",
@@ -2143,7 +2334,8 @@
       "epsEstimate": 3.3383,
       "epsActual": 3.49,
       "revenueEstimate": 1919229017,
-      "revenueActual": 1972746000
+      "revenueActual": 1972746000,
+      "companyName": "Pinnacle West Capital"
     },
     {
       "symbol": "PRU",
@@ -2154,7 +2346,8 @@
       "epsEstimate": 3.3985,
       "epsActual": 3.77,
       "revenueEstimate": 14986285635,
-      "revenueActual": 13493000000
+      "revenueActual": 13493000000,
+      "companyName": "Prudential Financial"
     },
     {
       "symbol": "RVTY",
@@ -2165,7 +2358,8 @@
       "epsEstimate": 1.3258,
       "epsActual": 1.38,
       "revenueEstimate": 712117977,
-      "revenueActual": 728899000
+      "revenueActual": 728899000,
+      "companyName": "Revvity"
     },
     {
       "symbol": "SMCI",
@@ -2176,7 +2370,8 @@
       "epsEstimate": 1.2587,
       "epsActual": 1.81,
       "revenueEstimate": 16716871942,
-      "revenueActual": 19945832000
+      "revenueActual": 19945832000,
+      "companyName": "Supermicro"
     },
     {
       "symbol": "SWKS",
@@ -2187,7 +2382,8 @@
       "epsEstimate": 1.2981,
       "epsActual": 1.28,
       "revenueEstimate": 1056679424,
-      "revenueActual": 1045700000
+      "revenueActual": 1045700000,
+      "companyName": "Skyworks Solutions"
     },
     {
       "symbol": "SYY",
@@ -2198,7 +2394,8 @@
       "epsEstimate": 1.2048,
       "epsActual": 1.19,
       "revenueEstimate": 22239620866,
-      "revenueActual": 21744000000
+      "revenueActual": 21744000000,
+      "companyName": "Sysco"
     },
     {
       "symbol": "WAT",
@@ -2209,7 +2406,8 @@
       "epsEstimate": 4.0372,
       "epsActual": 4.1,
       "revenueEstimate": 1771400822,
-      "revenueActual": 1767000000
+      "revenueActual": 1767000000,
+      "companyName": "Waters Corporation"
     },
     {
       "symbol": "XYZ",
@@ -2220,7 +2418,8 @@
       "epsEstimate": 1.0354,
       "epsActual": 1.13,
       "revenueEstimate": 6652773141,
-      "revenueActual": 6719359000
+      "revenueActual": 6719359000,
+      "companyName": "Block, Inc."
     },
     {
       "symbol": "YUM",
@@ -2231,7 +2430,8 @@
       "epsEstimate": 1.5019,
       "epsActual": 1.56,
       "revenueEstimate": 2069565750,
-      "revenueActual": 2054000000
+      "revenueActual": 2054000000,
+      "companyName": "Yum! Brands"
     },
     {
       "symbol": "ZBRA",
@@ -2242,7 +2442,8 @@
       "epsEstimate": 5.0012,
       "epsActual": 4.95,
       "revenueEstimate": 1593772521,
-      "revenueActual": 1614000000
+      "revenueActual": 1614000000,
+      "companyName": "Zebra Technologies"
     },
     {
       "symbol": "AAPL",
@@ -2253,7 +2454,8 @@
       "epsEstimate": 2.0263,
       "epsActual": 2.1,
       "revenueEstimate": 115661591921,
-      "revenueActual": 114477000000
+      "revenueActual": 114477000000,
+      "companyName": "Apple Inc."
     },
     {
       "symbol": "CLX",
@@ -2264,7 +2466,8 @@
       "epsEstimate": 1.0842,
       "epsActual": 1.55,
       "revenueEstimate": 1894851829,
-      "revenueActual": 1905000000
+      "revenueActual": 1905000000,
+      "companyName": "Clorox"
     },
     {
       "symbol": "DOC",
@@ -2275,7 +2478,8 @@
       "epsEstimate": 0.0328,
       "epsActual": 0.02,
       "revenueEstimate": 744154870,
-      "revenueActual": 820892000
+      "revenueActual": 820892000,
+      "companyName": "Healthpeak Properties"
     },
     {
       "symbol": "EL",
@@ -2286,7 +2490,8 @@
       "epsEstimate": 0.5218,
       "epsActual": 0.72,
       "revenueEstimate": 3763219154,
-      "revenueActual": 3715000000
+      "revenueActual": 3715000000,
+      "companyName": "Est\u00e9e Lauder Companies"
     },
     {
       "symbol": "ETR",
@@ -2297,7 +2502,8 @@
       "epsEstimate": 1.7255,
       "epsActual": 1.98,
       "revenueEstimate": 4157179321,
-      "revenueActual": 4365168000
+      "revenueActual": 4365168000,
+      "companyName": "Entergy"
     },
     {
       "symbol": "FANG",
@@ -2308,7 +2514,8 @@
       "epsEstimate": 5.5683,
       "epsActual": 5.86,
       "revenueEstimate": 4736594797,
-      "revenueActual": 5431000000
+      "revenueActual": 5431000000,
+      "companyName": "Diamondback Energy"
     },
     {
       "symbol": "FOXA",
@@ -2319,7 +2526,8 @@
       "epsEstimate": 2.1369,
       "epsActual": 2.54,
       "revenueEstimate": 4396349644,
-      "revenueActual": 4571000000
+      "revenueActual": 4571000000,
+      "companyName": "Fox Corporation"
     },
     {
       "symbol": "FOXA",
@@ -2330,7 +2538,8 @@
       "epsEstimate": 2.1369,
       "epsActual": 2.54,
       "revenueEstimate": 4396349644,
-      "revenueActual": 4571000000
+      "revenueActual": 4571000000,
+      "companyName": "Fox Corporation"
     },
     {
       "symbol": "IDXX",
@@ -2341,7 +2550,8 @@
       "epsEstimate": 3.8119,
       "epsActual": 4.01,
       "revenueEstimate": 1214762880,
-      "revenueActual": 1214237000
+      "revenueActual": 1214237000,
+      "companyName": "Idexx Laboratories"
     },
     {
       "symbol": "L",
@@ -2352,7 +2562,8 @@
       "epsEstimate": null,
       "epsActual": 1.5,
       "revenueEstimate": null,
-      "revenueActual": 4759000000
+      "revenueActual": 4759000000,
+      "companyName": "Loews Corporation"
     },
     {
       "symbol": "LITE",
@@ -2363,7 +2574,8 @@
       "epsEstimate": 4.2737,
       "epsActual": 4.57,
       "revenueEstimate": 1274478117,
-      "revenueActual": 1262600000
+      "revenueActual": 1262600000,
+      "companyName": "Lumentum"
     },
     {
       "symbol": "MAR",
@@ -2374,7 +2586,8 @@
       "epsEstimate": 2.8712,
       "epsActual": 3.02,
       "revenueEstimate": 6989692506,
-      "revenueActual": 7005000000
+      "revenueActual": 7005000000,
+      "companyName": "Marriott International"
     },
     {
       "symbol": "O",
@@ -2385,7 +2598,8 @@
       "epsEstimate": 0.4271,
       "epsActual": 0.43,
       "revenueEstimate": 1549572606,
-      "revenueActual": 1621582000
+      "revenueActual": 1621582000,
+      "companyName": "Realty Income"
     },
     {
       "symbol": "ON",
@@ -2396,7 +2610,8 @@
       "epsEstimate": 0.9025,
       "epsActual": 0.9,
       "revenueEstimate": 1754389194,
-      "revenueActual": 1722300000
+      "revenueActual": 1722300000,
+      "companyName": "ON Semiconductor"
     },
     {
       "symbol": "PEG",
@@ -2407,7 +2622,8 @@
       "epsEstimate": 1.2078,
       "epsActual": 1.15,
       "revenueEstimate": 3220683586,
-      "revenueActual": 3020000000
+      "revenueActual": 3020000000,
+      "companyName": "Public Service Enterprise Group"
     },
     {
       "symbol": "PLTR",
@@ -2418,7 +2634,8 @@
       "epsEstimate": 0.4182,
       "epsActual": 0.44,
       "revenueEstimate": 2226152254,
-      "revenueActual": 2313411000
+      "revenueActual": 2313411000,
+      "companyName": "Palantir Technologies"
     },
     {
       "symbol": "SBAC",
@@ -2429,7 +2646,8 @@
       "epsEstimate": 2.1599,
       "epsActual": 2.38,
       "revenueEstimate": 739142592,
-      "revenueActual": 713924000
+      "revenueActual": 713924000,
+      "companyName": "SBA Communications"
     },
     {
       "symbol": "UDR",
@@ -2440,7 +2658,8 @@
       "epsEstimate": 0.1364,
       "epsActual": 0.67,
       "revenueEstimate": 432919239,
-      "revenueActual": 424581000
+      "revenueActual": 424581000,
+      "companyName": "UDR, Inc."
     },
     {
       "symbol": "VRTX",
@@ -2451,7 +2670,8 @@
       "epsEstimate": 4.8828,
       "epsActual": 4.76,
       "revenueEstimate": 3485765503,
-      "revenueActual": 3440800000
+      "revenueActual": 3440800000,
+      "companyName": "Vertex Pharmaceuticals"
     },
     {
       "symbol": "WMB",
@@ -2462,843 +2682,8 @@
       "epsEstimate": 0.5516,
       "epsActual": 0.51,
       "revenueEstimate": 2922083772,
-      "revenueActual": 3223000000
-    },
-    {
-      "symbol": "ABBV",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 3.823,
-      "epsActual": 3.82,
-      "revenueEstimate": 17659984383,
-      "revenueActual": 17404000000
-    },
-    {
-      "symbol": "CBOE",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 3.5031,
-      "epsActual": 3.63,
-      "revenueEstimate": 720539770,
-      "revenueActual": 712200000
-    },
-    {
-      "symbol": "CHD",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.9102,
-      "epsActual": 0.92,
-      "revenueEstimate": 1595028289,
-      "revenueActual": 1602100000
-    },
-    {
-      "symbol": "CL",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.9535,
-      "epsActual": 0.97,
-      "revenueEstimate": 5494503955,
-      "revenueActual": 5369000000
-    },
-    {
-      "symbol": "CVX",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 4.934,
-      "epsActual": 5.28,
-      "revenueEstimate": 62239251462,
-      "revenueActual": 67798000000
-    },
-    {
-      "symbol": "D",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.2333,
-      "epsActual": 1.28,
-      "revenueEstimate": 4998435366,
-      "revenueActual": 5617000000
-    },
-    {
-      "symbol": "EXC",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.7957,
-      "epsActual": 0.87,
-      "revenueEstimate": 6837971063,
-      "revenueActual": 7319000000
-    },
-    {
-      "symbol": "FRT",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.7315,
-      "epsActual": 0.74,
-      "revenueEstimate": 340709026,
-      "revenueActual": 329644000
-    },
-    {
-      "symbol": "GD",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 4.2502,
-      "epsActual": 4.49,
-      "revenueEstimate": 14142873020,
-      "revenueActual": 14566000000
-    },
-    {
-      "symbol": "LYB",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.5939,
-      "epsActual": 2.54,
-      "revenueEstimate": 8963199257,
-      "revenueActual": 8499000000
-    },
-    {
-      "symbol": "REGN",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 16.5625,
-      "epsActual": 20.07,
-      "revenueEstimate": 4647738069,
-      "revenueActual": 5115800000
-    },
-    {
-      "symbol": "XOM",
-      "date": "2026-10-30",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 4.1191,
-      "epsActual": 4.23,
-      "revenueEstimate": 104126364100,
-      "revenueActual": 113164000000
-    },
-    {
-      "symbol": "AJG",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 3.0263,
-      "epsActual": 3,
-      "revenueEstimate": 4026324529,
-      "revenueActual": 3917000000
-    },
-    {
-      "symbol": "AMP",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 11.8154,
-      "epsActual": 11.26,
-      "revenueEstimate": 5097351153,
-      "revenueActual": 5075000000
-    },
-    {
-      "symbol": "AMZN",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.003,
-      "epsActual": 1.89,
-      "revenueEstimate": 206355625383,
-      "revenueActual": 201944000000
-    },
-    {
-      "symbol": "AOS",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.9055,
-      "epsActual": 0.93,
-      "revenueEstimate": 969836511,
-      "revenueActual": 940500000
-    },
-    {
-      "symbol": "ARES",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.3136,
-      "epsActual": 1.26,
-      "revenueEstimate": 1297175697,
-      "revenueActual": 1433399000
-    },
-    {
-      "symbol": "AVY",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.3471,
-      "epsActual": 2.42,
-      "revenueEstimate": 2285871188,
-      "revenueActual": 2331500000
-    },
-    {
-      "symbol": "BAX",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.5232,
-      "epsActual": 0.58,
-      "revenueEstimate": 2937112744,
-      "revenueActual": 2976000000
-    },
-    {
-      "symbol": "BG",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.509,
-      "epsActual": 2.56,
-      "revenueEstimate": 23863927860,
-      "revenueActual": 23804000000
-    },
-    {
-      "symbol": "BMY",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.1539,
-      "epsActual": 1.35,
-      "revenueEstimate": 12877479224,
-      "revenueActual": 13069000000
-    },
-    {
-      "symbol": "CARR",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.7817,
-      "epsActual": 0.87,
-      "revenueEstimate": 6197810965,
-      "revenueActual": 6263000000
-    },
-    {
-      "symbol": "CAT",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 7.1552,
-      "epsActual": 7.2,
-      "revenueEstimate": 20750271987,
-      "revenueActual": 20682000000
-    },
-    {
-      "symbol": "COIN",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": -0.0584,
-      "epsActual": 2.51,
-      "revenueEstimate": 1257934604,
-      "revenueActual": 1215582000
-    },
-    {
-      "symbol": "CRH",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.2026,
-      "epsActual": 2.09,
-      "revenueEstimate": 11626674590,
-      "revenueActual": 11396000000
-    },
-    {
-      "symbol": "CTSH",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.4944,
-      "epsActual": 1.49,
-      "revenueEstimate": 5757820684,
-      "revenueActual": 5664000000
-    },
-    {
-      "symbol": "DASH",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.8594,
-      "epsActual": 1.06,
-      "revenueEstimate": 4655295004,
-      "revenueActual": 4616000000
-    },
-    {
-      "symbol": "DHI",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 4,
-      "year": 2026,
-      "epsEstimate": 3.0528,
-      "epsActual": 2.67,
-      "revenueEstimate": 9084046524,
-      "revenueActual": 9371300000
-    },
-    {
-      "symbol": "DLR",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.534,
-      "epsActual": 0.48,
-      "revenueEstimate": 1766888333,
-      "revenueActual": 1902418000
-    },
-    {
-      "symbol": "DVA",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 3.6416,
-      "epsActual": 3.4,
-      "revenueEstimate": 3542766900,
-      "revenueActual": 3578126000
-    },
-    {
-      "symbol": "DXCM",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.6874,
-      "epsActual": 0.73,
-      "revenueEstimate": 1353397281,
-      "revenueActual": 1344500000
-    },
-    {
-      "symbol": "EIX",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.8274,
-      "epsActual": 0.14,
-      "revenueEstimate": 5412866235,
-      "revenueActual": 4886000000
-    },
-    {
-      "symbol": "EME",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 8.4401,
-      "epsActual": 9.6,
-      "revenueEstimate": 5240414997,
-      "revenueActual": 5541520000
-    },
-    {
-      "symbol": "ERIE",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 3.4476,
-      "epsActual": 3.48,
-      "revenueEstimate": 1247715000,
-      "revenueActual": 1069917000
-    },
-    {
-      "symbol": "FDXF",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.3833,
-      "epsActual": 1.49,
-      "revenueEstimate": 2419092180,
-      "revenueActual": 2442000000
-    },
-    {
-      "symbol": "FDXF",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 4,
-      "year": 2026,
-      "epsEstimate": 0.7183,
-      "epsActual": null,
-      "revenueEstimate": 2375121408,
-      "revenueActual": null
-    },
-    {
-      "symbol": "FSLR",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 4.7506,
-      "epsActual": 5.3,
-      "revenueEstimate": 1314229006,
-      "revenueActual": 1230936000
-    },
-    {
-      "symbol": "GDDY",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.886,
-      "epsActual": 2.08,
-      "revenueEstimate": 1353435623,
-      "revenueActual": 1341800000
-    },
-    {
-      "symbol": "GILD",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.23,
-      "epsActual": 2.55,
-      "revenueEstimate": 7965565509,
-      "revenueActual": 8300000000
-    },
-    {
-      "symbol": "HII",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 4.4371,
-      "epsActual": 5.48,
-      "revenueEstimate": 3409808884,
-      "revenueActual": 3537000000
-    },
-    {
-      "symbol": "HSY",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.1292,
-      "epsActual": 2.64,
-      "revenueEstimate": 3282132360,
-      "revenueActual": 3275510000
-    },
-    {
-      "symbol": "HWM",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.3809,
-      "epsActual": 1.46,
-      "revenueEstimate": 2617346158,
-      "revenueActual": 2703000000
-    },
-    {
-      "symbol": "ICE",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.9896,
-      "epsActual": 2.02,
-      "revenueEstimate": 2773229629,
-      "revenueActual": 2765000000
-    },
-    {
-      "symbol": "ILMN",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.3833,
-      "epsActual": 1.44,
-      "revenueEstimate": 1177212487,
-      "revenueActual": 1129000000
-    },
-    {
-      "symbol": "INCY",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": -3.927,
-      "epsActual": -3.6,
-      "revenueEstimate": 1494707163,
-      "revenueActual": 1557204000
-    },
-    {
-      "symbol": "INTC",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.4043,
-      "epsActual": 0.52,
-      "revenueEstimate": 16825612051,
-      "revenueActual": 16513000000
-    },
-    {
-      "symbol": "IR",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.928,
-      "epsActual": 1.01,
-      "revenueEstimate": 2114169986,
-      "revenueActual": 2064900000
-    },
-    {
-      "symbol": "KIM",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.2071,
-      "epsActual": 0.41,
-      "revenueEstimate": 551992876,
-      "revenueActual": 539725000
-    },
-    {
-      "symbol": "LHX",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.9725,
-      "epsActual": 3.28,
-      "revenueEstimate": 5977842802,
-      "revenueActual": 6060000000
-    },
-    {
-      "symbol": "LIN",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 4.5612,
-      "epsActual": 4.59,
-      "revenueEstimate": 9231276204,
-      "revenueActual": 9404000000
-    },
-    {
-      "symbol": "LLY",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 6.3219,
-      "epsActual": 7.48,
-      "revenueEstimate": 22835790041,
-      "revenueActual": 24397000000
-    },
-    {
-      "symbol": "LNT",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.3179,
-      "epsActual": 1.52,
-      "revenueEstimate": 1273264246,
-      "revenueActual": 1285000000
-    },
-    {
-      "symbol": "MA",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 5.3156,
-      "epsActual": 5.31,
-      "revenueEstimate": 9942782507,
-      "revenueActual": 9807000000
-    },
-    {
-      "symbol": "MDLZ",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.7257,
-      "epsActual": 0.78,
-      "revenueEstimate": 10182509356,
-      "revenueActual": 9967000000
-    },
-    {
-      "symbol": "MO",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.5518,
-      "epsActual": 1.52,
-      "revenueEstimate": 5470854991,
-      "revenueActual": 5441000000
-    },
-    {
-      "symbol": "MPWR",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 7.9065,
-      "epsActual": 8.19,
-      "revenueEstimate": 1168060690,
-      "revenueActual": 1202409000
-    },
-    {
-      "symbol": "MRK",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.1019,
-      "epsActual": 2.49,
-      "revenueEstimate": 17486449574,
-      "revenueActual": 18085000000
-    },
-    {
-      "symbol": "NCLH",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.9566,
-      "epsActual": 1.12,
-      "revenueEstimate": 2937306617,
-      "revenueActual": 2946763000
-    },
-    {
-      "symbol": "PWR",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 5.0684,
-      "epsActual": 6.06,
-      "revenueEstimate": 11152996568,
-      "revenueActual": 12014877000
-    },
-    {
-      "symbol": "RDDT",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.3755,
-      "epsActual": 1.4,
-      "revenueEstimate": 895955494,
-      "revenueActual": 894957000
-    },
-    {
-      "symbol": "RMD",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 1,
-      "year": 2027,
-      "epsEstimate": 2.6998,
-      "epsActual": 2.91,
-      "revenueEstimate": 1405993396,
-      "revenueActual": 1414814000
-    },
-    {
-      "symbol": "RSG",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.9465,
-      "epsActual": 1.94,
-      "revenueEstimate": 4461834539,
-      "revenueActual": 4559000000
-    },
-    {
-      "symbol": "SBUX",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 4,
-      "year": 2026,
-      "epsEstimate": 0.7303,
-      "epsActual": 0.8,
-      "revenueEstimate": 9413008494,
-      "revenueActual": 9141200000
-    },
-    {
-      "symbol": "SNDK",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 1,
-      "year": 2027,
-      "epsEstimate": 5.8935,
-      "epsActual": 6.18875,
-      "revenueEstimate": 10851857295,
-      "revenueActual": 11031000000
-    },
-    {
-      "symbol": "SYK",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 3.5827,
-      "epsActual": 3.52,
-      "revenueEstimate": 6688188518,
-      "revenueActual": 6520000000
-    },
-    {
-      "symbol": "TROW",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.7033,
-      "epsActual": 2.86,
-      "revenueEstimate": 2019626377,
-      "revenueActual": 2000500000
-    },
-    {
-      "symbol": "TT",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 4.8769,
-      "epsActual": 4.86,
-      "revenueEstimate": 6695187284,
-      "revenueActual": 6760000000
-    },
-    {
-      "symbol": "TWLO",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.496,
-      "epsActual": 1.65,
-      "revenueEstimate": 1544629054,
-      "revenueActual": 1559536000
-    },
-    {
-      "symbol": "TXT",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.445,
-      "epsActual": 1.76,
-      "revenueEstimate": 3806018279,
-      "revenueActual": 3751000000
-    },
-    {
-      "symbol": "VLTO",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.1138,
-      "epsActual": 1.18,
-      "revenueEstimate": 1527599226,
-      "revenueActual": 1509000000
-    },
-    {
-      "symbol": "VMC",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.9229,
-      "epsActual": 2.83,
-      "revenueEstimate": 2269143325,
-      "revenueActual": 2184600000
-    },
-    {
-      "symbol": "WEC",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.9756,
-      "epsActual": 1.18,
-      "revenueEstimate": 2285160925,
-      "revenueActual": 2290600000
-    },
-    {
-      "symbol": "WST",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 2.2128,
-      "epsActual": 2.66,
-      "revenueEstimate": 833956575,
-      "revenueActual": 874500000
-    },
-    {
-      "symbol": "WTW",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 3.6289,
-      "epsActual": 3.63,
-      "revenueEstimate": 2479480390,
-      "revenueActual": 2460000000
-    },
-    {
-      "symbol": "WY",
-      "date": "2026-10-29",
-      "hour": "amc",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 0.0456,
-      "epsActual": 0.08,
-      "revenueEstimate": 1960662566,
-      "revenueActual": 1862000000
-    },
-    {
-      "symbol": "XEL",
-      "date": "2026-10-29",
-      "hour": "bmo",
-      "quarter": 3,
-      "year": 2026,
-      "epsEstimate": 1.3953,
-      "epsActual": 1.52,
-      "revenueEstimate": 4301861397,
-      "revenueActual": 4172000000
+      "revenueActual": 3223000000,
+      "companyName": "Williams Companies"
     }
   ]
 }
