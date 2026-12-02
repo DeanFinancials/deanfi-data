@@ -94,6 +94,7 @@ Files do not share one schema. Most carry a `metadata` object (usually with `gen
 
 **Trigger**: On push to `main` when `*.json` files change (no schedule; `combine-daily-snapshots.yml` uploads its own outputs); manual dispatch  
 **Runs**: `scripts/r2_mirror.py sync` — upload the push's added/changed JSON, then delete the keys of JSON deleted in it (`git diff -z --no-renames`, paths verbatim)  
+**Retries**: each wrangler put/delete is retried twice (after 5s, then 15s) before it counts as failed (`WRANGLER_RETRY_DELAYS`)  
 **Upload exclusions**: `cache/`, any path containing `/tests/`, and combine's outputs (`dailycombined/market_snapshot.json`, `dailycombined/market_pulse_input.json`, `dailycombined/archive/`)  
 **Deletes only when**: every planned upload succeeded; the push's before SHA was verified (else it uploads `HEAD^..HEAD` only, deletes nothing and warns); the key passes `guarded_delete` (below); the push deletes at most 200 keys  
 **Manual dispatch**: no inputs uploads every tracked JSON file and deletes nothing. `replay_from_sha` (full SHA, `main` only) replays one push; `allow_large_delete` lifts the 200 cap  
