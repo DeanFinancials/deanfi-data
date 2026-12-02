@@ -30,6 +30,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -194,15 +195,30 @@ class R2Client(Protocol):
     def delete(self, key: str) -> bool: ...
 
 
+# A put or delete is retried after these pauses (seconds): wrangler sometimes fails one
+# request with "fetch failed" on a runner network blip. Both calls are idempotent.
+WRANGLER_RETRY_DELAYS = (5, 15)
+
+
 class WranglerClient:
     """wrangler 4: a 404 on delete prints "Delete complete." and exits 0, so an
     already-missing key is success and any non-zero exit is a real failure."""
 
-    def __init__(self, bucket: str):
+    def __init__(self, bucket: str, *, retry_delays: Iterable[float] = WRANGLER_RETRY_DELAYS, sleep: Callable[[float], None] = time.sleep):
         self.bucket = bucket
+        self.retry_delays = tuple(retry_delays)
+        self.sleep = sleep
 
     def _run(self, *args: str) -> bool:
-        return subprocess.run(["wrangler", "r2", "object", *args, "--remote"]).returncode == 0
+        command = ["wrangler", "r2", "object", *args, "--remote"]
+        for delay in (*self.retry_delays, None):
+            if subprocess.run(command).returncode == 0:
+                return True
+            if delay is None:
+                return False
+            print(f"wrangler r2 object {args[0]} {args[1]} failed; retrying in {delay}s", flush=True)
+            self.sleep(delay)
+        return False
 
     def put(self, key: str, path: Path) -> bool:
         if not is_safe_key(key):

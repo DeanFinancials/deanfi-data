@@ -236,3 +236,49 @@ def test_request_uses_cursor_and_max_page_size(monkeypatch):
     assert url.startswith("https://api.cloudflare.com/client/v4/accounts/acct/r2/buckets/bucket/objects?")
     assert "per_page=1000" in url and "cursor=abc" in url
     assert seen[0].get_header("Authorization") == "Bearer token"
+
+
+# ---------------------------------------------------------------- wrangler retry
+
+
+class _Proc:
+    def __init__(self, code):
+        self.returncode = code
+
+
+def _fake_wrangler(monkeypatch, codes):
+    calls = []
+    codes = list(codes)
+
+    def run(command, *args, **kwargs):
+        calls.append(command)
+        return _Proc(codes.pop(0))
+
+    monkeypatch.setattr(r2_mirror.subprocess, "run", run)
+    return calls
+
+
+def test_put_retries_a_transient_wrangler_failure(monkeypatch, tmp_path):
+    # 2026-12-02: one put of data_freshness.json failed with "fetch failed" and failed the sync.
+    calls = _fake_wrangler(monkeypatch, [1, 0])
+    slept = []
+    client = r2_mirror.WranglerClient("bucket", sleep=slept.append)
+    assert client.put("data_freshness.json", tmp_path / "data_freshness.json") is True
+    assert len(calls) == 2
+    assert slept == [r2_mirror.WRANGLER_RETRY_DELAYS[0]]
+
+
+def test_put_fails_after_the_retries_run_out(monkeypatch, tmp_path):
+    calls = _fake_wrangler(monkeypatch, [1, 1, 1])
+    slept = []
+    client = r2_mirror.WranglerClient("bucket", sleep=slept.append)
+    assert client.put("metadata.json", tmp_path / "metadata.json") is False
+    assert len(calls) == 1 + len(r2_mirror.WRANGLER_RETRY_DELAYS)
+    assert slept == list(r2_mirror.WRANGLER_RETRY_DELAYS)
+
+
+def test_success_makes_one_call(monkeypatch, tmp_path):
+    calls = _fake_wrangler(monkeypatch, [0])
+    client = r2_mirror.WranglerClient("bucket", sleep=lambda _: pytest.fail("should not sleep"))
+    assert client.delete("major-indexes/old.json") is True
+    assert len(calls) == 1
