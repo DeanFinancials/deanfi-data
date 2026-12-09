@@ -43,7 +43,7 @@
     "update_schedule": "Hourly at :20, Mon-Fri at 8:20am-5:20pm EST / 9:20am-6:20pm EDT, plus evening runs that read the rest of the extended-hours session: ~8:20pm ET on NYSE trading days, and a cron run Mon-Fri at 8:30pm EST / 9:30pm EDT"
   },
   "metadata": {
-    "collection_timestamp": "2026-12-09T00:09:19.944008+00:00",
+    "collection_timestamp": "2026-12-09T01:20:56.605514+00:00",
     "lookback_start": "2026-12-02",
     "lookback_end": "2026-12-08",
     "trading_days": 5,
@@ -74,7 +74,7 @@
       },
       {
         "date": "2026-12-08",
-        "complete": false,
+        "complete": true,
         "in_view": true,
         "tickers_read": 500
       }
@@ -83,15 +83,15 @@
     "tickers_with_whales": 486,
     "tickers_skipped": 0,
     "tickers_rejected": 0,
-    "tickers_cut_by_budget": 47,
-    "total_raw_trades_scanned": 33680611,
-    "pages_read": 3600,
-    "total_whale_trades": 2541,
+    "tickers_cut_by_budget": 0,
+    "total_raw_trades_scanned": 3055507,
+    "pages_read": 778,
+    "total_whale_trades": 2562,
     "direction_pending": 0,
     "direction_unknown": {
-      "closing_price": 588,
+      "closing_price": 587,
       "late_report": 2,
-      "no_quote": 151
+      "no_quote": 152
     },
     "minimum_value_threshold": 1000000,
     "excluded_trade_conditions": [
@@ -115,47 +115,47 @@
     ]
   },
   "overall_sentiment": {
-    "direction": "BULLISH",
+    "direction": "BEARISH",
     "high_confidence_direction": "BULLISH",
-    "buy_value": 3087437431.1458993,
-    "sell_value": 3042434913.7628984,
-    "net_value": 45002517.38300085,
-    "buy_sell_ratio": 1.01,
-    "buy_count": 425,
-    "sell_count": 488,
-    "total_whale_trades": 2541,
-    "hc_buy_count": 391,
-    "hc_sell_count": 455,
-    "hc_buy_value": 2950457363.415899,
-    "hc_sell_value": 2789337271.116599,
-    "hc_net_value": 161120092.29929972
+    "buy_value": 3203838099.5698996,
+    "sell_value": 3243899039.432898,
+    "net_value": -40060939.862998486,
+    "buy_sell_ratio": 0.99,
+    "buy_count": 429,
+    "sell_count": 491,
+    "total_whale_trades": 2562,
+    "hc_buy_count": 395,
+    "hc_sell_count": 458,
+    "hc_buy_value": 3066858031.839899,
+    "hc_sell_value": 2990801396.7865987,
+    "hc_net_value": 76056635.05330038
   },
   "dark_pool_sentiment": {
     "description": "Dark pool trades (Exchange D) - typically institutional block trades",
     "direction": "BEARISH",
-    "high_confidence_direction": "BULLISH",
-    "trade_count": 2426,
-    "total_value": 21750480576.07442,
+    "high_confidence_direction": "BEARISH",
+    "trade_count": 2444,
+    "total_value": 22213904267.823425,
     "pct_of_whale_volume": 96.7,
-    "buy_value": 2766568292.905899,
-    "sell_value": 2842762303.272898,
-    "net_value": -76194010.36699915,
-    "buy_sell_ratio": 0.97,
-    "hc_buy_value": 2629588225.1759,
-    "hc_sell_value": 2589664660.6266,
-    "hc_net_value": 39923564.549300194
+    "buy_value": 2874425956.049899,
+    "sell_value": 3038467861.942898,
+    "net_value": -164041905.8929987,
+    "buy_sell_ratio": 0.95,
+    "hc_buy_value": 2737445888.3199,
+    "hc_sell_value": 2785370219.2965994,
+    "hc_net_value": -47924330.97669935
   },
   "lit_exchange_sentiment": {
     "description": "Lit exchange trades (public exchanges)",
     "direction": "BULLISH",
     "high_confidence_direction": "BULLISH",
-    "trade_count": 115,
-    "total_value": 739475282.0,
+    "trade_count": 118,
+    "total_value": 755107401.0899999,
     "pct_of_whale_volume": 3.3,
-    "buy_value": 320869138.24000007,
-    "sell_value": 199672610.49,
-    "net_value": 121196527.75000006,
-    "buy_sell_ratio": 1.61
+    "buy_value": 329412143.52000004,
+    "sell_value": 205431177.49,
+    "net_value": 123980966.03000003,
+    "buy_sell_ratio": 1.6
   },
   "top_bullish_trades": {
     "description": "Top 10 tickers with largest BUY activity (one per ticker)",
@@ -193,6 +193,23 @@
         "dark_pool_count": 1,
         "dark_pool_value": 111368500.0,
         "total_ticker_value": 111368500.0
+      },
+      {
+        "ticker": "VRSK",
+        "value": 82605996,
+        "shares": 395244,
+        "price": 209,
+        "timestamp": "2026-12-08T18:52:57.785186729Z",
+        "is_dark_pool": true,
+        "tier": "Mega Whale",
+        "direction_confidence": 95,
+        "sector": "Industrials",
+        "industry": "Professional Services",
+        "sub_industry": "Research & Consulting Services",
+        "total_trades": 1,
+        "dark_pool_count": 1,
+        "dark_pool_value": 82605996,
+        "total_ticker_value": 82605996
       },
       {
         "ticker": "KLAC",
@@ -312,29 +329,29 @@
         "dark_pool_count": 2,
         "dark_pool_value": 58147659.370000005,
         "total_ticker_value": 58147659.370000005
-      },
-      {
-        "ticker": "ANET",
-        "value": 43839757,
-        "shares": 227149,
-        "price": 193,
-        "timestamp": "2026-12-08T20:59:20.122315569Z",
-        "is_dark_pool": false,
-        "tier": "Mega Whale",
-        "direction_confidence": 95,
-        "sector": "Information Technology",
-        "industry": "Communications Equipment",
-        "sub_industry": "Communications Equipment",
-        "total_trades": 2,
-        "dark_pool_count": 0,
-        "dark_pool_value": 0,
-        "total_ticker_value": 58279631
       }
     ]
   },
   "top_bearish_trades": {
     "description": "Top 10 tickers with largest SELL activity (one per ticker)",
     "trades": [
+      {
+        "ticker": "VRSK",
+        "value": 173982886,
+        "shares": 832454,
+        "price": 209,
+        "timestamp": "2026-12-08T18:53:07.435886799Z",
+        "is_dark_pool": true,
+        "tier": "Mega Whale",
+        "direction_confidence": 95,
+        "sector": "Industrials",
+        "industry": "Professional Services",
+        "sub_industry": "Research & Consulting Services",
+        "total_trades": 1,
+        "dark_pool_count": 1,
+        "dark_pool_value": 173982886,
+        "total_ticker_value": 173982886
+      },
       {
         "ticker": "CMCSA",
         "value": 101737500.0,
@@ -487,52 +504,35 @@
         "dark_pool_count": 1,
         "dark_pool_value": 31739512.5,
         "total_ticker_value": 31739512.5
-      },
-      {
-        "ticker": "MU",
-        "value": 30870683,
-        "shares": 46703,
-        "price": 661,
-        "timestamp": "2026-12-07T14:45:12.054724037Z",
-        "is_dark_pool": true,
-        "tier": "Mega Whale",
-        "direction_confidence": 88,
-        "sector": "Information Technology",
-        "industry": "Semiconductors & Semiconductor Equipment",
-        "sub_industry": "Semiconductors",
-        "total_trades": 2,
-        "dark_pool_count": 2,
-        "dark_pool_value": 58899838.760000005,
-        "total_ticker_value": 58899838.760000005
       }
     ]
   },
   "tier_breakdown": {
     "notable": {
-      "count": 590,
-      "value": 875944140.7013996,
-      "dark_pool_count": 561
+      "count": 579,
+      "value": 856105082.5203995,
+      "dark_pool_count": 550
     },
     "large": {
-      "count": 864,
-      "value": 2923826530.0775027,
-      "dark_pool_count": 812
+      "count": 875,
+      "value": 2961524266.5175023,
+      "dark_pool_count": 822
     },
     "whale": {
-      "count": 571,
-      "value": 3857424225.157899,
-      "dark_pool_count": 551
+      "count": 582,
+      "value": 3926355518.1478987,
+      "dark_pool_count": 560
     },
     "mega_whale": {
-      "count": 516,
-      "value": 14832760962.1376,
-      "dark_pool_count": 502
+      "count": 526,
+      "value": 15225026801.7276,
+      "dark_pool_count": 512
     }
   },
   "exchange_breakdown": {
     "D": {
-      "count": 2426,
-      "value": 21750480576.07442,
+      "count": 2444,
+      "value": 22213904267.823425,
       "name": "Dark Pool (FINRA ADF)",
       "is_dark_pool": true
     },
@@ -542,21 +542,21 @@
       "name": "Cboe EDGX",
       "is_dark_pool": false
     },
+    "P": {
+      "count": 25,
+      "value": 145227483.12,
+      "name": "NYSE Arca",
+      "is_dark_pool": false
+    },
     "M": {
       "count": 1,
       "value": 139266820.0,
       "name": "CHX",
       "is_dark_pool": false
     },
-    "P": {
-      "count": 23,
-      "value": 132535474.11999999,
-      "name": "NYSE Arca",
-      "is_dark_pool": false
-    },
     "N": {
-      "count": 26,
-      "value": 120650528.92999999,
+      "count": 27,
+      "value": 123590639.02,
       "name": "NYSE",
       "is_dark_pool": false
     },
@@ -595,58 +595,58 @@
     "Information Technology": {
       "sentiment": "BULLISH",
       "high_confidence_sentiment": "BULLISH",
-      "buy_value": 844578399.3824999,
+      "buy_value": 848043017.4625,
       "sell_value": 322041263.83110005,
-      "net_value": 522537135.5513999,
-      "buy_sell_ratio": 2.62,
-      "buy_count": 71,
+      "net_value": 526001753.6313999,
+      "buy_sell_ratio": 2.63,
+      "buy_count": 72,
       "sell_count": 43,
-      "trade_count": 410,
+      "trade_count": 412,
       "ticker_count": 74
+    },
+    "Industrials": {
+      "sentiment": "BEARISH",
+      "high_confidence_sentiment": "BEARISH",
+      "buy_value": 516784223.35419995,
+      "sell_value": 528775718.2714,
+      "net_value": -11991494.917200029,
+      "buy_sell_ratio": 0.98,
+      "buy_count": 74,
+      "sell_count": 56,
+      "trade_count": 367,
+      "ticker_count": 83
     },
     "Financials": {
       "sentiment": "BEARISH",
       "high_confidence_sentiment": "BEARISH",
-      "buy_value": 453925123.7184999,
-      "sell_value": 540735476.1693001,
-      "net_value": -86810352.45080018,
-      "buy_sell_ratio": 0.84,
-      "buy_count": 62,
+      "buy_value": 457113147.42849994,
+      "sell_value": 561286362.8093,
+      "net_value": -104173215.38080001,
+      "buy_sell_ratio": 0.81,
+      "buy_count": 61,
       "sell_count": 102,
-      "trade_count": 406,
+      "trade_count": 403,
       "ticker_count": 72
-    },
-    "Industrials": {
-      "sentiment": "BULLISH",
-      "high_confidence_sentiment": "BULLISH",
-      "buy_value": 430140565.60019994,
-      "sell_value": 354792832.2714,
-      "net_value": 75347733.32879996,
-      "buy_sell_ratio": 1.21,
-      "buy_count": 71,
-      "sell_count": 55,
-      "trade_count": 360,
-      "ticker_count": 83
     },
     "Utilities": {
       "sentiment": "BULLISH",
       "high_confidence_sentiment": "BULLISH",
       "buy_value": 393232477.56999993,
-      "sell_value": 343508910.0545,
-      "net_value": 49723567.51549995,
-      "buy_sell_ratio": 1.14,
+      "sell_value": 347411446.0545,
+      "net_value": 45821031.51549995,
+      "buy_sell_ratio": 1.13,
       "buy_count": 42,
-      "sell_count": 57,
-      "trade_count": 171,
+      "sell_count": 58,
+      "trade_count": 172,
       "ticker_count": 30
     },
     "Health Care": {
       "sentiment": "BEARISH",
       "high_confidence_sentiment": "BEARISH",
-      "buy_value": 150564745.72,
+      "buy_value": 168522878.6,
       "sell_value": 411311514.3743,
-      "net_value": -260746768.6543,
-      "buy_sell_ratio": 0.37,
+      "net_value": -242788635.7743,
+      "buy_sell_ratio": 0.41,
       "buy_count": 30,
       "sell_count": 54,
       "trade_count": 306,
@@ -661,7 +661,7 @@
       "buy_sell_ratio": 1.35,
       "buy_count": 54,
       "sell_count": 51,
-      "trade_count": 275,
+      "trade_count": 277,
       "ticker_count": 48
     },
     "Communication Services": {
@@ -673,7 +673,7 @@
       "buy_sell_ratio": 0.63,
       "buy_count": 16,
       "sell_count": 21,
-      "trade_count": 94,
+      "trade_count": 95,
       "ticker_count": 19
     },
     "Consumer Staples": {
@@ -685,8 +685,20 @@
       "buy_sell_ratio": 0.77,
       "buy_count": 25,
       "sell_count": 24,
-      "trade_count": 160,
+      "trade_count": 167,
       "ticker_count": 32
+    },
+    "Real Estate": {
+      "sentiment": "BEARISH",
+      "high_confidence_sentiment": "BEARISH",
+      "buy_value": 53353879.019999996,
+      "sell_value": 176976302.975,
+      "net_value": -123622423.955,
+      "buy_sell_ratio": 0.3,
+      "buy_count": 18,
+      "sell_count": 41,
+      "trade_count": 122,
+      "ticker_count": 28
     },
     "Energy": {
       "sentiment": "BEARISH",
@@ -697,20 +709,8 @@
       "buy_sell_ratio": 0.59,
       "buy_count": 22,
       "sell_count": 26,
-      "trade_count": 129,
+      "trade_count": 134,
       "ticker_count": 21
-    },
-    "Real Estate": {
-      "sentiment": "BEARISH",
-      "high_confidence_sentiment": "BEARISH",
-      "buy_value": 48207643.019999996,
-      "sell_value": 173948485.94499996,
-      "net_value": -125740842.92499997,
-      "buy_sell_ratio": 0.28,
-      "buy_count": 17,
-      "sell_count": 40,
-      "trade_count": 123,
-      "ticker_count": 28
     },
     "Materials": {
       "sentiment": "BEARISH",
@@ -727,8 +727,8 @@
   },
   "top_sectors": [
     "Information Technology",
-    "Financials",
     "Industrials",
+    "Financials",
     "Utilities",
     "Health Care"
   ]
