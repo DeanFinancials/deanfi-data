@@ -3,7 +3,7 @@
     "description": "Implied volatility snapshot for VIX options (volatility of volatility)",
     "data_source": "yfinance (Yahoo Finance) - VIX options data",
     "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and backup crons Mon-Fri at 4:20pm EST / 5:20pm EDT and Mon-Fri at 10:45pm EST / 11:45pm EDT that skip when that session's run already succeeded",
-    "last_updated": "2026-12-10T15:13:28.646077-05:00",
+    "last_updated": "2026-12-10T15:28:28.474451-05:00",
     "symbol": "^VIX",
     "important_note": "VIX options measure volatility OF volatility - different from equity options",
     "vix_background": {
@@ -41,24 +41,24 @@
   "data": {
     "^VIX": {
       "symbol": "^VIX",
-      "current_price": 25.85,
-      "timestamp": "2026-12-10T15:13:28.645577-05:00",
+      "current_price": 25.94,
+      "timestamp": "2026-12-10T15:28:28.474160-05:00",
       "expiration_date": "2026-12-23",
       "days_to_expiration": 13,
       "atm_call": {
         "strike": 26.0,
-        "implied_volatility": 0.862306,
+        "implied_volatility": 0.835939,
         "last_price": 1.55,
-        "bid": 1.56,
-        "ask": 1.78,
-        "mid_price": 1.67,
-        "moneyness": 1.0058,
-        "pct_from_atm": 0.58,
+        "bid": 1.57,
+        "ask": 1.76,
+        "mid_price": 1.665,
+        "moneyness": 1.0023,
+        "pct_from_atm": 0.23,
         "classification": "ATM",
         "volume": 212,
         "open_interest": 598,
-        "bid_ask_spread": 0.22,
-        "spread_pct": 13.17
+        "bid_ask_spread": 0.19,
+        "spread_pct": 11.41
       },
       "atm_put": {
         "strike": 26.0,
@@ -67,28 +67,28 @@
         "bid": 0.0,
         "ask": 0.0,
         "mid_price": 0.0,
-        "moneyness": 1.0058,
-        "pct_from_atm": 0.58,
+        "moneyness": 1.0023,
+        "pct_from_atm": 0.23,
         "classification": "ATM",
         "volume": 5,
         "open_interest": 168,
         "bid_ask_spread": null,
         "spread_pct": null
       },
-      "average_iv": 0.862306,
+      "average_iv": 0.835939,
       "iv_basis": "call_only",
       "name": "CBOE Volatility Index",
       "description": "Market's expectation of 30-day S&P 500 volatility",
       "note": "VIX options measure volatility of volatility - unique characteristics",
-      "average_iv_formatted": "86.23%",
+      "average_iv_formatted": "83.59%",
       "iv_level": "Low",
       "historical_reference": {
         "historical_avg": 0.21,
         "historical_avg_formatted": "21%",
         "typical_low": 0.12,
         "typical_high": 0.3,
-        "current_vs_average": 0.6523,
-        "current_vs_average_pct": "310.62%",
+        "current_vs_average": 0.6259,
+        "current_vs_average_pct": "298.07%",
         "special_note": "VIX > 30 indicates high market uncertainty"
       }
     }
