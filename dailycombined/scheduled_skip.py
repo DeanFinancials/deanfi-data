@@ -11,8 +11,15 @@ data.date. The run skips (no upload, no website dispatch) when:
 - the public archive https://r2.deanfi.com/dailycombined/archive/<date>/market_pulse_input.json
   answers HEAD with 200 (any other status means not built; a network error
   falls back to the git check);
-- or, when R2 cannot be reached, the committed dailycombined/market_pulse_input.json
-  has that market_date and passed validation.
+- when R2 cannot be reached, the committed dailycombined/market_pulse_input.json
+  has that market_date and passed validation;
+- or it is still the session's own evening (before 00:00 New York time on the
+  next calendar day) and daily-news/market_catalysts.json is not yet for that
+  session. A build then always fails validation (catalysts for another date),
+  and daily-news, which the Worker starts from 21:00 ET, dispatches the build
+  once it pushes them. This catches a cron that GitHub starts many hours late,
+  in the afternoon after the close. From midnight on the run builds as before,
+  so missing catalysts still fail loudly.
 
 Dispatched runs never call this and always build.
 
@@ -27,13 +34,14 @@ import argparse
 import json
 import urllib.error
 import urllib.request
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional, Sequence
 from zoneinfo import ZoneInfo
 
 BREADTH = Path("advance-decline") / "daily_breadth.json"
 PULSE_INPUT = Path("dailycombined") / "market_pulse_input.json"
+CATALYSTS = Path("daily-news") / "market_catalysts.json"
 ARCHIVE_URL = "https://r2.deanfi.com/dailycombined/archive/{date}/market_pulse_input.json"
 NEW_YORK = ZoneInfo("America/New_York")
 SESSION_CLOSE = time(16, 0)
@@ -58,6 +66,20 @@ def session_closed(market_date: str, now_utc: datetime) -> bool:
     """True once 16:00 New York time on ``market_date`` has passed."""
     close = datetime.combine(date.fromisoformat(market_date), SESSION_CLOSE, tzinfo=NEW_YORK)
     return now_utc >= close
+
+
+def catalysts_market_date(repo: Path) -> Optional[str]:
+    """metadata.market_date of the committed daily-news/market_catalysts.json."""
+    payload = _load(repo / CATALYSTS)
+    metadata = payload.get("metadata") if isinstance(payload, dict) else None
+    value = metadata.get("market_date") if isinstance(metadata, dict) else None
+    return value if isinstance(value, str) and value else None
+
+
+def session_evening(market_date: str, now_utc: datetime) -> bool:
+    """True before 00:00 New York time on the calendar day after ``market_date``."""
+    midnight = datetime.combine(date.fromisoformat(market_date) + timedelta(days=1), time(0, 0), tzinfo=NEW_YORK)
+    return now_utc < midnight
 
 
 def archive_status(market_date: str, timeout: float = 10.0) -> Optional[int]:
@@ -105,6 +127,9 @@ def decide(
         return f"the public archive already holds the Market Pulse input for {market_date}"
     if status is None and committed_input_built(repo, market_date):
         return f"R2 unreachable; a valid Market Pulse input for {market_date} is already committed"
+    if session_evening(market_date, now) and catalysts_market_date(repo) != market_date:
+        return (f"daily-news has not published catalysts for {market_date} yet; "
+                "it dispatches the build after it pushes them")
     return None
 
 

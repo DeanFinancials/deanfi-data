@@ -58,6 +58,51 @@ def test_open_session_skips_without_asking_r2(tmp_path, now):
     assert "has not closed" in reason
 
 
+def _catalysts(repo, market_date):
+    (repo / "daily-news").mkdir(exist_ok=True)
+    (repo / "daily-news" / "market_catalysts.json").write_text(json.dumps({"metadata": {"market_date": market_date}}))
+
+
+# GitHub started the 05:10 UTC cron at 21:54 UTC on 2026-12-11 (16:54 EST): Thursday's session
+# had closed, but daily-news (from 21:00 ET) had not yet pushed its catalysts.
+LATE_CRON_EVENING = datetime(2026, 12, 11, 21, 54, tzinfo=timezone.utc)
+
+
+@pytest.mark.parametrize("catalyst_date,expected", [
+    ("2026-12-10", "has not published catalysts for 2026-12-11"),  # yesterday's catalysts
+    (None, "has not published catalysts for 2026-12-11"),          # no catalysts file
+    ("2026-12-11", None),                                          # catalysts are out: build
+])
+def test_late_cron_on_the_session_evening_waits_for_catalysts(tmp_path, catalyst_date, expected):
+    repo = _repo(tmp_path, "2026-12-11")
+    if catalyst_date:
+        _catalysts(repo, catalyst_date)
+    reason = scheduled_skip.decide(repo, LATE_CRON_EVENING, head=lambda d: 404)
+    assert (reason is None) if expected is None else (expected in reason)
+
+
+def test_after_midnight_missing_catalysts_still_build_and_fail_loudly(tmp_path):
+    repo = _repo(tmp_path, "2026-11-27")
+    _catalysts(repo, "2026-11-26")
+    assert scheduled_skip.decide(repo, AFTER_CLOSE, head=lambda d: 404) is None
+
+
+def test_archive_reason_wins_over_missing_catalysts(tmp_path):
+    repo = _repo(tmp_path, "2026-12-11")
+    assert "public archive" in scheduled_skip.decide(repo, LATE_CRON_EVENING, head=lambda d: 200)
+
+
+def test_session_evening_ends_at_midnight_new_york():
+    assert scheduled_skip.session_evening("2026-12-11", datetime(2026, 12, 12, 4, 59, tzinfo=timezone.utc))
+    assert not scheduled_skip.session_evening("2026-12-11", datetime(2026, 12, 12, 5, 0, tzinfo=timezone.utc))  # 00:00 EST
+    assert not scheduled_skip.session_evening("2026-07-14", datetime(2026, 7, 15, 4, 0, tzinfo=timezone.utc))  # 00:00 EDT
+
+
+def test_guard_checkout_includes_the_catalysts():
+    checkout = WORKFLOW["jobs"]["scheduled-guard"]["steps"][0]
+    assert "daily-news" in checkout["with"]["sparse-checkout"].split()
+
+
 def test_session_closed_at_16_new_york():
     assert not scheduled_skip.session_closed("2026-07-14", datetime(2026, 7, 14, 19, 59, tzinfo=timezone.utc))
     assert scheduled_skip.session_closed("2026-07-14", datetime(2026, 7, 14, 20, 0, tzinfo=timezone.utc))  # 16:00 EDT

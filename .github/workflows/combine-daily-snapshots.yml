@@ -8,7 +8,8 @@ on:
     # morning recovery dispatches are in dailycombined/README.md (Update Schedule).
     # The market date comes from the advance-decline data, not the clock, so a
     # start after midnight still builds the right session. Scheduled runs skip when that
-    # session has not closed or its input is already built (scheduled-guard).
+    # session has not closed, its input is already built, or (before midnight ET) its
+    # catalysts are not out yet (scheduled-guard).
     - cron: '10 5 * * 2-6'
   workflow_dispatch:  # daily-news, the Worker's evening or morning recovery, or manual
 
@@ -29,8 +30,9 @@ env:
   MARKET_PULSE_RANKER_MODEL: "${{ vars.MARKET_PULSE_RANKER_MODEL }}"
 
 jobs:
-  # Scheduled runs only: skip the build when the committed Market Pulse input
-  # already covers the breadth session (dailycombined/scheduled_skip.py).
+  # Scheduled runs only: skip the build when the Market Pulse input already
+  # covers the breadth session, or when a late cron lands on that session's
+  # evening before daily-news has pushed its catalysts (dailycombined/scheduled_skip.py).
   # Dispatched runs (daily-news, Worker recovery, manual) always build, and a
   # failed guard step builds too (continue-on-error leaves skip empty).
   scheduled-guard:
@@ -49,6 +51,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             advance-decline
+            daily-news
             dailycombined
 
       - name: Skip if this session's input is already built
