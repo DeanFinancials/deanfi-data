@@ -5,7 +5,7 @@
     "dark_pool_note": "is_dark_pool=true indicates institutional off-exchange trade"
   },
   "metadata": {
-    "collection_timestamp": "2026-12-11T01:20:49.898789+00:00",
+    "collection_timestamp": "2026-12-11T06:40:24.101996+00:00",
     "lookback_start": "2026-12-04",
     "lookback_end": "2026-12-10",
     "trading_days": 5,
@@ -36,24 +36,24 @@
       },
       {
         "date": "2026-12-10",
-        "complete": false,
+        "complete": true,
         "in_view": true,
         "tickers_read": 500
       }
     ],
     "tickers_scanned": 500,
-    "tickers_with_whales": 492,
+    "tickers_with_whales": 493,
     "tickers_skipped": 0,
     "tickers_rejected": 0,
-    "tickers_cut_by_budget": 40,
-    "total_raw_trades_scanned": 33626696,
-    "pages_read": 3600,
-    "total_whale_trades": 2526,
+    "tickers_cut_by_budget": 0,
+    "total_raw_trades_scanned": 2133717,
+    "pages_read": 230,
+    "total_whale_trades": 2562,
     "direction_pending": 0,
     "direction_unknown": {
-      "closing_price": 557,
+      "closing_price": 568,
       "late_report": 5,
-      "no_quote": 133
+      "no_quote": 138
     },
     "minimum_value_threshold": 1000000,
     "excluded_trade_conditions": [
@@ -36015,9 +36015,9 @@
       "sell_value": 0,
       "net_value": 0,
       "buy_sell_ratio": 0,
-      "trade_count": 5,
-      "dark_pool_count": 5,
-      "dark_pool_value": 430267899.81,
+      "trade_count": 8,
+      "dark_pool_count": 8,
+      "dark_pool_value": 710836534.52,
       "dark_pool_pct": 100.0,
       "sector": "Consumer Discretionary",
       "industry": "Automobiles",
@@ -36027,6 +36027,18 @@
         "value": 25000000
       },
       "trades": [
+        {
+          "timestamp": "2026-12-10T21:10:10.030914096Z",
+          "price": 347.87,
+          "shares": 603129,
+          "value": 209810485.23,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Mega Whale"
+        },
         {
           "timestamp": "2026-12-09T21:14:40.74494215Z",
           "price": 349.02,
@@ -36064,6 +36076,18 @@
           "tier": "Mega Whale"
         },
         {
+          "timestamp": "2026-12-10T21:00:00.240106836Z",
+          "price": 347.87,
+          "shares": 111628,
+          "value": 38832032.36,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Mega Whale"
+        },
+        {
           "timestamp": "2026-12-07T21:02:44.229731525Z",
           "price": 368.12,
           "shares": 100000,
@@ -36080,6 +36104,18 @@
           "price": 368.12,
           "shares": 91952,
           "value": 33849370.24,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Mega Whale"
+        },
+        {
+          "timestamp": "2026-12-10T21:09:51.6687156Z",
+          "price": 347.87,
+          "shares": 91776,
+          "value": 31926117.12,
           "exchange": "D",
           "is_dark_pool": true,
           "direction": "UNKNOWN",
@@ -38051,20 +38087,20 @@
     "VMRK": {
       "sentiment": "BULLISH",
       "high_confidence_sentiment": "BULLISH",
-      "buy_value": 10423944.120000001,
-      "sell_value": 1945302.4,
-      "net_value": 8478641.72,
-      "buy_sell_ratio": 5.36,
-      "trade_count": 7,
-      "dark_pool_count": 6,
-      "dark_pool_value": 24578224.81,
-      "dark_pool_pct": 94.9,
+      "buy_value": 8049308.640000001,
+      "sell_value": 5734153.46,
+      "net_value": 2315155.1800000006,
+      "buy_sell_ratio": 1.4,
+      "trade_count": 4,
+      "dark_pool_count": 4,
+      "dark_pool_value": 24607090.19,
+      "dark_pool_pct": 100.0,
       "sector": "Real Estate",
       "industry": null,
       "sub_industry": "Multi-Family Residential REITs",
       "effective_threshold": {
-        "shares": 5000,
-        "value": 1000000
+        "shares": 10000,
+        "value": 2500000
       },
       "trades": [
         {
@@ -38078,6 +38114,18 @@
           "direction_confidence": 0,
           "direction_basis": "closing_price",
           "tier": "Mega Whale"
+        },
+        {
+          "timestamp": "2026-12-10T18:00:27.862064604Z",
+          "price": 65.66,
+          "shares": 87331,
+          "value": 5734153.46,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "SELL",
+          "direction_confidence": 95,
+          "direction_basis": "quote",
+          "tier": "Whale"
         },
         {
           "timestamp": "2026-12-08T17:44:56.212001115Z",
@@ -38102,54 +38150,6 @@
           "direction_confidence": 95,
           "direction_basis": "quote",
           "tier": "Large"
-        },
-        {
-          "timestamp": "2026-12-09T19:13:39.881975266Z",
-          "price": 65.03,
-          "shares": 36516,
-          "value": 2374635.48,
-          "exchange": "D",
-          "is_dark_pool": true,
-          "direction": "BUY",
-          "direction_confidence": 95,
-          "direction_basis": "quote",
-          "tier": "Notable"
-        },
-        {
-          "timestamp": "2026-12-08T19:05:08.493292477Z",
-          "price": 65.6,
-          "shares": 29654,
-          "value": 1945302.4,
-          "exchange": "D",
-          "is_dark_pool": true,
-          "direction": "SELL",
-          "direction_confidence": 95,
-          "direction_basis": "quote",
-          "tier": "Notable"
-        },
-        {
-          "timestamp": "2026-12-09T17:24:46.421880772Z",
-          "price": 65.7,
-          "shares": 21086,
-          "value": 1385350.2,
-          "exchange": "D",
-          "is_dark_pool": true,
-          "direction": "NEUTRAL",
-          "direction_confidence": 50,
-          "direction_basis": "quote",
-          "tier": "Notable"
-        },
-        {
-          "timestamp": "2026-12-08T18:20:30.409808505Z",
-          "price": 65.47,
-          "shares": 20323,
-          "value": 1330546.81,
-          "exchange": "N",
-          "is_dark_pool": false,
-          "direction": "NEUTRAL",
-          "direction_confidence": 50,
-          "direction_basis": "quote",
-          "tier": "Notable"
         }
       ]
     },
@@ -38310,10 +38310,10 @@
       "sell_value": 0,
       "net_value": 10175586.94,
       "buy_sell_ratio": 999.99,
-      "trade_count": 5,
-      "dark_pool_count": 4,
-      "dark_pool_value": 28269256.729999997,
-      "dark_pool_pct": 90.6,
+      "trade_count": 7,
+      "dark_pool_count": 6,
+      "dark_pool_value": 37059923.88779999,
+      "dark_pool_pct": 92.7,
       "sector": "Industrials",
       "industry": "Electrical Equipment",
       "sub_industry": "Electrical Components & Equipment",
@@ -38347,6 +38347,18 @@
           "tier": "Whale"
         },
         {
+          "timestamp": "2026-12-10T21:09:36.729182808Z",
+          "price": 170.9906,
+          "shares": 27713,
+          "value": 4738662.4978,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "no_quote",
+          "tier": "Large"
+        },
+        {
           "timestamp": "2026-12-07T16:49:15.682921345Z",
           "price": 175.7,
           "shares": 26126,
@@ -38356,6 +38368,18 @@
           "direction": "BUY",
           "direction_confidence": 95,
           "direction_basis": "quote",
+          "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T21:00:07.607204941Z",
+          "price": 170.46,
+          "shares": 23771,
+          "value": 4052004.66,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
           "tier": "Large"
         },
         {
@@ -38391,9 +38415,9 @@
       "sell_value": 4230066.24,
       "net_value": -944928.48,
       "buy_sell_ratio": 0.78,
-      "trade_count": 4,
-      "dark_pool_count": 4,
-      "dark_pool_value": 13166681.049999999,
+      "trade_count": 6,
+      "dark_pool_count": 6,
+      "dark_pool_value": 21957435.02,
       "dark_pool_pct": 100.0,
       "sector": "Health Care",
       "industry": "Biotechnology",
@@ -38403,6 +38427,18 @@
         "value": 2500000
       },
       "trades": [
+        {
+          "timestamp": "2026-12-10T16:29:49.866202848Z",
+          "price": 529.055,
+          "shares": 11570,
+          "value": 6121166.35,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Whale"
+        },
         {
           "timestamp": "2026-12-09T15:12:20.754036387Z",
           "price": 543.99,
@@ -38444,6 +38480,18 @@
           "price": 546.05,
           "shares": 4896,
           "value": 2673460.8,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T21:00:00.592307918Z",
+          "price": 524.58,
+          "shares": 5089,
+          "value": 2669587.62,
           "exchange": "D",
           "is_dark_pool": true,
           "direction": "UNKNOWN",
@@ -38526,9 +38574,9 @@
       "sell_value": 2661100.0,
       "net_value": -2661100.0,
       "buy_sell_ratio": 0.0,
-      "trade_count": 2,
-      "dark_pool_count": 2,
-      "dark_pool_value": 4060225.5,
+      "trade_count": 4,
+      "dark_pool_count": 4,
+      "dark_pool_value": 6889673.93,
       "dark_pool_pct": 100.0,
       "sector": "Health Care",
       "industry": "Pharmaceuticals",
@@ -38551,10 +38599,34 @@
           "tier": "Large"
         },
         {
+          "timestamp": "2026-12-10T21:00:01.635223737Z",
+          "price": 19.3,
+          "shares": 74999,
+          "value": 1447480.7,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
           "timestamp": "2026-12-08T16:35:44.048431658Z",
           "price": 20.485,
           "shares": 68300,
           "value": 1399125.5,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T20:57:54.93433653Z",
+          "price": 19.305,
+          "shares": 71586,
+          "value": 1381967.73,
           "exchange": "D",
           "is_dark_pool": true,
           "direction": "NEUTRAL",
@@ -38573,16 +38645,28 @@
       "buy_sell_ratio": 0,
       "trade_count": 10,
       "dark_pool_count": 10,
-      "dark_pool_value": 92641117.465,
+      "dark_pool_value": 130807595.275,
       "dark_pool_pct": 100.0,
       "sector": "Consumer Staples",
       "industry": null,
       "sub_industry": "Agricultural Products & Services",
       "effective_threshold": {
-        "shares": 10000,
-        "value": 2500000
+        "shares": 25000,
+        "value": 5000000
       },
       "trades": [
+        {
+          "timestamp": "2026-12-10T21:15:06.944393122Z",
+          "price": 68.94,
+          "shares": 513207,
+          "value": 35380490.58,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Mega Whale"
+        },
         {
           "timestamp": "2026-12-08T17:27:27.812630005Z",
           "price": 70.53,
@@ -38632,6 +38716,18 @@
           "tier": "Whale"
         },
         {
+          "timestamp": "2026-12-10T15:37:33.107027804Z",
+          "price": 68.91,
+          "shares": 100000,
+          "value": 6891000.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Whale"
+        },
+        {
           "timestamp": "2026-12-08T15:54:42.701785049Z",
           "price": 70.5,
           "shares": 97734,
@@ -38668,40 +38764,16 @@
           "tier": "Whale"
         },
         {
-          "timestamp": "2026-12-07T17:34:50.943864221Z",
-          "price": 71.27,
-          "shares": 49400,
-          "value": 3520738.0,
+          "timestamp": "2026-12-10T16:00:22.192827446Z",
+          "price": 69.16,
+          "shares": 76182,
+          "value": 5268747.12,
           "exchange": "D",
           "is_dark_pool": true,
-          "direction": "NEUTRAL",
-          "direction_confidence": 50,
-          "direction_basis": "quote",
-          "tier": "Large"
-        },
-        {
-          "timestamp": "2026-12-08T17:34:56.004861251Z",
-          "price": 70.295,
-          "shares": 47332,
-          "value": 3327202.94,
-          "exchange": "D",
-          "is_dark_pool": true,
-          "direction": "NEUTRAL",
-          "direction_confidence": 50,
-          "direction_basis": "quote",
-          "tier": "Large"
-        },
-        {
-          "timestamp": "2026-12-10T14:49:23.834895291Z",
-          "price": 69.21,
-          "shares": 36495,
-          "value": 2525818.9499999997,
-          "exchange": "D",
-          "is_dark_pool": true,
-          "direction": "NEUTRAL",
-          "direction_confidence": 50,
-          "direction_basis": "quote",
-          "tier": "Large"
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "no_quote",
+          "tier": "Whale"
         }
       ]
     },
@@ -38841,9 +38913,9 @@
       "sell_value": 0,
       "net_value": 0,
       "buy_sell_ratio": 0,
-      "trade_count": 1,
-      "dark_pool_count": 1,
-      "dark_pool_value": 4275795.34,
+      "trade_count": 3,
+      "dark_pool_count": 3,
+      "dark_pool_value": 11639286.74,
       "dark_pool_pct": 100.0,
       "sector": "Industrials",
       "industry": "Machinery",
@@ -38864,6 +38936,30 @@
           "direction_confidence": 50,
           "direction_basis": "quote",
           "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T15:18:40.492091121Z",
+          "price": 285.995,
+          "shares": 14720,
+          "value": 4209846.4,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T15:23:50.168806271Z",
+          "price": 284.625,
+          "shares": 11080,
+          "value": 3153645.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "no_quote",
+          "tier": "Large"
         }
       ]
     },
@@ -38874,9 +38970,9 @@
       "sell_value": 0,
       "net_value": 0,
       "buy_sell_ratio": 0,
-      "trade_count": 3,
-      "dark_pool_count": 3,
-      "dark_pool_value": 14983093.120000001,
+      "trade_count": 4,
+      "dark_pool_count": 4,
+      "dark_pool_value": 21315147.52,
       "dark_pool_pct": 100.0,
       "sector": "Health Care",
       "industry": "Life Sciences Tools & Services",
@@ -38896,6 +38992,18 @@
           "direction": "UNKNOWN",
           "direction_confidence": 0,
           "direction_basis": "closing_price",
+          "tier": "Whale"
+        },
+        {
+          "timestamp": "2026-12-10T15:43:41.659893575Z",
+          "price": 461.52,
+          "shares": 13720,
+          "value": 6332054.399999999,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
           "tier": "Whale"
         },
         {
@@ -39093,9 +39201,9 @@
       "sell_value": 0,
       "net_value": 0,
       "buy_sell_ratio": 0,
-      "trade_count": 5,
-      "dark_pool_count": 5,
-      "dark_pool_value": 36899916.69,
+      "trade_count": 6,
+      "dark_pool_count": 6,
+      "dark_pool_value": 40764084.69,
       "dark_pool_pct": 100.0,
       "sector": "Utilities",
       "industry": "Multi-Utilities",
@@ -39140,6 +39248,18 @@
           "direction_confidence": 0,
           "direction_basis": "closing_price",
           "tier": "Whale"
+        },
+        {
+          "timestamp": "2026-12-10T19:53:24.404143352Z",
+          "price": 117.81,
+          "shares": 32800,
+          "value": 3864168.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Large"
         },
         {
           "timestamp": "2026-12-09T21:05:02.043927968Z",
@@ -39303,10 +39423,10 @@
       "sell_value": 5758567.0,
       "net_value": 7087125.0,
       "buy_sell_ratio": 2.23,
-      "trade_count": 3,
-      "dark_pool_count": 1,
-      "dark_pool_value": 5912250.0,
-      "dark_pool_pct": 31.8,
+      "trade_count": 4,
+      "dark_pool_count": 2,
+      "dark_pool_value": 21274250.0,
+      "dark_pool_pct": 62.6,
       "sector": "Financials",
       "industry": "Banks",
       "sub_industry": "Diversified Banks",
@@ -39315,6 +39435,18 @@
         "value": 5000000
       },
       "trades": [
+        {
+          "timestamp": "2026-12-10T21:02:20.423206557Z",
+          "price": 76.81,
+          "shares": 200000,
+          "value": 15362000.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Mega Whale"
+        },
         {
           "timestamp": "2026-12-08T14:51:03.575108927Z",
           "price": 79.33,
@@ -39357,12 +39489,12 @@
       "sentiment": "BEARISH",
       "high_confidence_sentiment": "BEARISH",
       "buy_value": 1116963.754,
-      "sell_value": 1164639.96,
-      "net_value": -47676.206000000006,
-      "buy_sell_ratio": 0.96,
-      "trade_count": 7,
-      "dark_pool_count": 7,
-      "dark_pool_value": 12365295.221,
+      "sell_value": 2206873.96,
+      "net_value": -1089910.206,
+      "buy_sell_ratio": 0.51,
+      "trade_count": 10,
+      "dark_pool_count": 10,
+      "dark_pool_value": 15707198.671,
       "dark_pool_pct": 100.0,
       "sector": "Industrials",
       "industry": "Commercial Services & Supplies",
@@ -39433,6 +39565,18 @@
           "tier": "Notable"
         },
         {
+          "timestamp": "2026-12-10T16:46:32.101194328Z",
+          "price": 242.775,
+          "shares": 5318,
+          "value": 1291077.45,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
           "timestamp": "2026-12-10T15:11:01.159125156Z",
           "price": 242.28,
           "shares": 4807,
@@ -39454,6 +39598,30 @@
           "direction": "BUY",
           "direction_confidence": 89,
           "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T19:56:59.307585583Z",
+          "price": 242.38,
+          "shares": 4300,
+          "value": 1042234.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "SELL",
+          "direction_confidence": 95,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T21:00:02.376305397Z",
+          "price": 242.45,
+          "shares": 4160,
+          "value": 1008592.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
           "tier": "Notable"
         }
       ]
@@ -39669,15 +39837,15 @@
       ]
     },
     "WRB": {
-      "sentiment": "NEUTRAL",
-      "high_confidence_sentiment": "NEUTRAL",
-      "buy_value": 0,
+      "sentiment": "BULLISH",
+      "high_confidence_sentiment": "BULLISH",
+      "buy_value": 10267665.66,
       "sell_value": 0,
-      "net_value": 0,
-      "buy_sell_ratio": 0,
-      "trade_count": 2,
-      "dark_pool_count": 2,
-      "dark_pool_value": 35145400.5,
+      "net_value": 10267665.66,
+      "buy_sell_ratio": 999.99,
+      "trade_count": 3,
+      "dark_pool_count": 3,
+      "dark_pool_value": 45413066.16,
       "dark_pool_pct": 100.0,
       "sector": "Financials",
       "industry": "Insurance",
@@ -39697,6 +39865,18 @@
           "direction": "UNKNOWN",
           "direction_confidence": 0,
           "direction_basis": "closing_price",
+          "tier": "Mega Whale"
+        },
+        {
+          "timestamp": "2026-12-10T19:56:47.723091622Z",
+          "price": 75.39,
+          "shares": 136194,
+          "value": 10267665.66,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "BUY",
+          "direction_confidence": 95,
+          "direction_basis": "quote",
           "tier": "Mega Whale"
         },
         {
@@ -39720,9 +39900,9 @@
       "sell_value": 2647087.2015,
       "net_value": -2647087.2015,
       "buy_sell_ratio": 0.0,
-      "trade_count": 6,
-      "dark_pool_count": 6,
-      "dark_pool_value": 11827010.761500001,
+      "trade_count": 8,
+      "dark_pool_count": 8,
+      "dark_pool_value": 14667855.761500001,
       "dark_pool_pct": 100.0,
       "sector": "Consumer Discretionary",
       "industry": "Specialty Retail",
@@ -39749,6 +39929,18 @@
           "price": 185.32,
           "shares": 10661,
           "value": 1975696.52,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T19:00:16.03519959Z",
+          "price": 183.66,
+          "shares": 10000,
+          "value": 1836600.0,
           "exchange": "D",
           "is_dark_pool": true,
           "direction": "NEUTRAL",
@@ -39801,6 +39993,18 @@
           "is_dark_pool": true,
           "direction": "SELL",
           "direction_confidence": 94,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T17:18:33.503191218Z",
+          "price": 182.59,
+          "shares": 5500,
+          "value": 1004245.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
           "direction_basis": "quote",
           "tier": "Notable"
         }
@@ -39924,16 +40128,16 @@
       ]
     },
     "WTW": {
-      "sentiment": "NEUTRAL",
-      "high_confidence_sentiment": "NEUTRAL",
+      "sentiment": "BEARISH",
+      "high_confidence_sentiment": "BEARISH",
       "buy_value": 0,
-      "sell_value": 0,
-      "net_value": 0,
-      "buy_sell_ratio": 0,
-      "trade_count": 1,
-      "dark_pool_count": 1,
-      "dark_pool_value": 12751574.44,
-      "dark_pool_pct": 100.0,
+      "sell_value": 1229299.65,
+      "net_value": -1229299.65,
+      "buy_sell_ratio": 0.0,
+      "trade_count": 5,
+      "dark_pool_count": 4,
+      "dark_pool_value": 27543885.49,
+      "dark_pool_pct": 95.4,
       "sector": "Financials",
       "industry": "Insurance",
       "sub_industry": "Insurance Brokers",
@@ -39953,6 +40157,123 @@
           "direction_confidence": 0,
           "direction_basis": "no_quote",
           "tier": "Mega Whale"
+        },
+        {
+          "timestamp": "2026-12-10T19:20:05.953053283Z",
+          "price": 346.385,
+          "shares": 29640,
+          "value": 10266851.4,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Mega Whale"
+        },
+        {
+          "timestamp": "2026-12-10T17:48:53.783405197Z",
+          "price": 343.35,
+          "shares": 9600,
+          "value": 3296160.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "no_quote",
+          "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T19:11:57.038808279Z",
+          "price": 345.795,
+          "shares": 3866,
+          "value": 1336843.47,
+          "exchange": "V",
+          "is_dark_pool": false,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T19:57:26.812343676Z",
+          "price": 346.77,
+          "shares": 3545,
+          "value": 1229299.65,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "SELL",
+          "direction_confidence": 95,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        }
+      ]
+    },
+    "WY": {
+      "sentiment": "BEARISH",
+      "high_confidence_sentiment": "BEARISH",
+      "buy_value": 6689880,
+      "sell_value": 9734625.120000001,
+      "net_value": -3044745.120000001,
+      "buy_sell_ratio": 0.69,
+      "trade_count": 4,
+      "dark_pool_count": 4,
+      "dark_pool_value": 20963387.652000003,
+      "dark_pool_pct": 100.0,
+      "sector": "Real Estate",
+      "industry": "Specialized REITs",
+      "sub_industry": "Timber REITs",
+      "effective_threshold": {
+        "shares": 5000,
+        "value": 1000000
+      },
+      "trades": [
+        {
+          "timestamp": "2026-12-10T20:27:42.231724076Z",
+          "price": 19.92,
+          "shares": 488686,
+          "value": 9734625.120000001,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "SELL",
+          "direction_confidence": 95,
+          "direction_basis": "quote",
+          "tier": "Whale"
+        },
+        {
+          "timestamp": "2026-12-10T19:19:33.663113083Z",
+          "price": 20,
+          "shares": 334494,
+          "value": 6689880,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "BUY",
+          "direction_confidence": 95,
+          "direction_basis": "quote",
+          "tier": "Whale"
+        },
+        {
+          "timestamp": "2026-12-10T21:08:22.292146752Z",
+          "price": 19.977,
+          "shares": 127716,
+          "value": 2551382.532,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "no_quote",
+          "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T15:44:42.613443366Z",
+          "price": 19.875,
+          "shares": 100000,
+          "value": 1987500.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
         }
       ]
     },
@@ -39963,10 +40284,10 @@
       "sell_value": 1137085.0,
       "net_value": 374915.0,
       "buy_sell_ratio": 1.33,
-      "trade_count": 7,
-      "dark_pool_count": 6,
-      "dark_pool_value": 15825976.895000001,
-      "dark_pool_pct": 91.3,
+      "trade_count": 8,
+      "dark_pool_count": 7,
+      "dark_pool_value": 17142308.015,
+      "dark_pool_pct": 91.9,
       "sector": "Consumer Discretionary",
       "industry": "Hotels, Restaurants & Leisure",
       "sub_industry": "Casinos & Gaming",
@@ -40024,6 +40345,18 @@
           "tier": "Notable"
         },
         {
+          "timestamp": "2026-12-10T21:26:00.476679769Z",
+          "price": 83.46,
+          "shares": 15772,
+          "value": 1316331.1199999999,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Notable"
+        },
+        {
           "timestamp": "2026-12-07T18:54:26.504183911Z",
           "price": 82.495,
           "shares": 14100,
@@ -40068,9 +40401,9 @@
       "sell_value": 3902536.0,
       "net_value": 11867737.759999998,
       "buy_sell_ratio": 4.04,
-      "trade_count": 4,
-      "dark_pool_count": 4,
-      "dark_pool_value": 38783800.96,
+      "trade_count": 5,
+      "dark_pool_count": 5,
+      "dark_pool_value": 42578827.96,
       "dark_pool_pct": 100.0,
       "sector": "Utilities",
       "industry": "Electric Utilities",
@@ -40113,6 +40446,18 @@
           "is_dark_pool": true,
           "direction": "SELL",
           "direction_confidence": 95,
+          "direction_basis": "quote",
+          "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T15:32:36.992874903Z",
+          "price": 78.735,
+          "shares": 48200,
+          "value": 3795027.0,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
           "direction_basis": "quote",
           "tier": "Large"
         },
@@ -40416,10 +40761,10 @@
       "sell_value": 0,
       "net_value": 4277880,
       "buy_sell_ratio": 999.99,
-      "trade_count": 8,
-      "dark_pool_count": 7,
-      "dark_pool_value": 11514864.879999999,
-      "dark_pool_pct": 84.5,
+      "trade_count": 10,
+      "dark_pool_count": 9,
+      "dark_pool_value": 17103266.029999997,
+      "dark_pool_pct": 89.0,
       "sector": "Consumer Discretionary",
       "industry": "Hotels, Restaurants & Leisure",
       "sub_industry": "Restaurants",
@@ -40428,6 +40773,18 @@
         "value": 1000000
       },
       "trades": [
+        {
+          "timestamp": "2026-12-10T19:24:47.173893869Z",
+          "price": 168.59,
+          "shares": 26857,
+          "value": 4527821.63,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Large"
+        },
         {
           "timestamp": "2026-12-08T21:02:16.159403084Z",
           "price": 168.54,
@@ -40513,6 +40870,18 @@
           "tier": "Notable"
         },
         {
+          "timestamp": "2026-12-10T19:25:47.193140399Z",
+          "price": 168.56,
+          "shares": 6292,
+          "value": 1060579.52,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
           "timestamp": "2026-12-04T20:28:06.520757521Z",
           "price": 168.505,
           "shares": 6100,
@@ -40533,9 +40902,9 @@
       "sell_value": 0,
       "net_value": 0,
       "buy_sell_ratio": 0,
-      "trade_count": 5,
-      "dark_pool_count": 5,
-      "dark_pool_value": 9171589.81,
+      "trade_count": 9,
+      "dark_pool_count": 9,
+      "dark_pool_value": 16442061.545,
       "dark_pool_pct": 100.0,
       "sector": "Health Care",
       "industry": "Health Care Equipment & Supplies",
@@ -40545,6 +40914,18 @@
         "value": 1000000
       },
       "trades": [
+        {
+          "timestamp": "2026-12-10T21:26:02.670403364Z",
+          "price": 104.57,
+          "shares": 33040,
+          "value": 3454992.8,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
+          "tier": "Large"
+        },
         {
           "timestamp": "2026-12-04T19:30:04.827902742Z",
           "price": 108.11,
@@ -40568,6 +40949,18 @@
           "direction_confidence": 0,
           "direction_basis": "closing_price",
           "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T20:52:01.858746842Z",
+          "price": 105.135,
+          "shares": 15581,
+          "value": 1638108.435,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
         },
         {
           "timestamp": "2026-12-04T20:24:59.562455664Z",
@@ -40594,10 +40987,34 @@
           "tier": "Notable"
         },
         {
+          "timestamp": "2026-12-10T15:53:04.025720467Z",
+          "price": 105.315,
+          "shares": 10700,
+          "value": 1126870.5,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
           "timestamp": "2026-12-10T14:30:11.144242739Z",
           "price": 106.175,
           "shares": 10426,
           "value": 1106980.55,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T16:52:26.172943601Z",
+          "price": 105.05,
+          "shares": 10000,
+          "value": 1050500.0,
           "exchange": "D",
           "is_dark_pool": true,
           "direction": "NEUTRAL",
@@ -40614,10 +41031,10 @@
       "sell_value": 0,
       "net_value": 1002000,
       "buy_sell_ratio": 999.99,
-      "trade_count": 4,
-      "dark_pool_count": 3,
-      "dark_pool_value": 5385869.0,
-      "dark_pool_pct": 84.3,
+      "trade_count": 6,
+      "dark_pool_count": 5,
+      "dark_pool_value": 8966774.200000001,
+      "dark_pool_pct": 89.9,
       "sector": "Information Technology",
       "industry": "Electronic Equipment, Instruments & Components",
       "sub_industry": "Electronic Equipment & Instruments",
@@ -40631,6 +41048,30 @@
           "price": 329.15,
           "shares": 6360,
           "value": 2093393.9999999998,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T19:48:55.284683968Z",
+          "price": 306.64,
+          "shares": 5960,
+          "value": 1827574.4,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "NEUTRAL",
+          "direction_confidence": 50,
+          "direction_basis": "quote",
+          "tier": "Notable"
+        },
+        {
+          "timestamp": "2026-12-10T17:15:17.228926346Z",
+          "price": 308.685,
+          "shares": 5680,
+          "value": 1753330.8,
           "exchange": "D",
           "is_dark_pool": true,
           "direction": "NEUTRAL",
@@ -40683,9 +41124,9 @@
       "sell_value": 0,
       "net_value": 4697280.0,
       "buy_sell_ratio": 999.99,
-      "trade_count": 2,
-      "dark_pool_count": 2,
-      "dark_pool_value": 25747523.5,
+      "trade_count": 3,
+      "dark_pool_count": 3,
+      "dark_pool_value": 28272570.52,
       "dark_pool_pct": 100.0,
       "sector": "Health Care",
       "industry": "Pharmaceuticals",
@@ -40717,6 +41158,18 @@
           "direction": "BUY",
           "direction_confidence": 95,
           "direction_basis": "quote",
+          "tier": "Large"
+        },
+        {
+          "timestamp": "2026-12-10T21:03:57.758778515Z",
+          "price": 81.82,
+          "shares": 30861,
+          "value": 2525047.02,
+          "exchange": "D",
+          "is_dark_pool": true,
+          "direction": "UNKNOWN",
+          "direction_confidence": 0,
+          "direction_basis": "closing_price",
           "tier": "Large"
         }
       ]
