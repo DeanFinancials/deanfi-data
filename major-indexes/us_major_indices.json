@@ -5,7 +5,7 @@
     "purpose": "Track overall US market performance across different market capitalizations",
     "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and backup crons Mon-Fri at 4:20pm EST / 5:20pm EDT and Mon-Fri at 10:45pm EST / 11:45pm EDT that skip when that session's run already succeeded",
     "data_source": "Yahoo Finance (yfinance)",
-    "last_updated": "2026-12-14T21:25:45Z",
+    "last_updated": "2026-12-14T21:40:43Z",
     "trading_days": "252 trading days per year",
     "indices_included": {
       "^GSPC": "S&P 500 - Large-cap benchmark (500 companies)",
@@ -47,16 +47,16 @@
     }
   },
   "metadata": {
-    "generated_at": "2026-12-14T21:25:56Z",
+    "generated_at": "2026-12-14T21:40:44Z",
     "market_date": "2026-12-14",
     "market_status": "post",
     "indices_count": 6,
     "data_source": "Yahoo Finance (yfinance)",
     "data_quality": {
-      "status": "partial",
-      "missing_days": 1,
-      "completeness_percent": 83.3,
-      "last_update": "2026-12-14T21:25:56Z",
+      "status": "complete",
+      "missing_days": 0,
+      "completeness_percent": 100.0,
+      "last_update": "2026-12-14T21:40:44Z",
       "market_hours": "post"
     }
   },
@@ -91,6 +91,36 @@
         "support_3": 6837.91
       }
     },
+    "^DJI": {
+      "name": "Dow Jones Industrial Average",
+      "symbol": "^DJI",
+      "description": "Blue-chip 30 companies",
+      "market_cap_segment": "Large-Cap",
+      "constituent_count": 30,
+      "current_price": 48499.55,
+      "daily_change": -494.33,
+      "daily_change_percent": -1.01,
+      "volume": 573252244,
+      "day_high": 49144.18,
+      "day_low": 48495.06,
+      "day_open": 49018.96,
+      "52_week_high": 54349.12,
+      "52_week_low": 45166.64,
+      "distance_from_52w_high_percent": -10.76,
+      "year_to_date_percent": 0.91,
+      "1_month_percent": -7.26,
+      "3_month_percent": -6.9,
+      "6_month_percent": -6.14,
+      "pivot_points": {
+        "pivot_point": 49154.86,
+        "resistance_1": 49340.78,
+        "resistance_2": 49687.68,
+        "resistance_3": 49873.59,
+        "support_1": 48807.96,
+        "support_2": 48622.05,
+        "support_3": 47903.32
+      }
+    },
     "^IXIC": {
       "name": "Nasdaq Composite",
       "symbol": "^IXIC",
@@ -100,7 +130,7 @@
       "current_price": 23308.75,
       "daily_change": -279.21,
       "daily_change_percent": -1.18,
-      "volume": 7438222000,
+      "volume": 7461332000,
       "day_high": 23914.22,
       "day_low": 23305.5,
       "day_open": 23623.2,
@@ -130,7 +160,7 @@
       "current_price": 25951.63,
       "daily_change": -361.22,
       "daily_change_percent": -1.37,
-      "volume": 1500544000,
+      "volume": 1503922000,
       "day_high": 26700.72,
       "day_low": 25947.61,
       "day_open": 26348.99,
@@ -187,21 +217,21 @@
       "description": "Market fear gauge (VIX)",
       "market_cap_segment": "N/A",
       "constituent_count": 0,
-      "current_price": 24.48,
-      "daily_change": 1.23,
-      "daily_change_percent": 5.29,
+      "current_price": 24.61,
+      "daily_change": 1.36,
+      "daily_change_percent": 5.85,
       "volume": 0,
       "day_high": 25.3,
       "day_low": 21.97,
       "day_open": 22.55,
       "52_week_high": 35.89,
       "52_week_low": 13.47,
-      "distance_from_52w_high_percent": -31.79,
-      "year_to_date_percent": 63.75,
-      "1_month_percent": 26.84,
-      "3_month_percent": 38.23,
-      "6_month_percent": 32.75,
-      "1_year_percent": 48.54,
+      "distance_from_52w_high_percent": -31.43,
+      "year_to_date_percent": 64.62,
+      "1_month_percent": 27.51,
+      "3_month_percent": 38.96,
+      "6_month_percent": 33.46,
+      "1_year_percent": 49.33,
       "pivot_points": {
         "pivot_point": 24.63,
         "resistance_1": 26.57,
@@ -216,10 +246,10 @@
   },
   "market_summary": {
     "indices_up": 1,
-    "indices_down": 4,
-    "average_daily_return": 0.12,
-    "median_daily_return": -1.15,
+    "indices_down": 5,
+    "average_daily_return": 0.03,
+    "median_daily_return": -1.01,
     "market_sentiment": "bearish",
-    "breadth_score": 20.0
+    "breadth_score": 16.7
   }
 }
