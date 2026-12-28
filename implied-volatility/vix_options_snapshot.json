@@ -3,7 +3,7 @@
     "description": "Implied volatility snapshot for VIX options (volatility of volatility)",
     "data_source": "yfinance (Yahoo Finance) - VIX options data",
     "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and backup crons Mon-Fri at 4:20pm EST / 5:20pm EDT and Mon-Fri at 10:45pm EST / 11:45pm EDT that skip when that session's run already succeeded",
-    "last_updated": "2026-12-28T16:39:42.354868-05:00",
+    "last_updated": "2026-12-28T16:54:25.435484-05:00",
     "symbol": "^VIX",
     "important_note": "VIX options measure volatility OF volatility - different from equity options",
     "vix_background": {
@@ -42,7 +42,7 @@
     "^VIX": {
       "symbol": "^VIX",
       "current_price": 15.43,
-      "timestamp": "2026-12-28T16:39:42.354648-05:00",
+      "timestamp": "2026-12-28T16:54:25.435256-05:00",
       "expiration_date": "2027-01-06",
       "days_to_expiration": 9,
       "atm_call": {
@@ -62,18 +62,18 @@
       },
       "atm_put": {
         "strike": 15.0,
-        "implied_volatility": 0.062509,
+        "implied_volatility": 0.207039,
         "last_price": 0.04,
-        "bid": 0.0,
-        "ask": 0.0,
-        "mid_price": 0.0,
+        "bid": 0.03,
+        "ask": 0.06,
+        "mid_price": 0.045,
         "moneyness": 0.9721,
         "pct_from_atm": -2.79,
         "classification": "ITM",
         "volume": 1764,
         "open_interest": 1442,
-        "bid_ask_spread": null,
-        "spread_pct": null
+        "bid_ask_spread": 0.03,
+        "spread_pct": 66.67
       },
       "average_iv": null,
       "iv_basis": "unavailable",
