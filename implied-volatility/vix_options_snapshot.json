@@ -3,7 +3,7 @@
     "description": "Implied volatility snapshot for VIX options (volatility of volatility)",
     "data_source": "yfinance (Yahoo Finance) - VIX options data",
     "update_frequency": "Every 15 minutes on weekdays, 8:00am-5:00pm ET, plus post-close runs: ~5:05pm ET on NYSE trading days, and backup crons Mon-Fri at 4:20pm EST / 5:20pm EDT and Mon-Fri at 10:45pm EST / 11:45pm EDT that skip when that session's run already succeeded",
-    "last_updated": "2026-12-28T12:45:03.546747-05:00",
+    "last_updated": "2026-12-28T12:59:39.365807-05:00",
     "symbol": "^VIX",
     "important_note": "VIX options measure volatility OF volatility - different from equity options",
     "vix_background": {
@@ -42,23 +42,23 @@
     "^VIX": {
       "symbol": "^VIX",
       "current_price": 15.91,
-      "timestamp": "2026-12-28T12:45:03.546405-05:00",
+      "timestamp": "2026-12-28T12:59:39.365555-05:00",
       "expiration_date": "2027-01-06",
       "days_to_expiration": 9,
       "atm_call": {
         "strike": 16.0,
-        "implied_volatility": 1.666017,
-        "last_price": 1.7,
-        "bid": 1.55,
-        "ask": 1.86,
-        "mid_price": 1.705,
+        "implied_volatility": 1.550783,
+        "last_price": 1.65,
+        "bid": 1.38,
+        "ask": 1.79,
+        "mid_price": 1.585,
         "moneyness": 1.0057,
         "pct_from_atm": 0.57,
         "classification": "ATM",
-        "volume": 18,
+        "volume": 26,
         "open_interest": 109,
-        "bid_ask_spread": 0.31,
-        "spread_pct": 18.18
+        "bid_ask_spread": 0.41,
+        "spread_pct": 25.87
       },
       "atm_put": {
         "strike": 16.0,
@@ -75,20 +75,20 @@
         "bid_ask_spread": 0.07,
         "spread_pct": 51.85
       },
-      "average_iv": 1.666017,
+      "average_iv": 1.550783,
       "iv_basis": "call_only",
       "name": "CBOE Volatility Index",
       "description": "Market's expectation of 30-day S&P 500 volatility",
       "note": "VIX options measure volatility of volatility - unique characteristics",
-      "average_iv_formatted": "166.60%",
+      "average_iv_formatted": "155.08%",
       "iv_level": "Elevated",
       "historical_reference": {
         "historical_avg": 0.21,
         "historical_avg_formatted": "21%",
         "typical_low": 0.12,
         "typical_high": 0.3,
-        "current_vs_average": 1.456,
-        "current_vs_average_pct": "693.34%",
+        "current_vs_average": 1.3408,
+        "current_vs_average_pct": "638.47%",
         "special_note": "VIX > 30 indicates high market uncertainty"
       }
     }
