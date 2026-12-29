@@ -421,6 +421,11 @@ def build_fund_flows_block(edition: Dict[str, Any], source_path: str) -> Dict[st
             'license_url': source.get('license_url'),
             'cite_as': source.get('cite_as'),
             'file': source_path,
+            # Other sources used for funds ETFIQ was late on; the article credits them.
+            'fallbacks': [
+                {key: row.get(key) for key in ('source', 'funds', 'sessions')}
+                for row in _list(meta.get('fallbacks')) if isinstance(row, dict) and row.get('source')
+            ],
         },
         'coverage': {
             'daily_assets_pct': coverage.get('daily_assets_pct'),

@@ -52,6 +52,15 @@ def quiet(payload):
     return payload
 
 
+def test_block_names_any_other_source_the_edition_used():
+    payload = edition()
+    assert fund_flows.build_fund_flows_block(payload, "x")["source"]["fallbacks"] == []
+    payload["meta"]["fallbacks"] = [
+        {"source": "State Street", "url": "https://www.ssga.com/", "funds": 173, "sessions": ["2026-11-25"]}]
+    assert fund_flows.build_fund_flows_block(payload, "x")["source"]["fallbacks"] == [
+        {"source": "State Street", "funds": 173, "sessions": ["2026-11-25"]}]
+
+
 def test_block_from_live_sample_is_compact_and_attributed():
     block = fund_flows.build_fund_flows_block(edition(), "etf-fund-flows/etf_flows_latest.json")
 
