@@ -3,8 +3,9 @@
     "title": "ETF Fund Flows History (ETFIQ covered funds)",
     "description": "Daily, weekly and monthly totals of ETFIQ's covered ETF flows, for charts.",
     "daily": "flow_usd per flow date. Includes counts that span several sessions on the day they land, so it can differ from the latest file's 1D headline, which leaves them out.",
+    "round_trips": "Daily, weekly and monthly flow_usd leave out round trips (creations reversed within days); round_trip_usd is the amount left out. ETFIQ restated its past totals this way on 2026-12-24.",
     "coverage_change": "Before coverage_change.capture_from only funds with issuer history files (about 720-760) are counted; after it about 2,700-3,100. Weekly and monthly 'funds' show the count.",
-    "barometer": "Each barometer fund's recent daily flows (date, flow_usd); null where the fund's file could not be read this run.",
+    "barometer": "Each barometer fund's recent daily flows (date, flow_usd); a fund with no current reading is left out.",
     "licence": "ETFIQ-computed numbers, republished with attribution under https://etfiq.com/license/.",
     "fields_doc": "deanfi-collectors etffundflows/README.md"
   },
@@ -14,35 +15,39 @@
     "methodology_url": "https://etfiq.com/methodology/flows",
     "license_url": "https://etfiq.com/license/",
     "license_text": "Computed by ETFIQ. Free to use with attribution: ETFIQ (etfiq.com).",
-    "cite_as": "ETFIQ, Fund flows by week, month and day, for the drawings, data as of 2026-12-23, https://etfiq.com/flows/",
-    "as_of": "2026-12-23"
+    "cite_as": "ETFIQ, Fund flows by week, month and day, for the drawings, data as of 2026-12-24, https://etfiq.com/flows/",
+    "as_of": "2026-12-24"
   },
   "cite": {
     "series": {
-      "cite_as": "ETFIQ, Fund flows by week, month and day, for the drawings, data as of 2026-12-23, https://etfiq.com/flows/",
+      "cite_as": "ETFIQ, Fund flows by week, month and day, for the drawings, data as of 2026-12-24, https://etfiq.com/flows/",
       "license_text": "Computed by ETFIQ. Free to use with attribution: ETFIQ (etfiq.com).",
       "fields_note": "Each point is a week, month or day of ETFIQ's flow arithmetic, the sum of the funds' own flows.",
       "class": "ETFIQ-computed"
     },
     "etfiq_fields": "every flow, round trip and fund count",
-    "derived_fields": "daily[].flow_usd is the step between consecutive points of ETFIQ's running total (series.json groups.all.all.cum)"
+    "derived_fields": "daily[].flow_usd is the step between consecutive points of ETFIQ's running total (series.json groups.all.all.cum); flows of 173 funds on 2026-12-24, and the totals they are part of (computed here from State Street data)"
   },
   "meta": {
-    "as_of": "2026-12-23",
-    "generated_at": "2026-12-25T10:57:55Z",
-    "schema_version": 2
+    "as_of": "2026-12-24",
+    "generated_at": "2026-12-29T13:19:27Z",
+    "schema_version": 3,
+    "fallbacks": [
+      {
+        "source": "State Street",
+        "url": "https://www.ssga.com/us/en/intermediary/fund-finder",
+        "funds": 173,
+        "sessions": [
+          "2026-12-24"
+        ]
+      }
+    ]
   },
   "coverage_change": {
     "capture_from": "2025-12-31",
     "note": "Before this date only funds with issuer history files are counted."
   },
   "daily": [
-    {
-      "date": "2025-12-26",
-      "flow_usd": 5543007901,
-      "round_trip_usd": null,
-      "funds": null
-    },
     {
       "date": "2025-12-29",
       "flow_usd": 4394278200,
@@ -81,7 +86,7 @@
     },
     {
       "date": "2026-01-07",
-      "flow_usd": -9756365380,
+      "flow_usd": -9880848820,
       "round_trip_usd": null,
       "funds": null
     },
@@ -93,7 +98,7 @@
     },
     {
       "date": "2026-01-09",
-      "flow_usd": 4332704475,
+      "flow_usd": 4464461608,
       "round_trip_usd": null,
       "funds": null
     },
@@ -111,7 +116,7 @@
     },
     {
       "date": "2026-01-14",
-      "flow_usd": 10345797619,
+      "flow_usd": 10225558272,
       "round_trip_usd": null,
       "funds": null
     },
@@ -135,7 +140,7 @@
     },
     {
       "date": "2026-01-21",
-      "flow_usd": -6185937807,
+      "flow_usd": -6036738044,
       "round_trip_usd": null,
       "funds": null
     },
@@ -159,7 +164,7 @@
     },
     {
       "date": "2026-01-27",
-      "flow_usd": 1036161858,
+      "flow_usd": 1038947504,
       "round_trip_usd": null,
       "funds": null
     },
@@ -177,25 +182,25 @@
     },
     {
       "date": "2026-01-30",
-      "flow_usd": 1440461871,
+      "flow_usd": 1245902145,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-02-02",
-      "flow_usd": 1393191653,
+      "flow_usd": 1267161993,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-02-03",
-      "flow_usd": 541619005,
+      "flow_usd": 544930468,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-02-04",
-      "flow_usd": 5898707672,
+      "flow_usd": 6143343516,
       "round_trip_usd": null,
       "funds": null
     },
@@ -213,7 +218,7 @@
     },
     {
       "date": "2026-02-09",
-      "flow_usd": 4890460985,
+      "flow_usd": 5014619761,
       "round_trip_usd": null,
       "funds": null
     },
@@ -225,25 +230,25 @@
     },
     {
       "date": "2026-02-11",
-      "flow_usd": 1949046841,
+      "flow_usd": 1549347594,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-02-12",
-      "flow_usd": 2645864927,
+      "flow_usd": 2652641937,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-02-13",
-      "flow_usd": 9072350151,
+      "flow_usd": 9450006187,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-02-17",
-      "flow_usd": -3960812401,
+      "flow_usd": -3957173247,
       "round_trip_usd": null,
       "funds": null
     },
@@ -267,7 +272,7 @@
     },
     {
       "date": "2026-02-23",
-      "flow_usd": 3627726330,
+      "flow_usd": 3526322570,
       "round_trip_usd": null,
       "funds": null
     },
@@ -285,13 +290,13 @@
     },
     {
       "date": "2026-02-26",
-      "flow_usd": 2651288447,
+      "flow_usd": 2417255390,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-02-27",
-      "flow_usd": 6587617830,
+      "flow_usd": 6753977836,
       "round_trip_usd": null,
       "funds": null
     },
@@ -303,19 +308,19 @@
     },
     {
       "date": "2026-03-03",
-      "flow_usd": 1284588493,
+      "flow_usd": 1420316700,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-03-04",
-      "flow_usd": -5372009140,
+      "flow_usd": -5989493134,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-03-05",
-      "flow_usd": 1913813115,
+      "flow_usd": 1921585216,
       "round_trip_usd": null,
       "funds": null
     },
@@ -339,7 +344,7 @@
     },
     {
       "date": "2026-03-11",
-      "flow_usd": -11116139761,
+      "flow_usd": -10447891687,
       "round_trip_usd": null,
       "funds": null
     },
@@ -351,7 +356,7 @@
     },
     {
       "date": "2026-03-13",
-      "flow_usd": -3480522505,
+      "flow_usd": -1754450355,
       "round_trip_usd": null,
       "funds": null
     },
@@ -363,7 +368,7 @@
     },
     {
       "date": "2026-03-17",
-      "flow_usd": 4037894843,
+      "flow_usd": 3787778081,
       "round_trip_usd": null,
       "funds": null
     },
@@ -375,7 +380,7 @@
     },
     {
       "date": "2026-03-19",
-      "flow_usd": 19844434372,
+      "flow_usd": 17223484076,
       "round_trip_usd": null,
       "funds": null
     },
@@ -387,7 +392,7 @@
     },
     {
       "date": "2026-03-23",
-      "flow_usd": -5831556254,
+      "flow_usd": -3024153986,
       "round_trip_usd": null,
       "funds": null
     },
@@ -399,7 +404,7 @@
     },
     {
       "date": "2026-03-25",
-      "flow_usd": 1311570293,
+      "flow_usd": 1073252993,
       "round_trip_usd": null,
       "funds": null
     },
@@ -411,13 +416,13 @@
     },
     {
       "date": "2026-03-27",
-      "flow_usd": 2994006141,
+      "flow_usd": 3218231629,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-03-30",
-      "flow_usd": -2227168113,
+      "flow_usd": -2548529159,
       "round_trip_usd": null,
       "funds": null
     },
@@ -429,7 +434,7 @@
     },
     {
       "date": "2026-04-01",
-      "flow_usd": -2456200207,
+      "flow_usd": -2131985638,
       "round_trip_usd": null,
       "funds": null
     },
@@ -453,7 +458,7 @@
     },
     {
       "date": "2026-04-08",
-      "flow_usd": 3664152868,
+      "flow_usd": 3380027783,
       "round_trip_usd": null,
       "funds": null
     },
@@ -465,7 +470,7 @@
     },
     {
       "date": "2026-04-10",
-      "flow_usd": 3366288171,
+      "flow_usd": 3684747231,
       "round_trip_usd": null,
       "funds": null
     },
@@ -495,7 +500,7 @@
     },
     {
       "date": "2026-04-17",
-      "flow_usd": 6622523319,
+      "flow_usd": 6483514374,
       "round_trip_usd": null,
       "funds": null
     },
@@ -519,7 +524,7 @@
     },
     {
       "date": "2026-04-23",
-      "flow_usd": -5510900479,
+      "flow_usd": -5349895809,
       "round_trip_usd": null,
       "funds": null
     },
@@ -543,7 +548,7 @@
     },
     {
       "date": "2026-04-29",
-      "flow_usd": 7118235226,
+      "flow_usd": 6964396198,
       "round_trip_usd": null,
       "funds": null
     },
@@ -555,7 +560,7 @@
     },
     {
       "date": "2026-05-01",
-      "flow_usd": 6248190011,
+      "flow_usd": 6402994731,
       "round_trip_usd": null,
       "funds": null
     },
@@ -597,13 +602,13 @@
     },
     {
       "date": "2026-05-12",
-      "flow_usd": 5771646042,
+      "flow_usd": 5608332270,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-05-13",
-      "flow_usd": 4352626168,
+      "flow_usd": 4517969018,
       "round_trip_usd": null,
       "funds": null
     },
@@ -615,19 +620,19 @@
     },
     {
       "date": "2026-05-15",
-      "flow_usd": 1914051272,
+      "flow_usd": 1461487825,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-05-18",
-      "flow_usd": -10030786208,
+      "flow_usd": -9848739911,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-05-19",
-      "flow_usd": 6510788755,
+      "flow_usd": 6940552023,
       "round_trip_usd": null,
       "funds": null
     },
@@ -639,7 +644,7 @@
     },
     {
       "date": "2026-05-21",
-      "flow_usd": 8197408204,
+      "flow_usd": 8054746709,
       "round_trip_usd": null,
       "funds": null
     },
@@ -651,7 +656,7 @@
     },
     {
       "date": "2026-05-26",
-      "flow_usd": 1857325540,
+      "flow_usd": 1997057636,
       "round_trip_usd": null,
       "funds": null
     },
@@ -663,7 +668,7 @@
     },
     {
       "date": "2026-05-28",
-      "flow_usd": 5291317583,
+      "flow_usd": 2532642966,
       "round_trip_usd": null,
       "funds": null
     },
@@ -675,7 +680,7 @@
     },
     {
       "date": "2026-06-01",
-      "flow_usd": 3578026791,
+      "flow_usd": 6385473846,
       "round_trip_usd": null,
       "funds": null
     },
@@ -717,13 +722,13 @@
     },
     {
       "date": "2026-06-10",
-      "flow_usd": -5821053761,
+      "flow_usd": -6049173329,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-11",
-      "flow_usd": -11747800725,
+      "flow_usd": -11746820688,
       "round_trip_usd": null,
       "funds": null
     },
@@ -741,55 +746,55 @@
     },
     {
       "date": "2026-06-16",
-      "flow_usd": 16426212514,
+      "flow_usd": 16221029374,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-17",
-      "flow_usd": 34047512049,
+      "flow_usd": 20955243413,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-18",
-      "flow_usd": 4575322739,
+      "flow_usd": 4462753024,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-22",
-      "flow_usd": -788738614,
+      "flow_usd": 12843178617,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-23",
-      "flow_usd": 20993030560,
+      "flow_usd": 21109950332,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-24",
-      "flow_usd": 15229737510,
+      "flow_usd": 15430454565,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-25",
-      "flow_usd": 36691639622,
+      "flow_usd": 15167776003,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-26",
-      "flow_usd": 17992096299,
+      "flow_usd": 18251021679,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-06-29",
-      "flow_usd": -26650044810,
+      "flow_usd": -7069843159,
       "round_trip_usd": null,
       "funds": null
     },
@@ -801,7 +806,7 @@
     },
     {
       "date": "2026-07-01",
-      "flow_usd": 4751053817,
+      "flow_usd": 4207538554,
       "round_trip_usd": null,
       "funds": null
     },
@@ -831,7 +836,7 @@
     },
     {
       "date": "2026-07-09",
-      "flow_usd": -1096349362,
+      "flow_usd": -501528866,
       "round_trip_usd": null,
       "funds": null
     },
@@ -849,13 +854,13 @@
     },
     {
       "date": "2026-07-14",
-      "flow_usd": 9512993991,
+      "flow_usd": 9331359953,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-07-15",
-      "flow_usd": -1421042623,
+      "flow_usd": -1238670148,
       "round_trip_usd": null,
       "funds": null
     },
@@ -891,13 +896,13 @@
     },
     {
       "date": "2026-07-23",
-      "flow_usd": 1797197543,
+      "flow_usd": 1681763932,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-07-24",
-      "flow_usd": -756722451,
+      "flow_usd": -761855473,
       "round_trip_usd": null,
       "funds": null
     },
@@ -921,19 +926,19 @@
     },
     {
       "date": "2026-07-30",
-      "flow_usd": 492418998,
+      "flow_usd": -2263410601,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-07-31",
-      "flow_usd": 3241988837,
+      "flow_usd": 3070633422,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-08-03",
-      "flow_usd": -3926284245,
+      "flow_usd": -1098738617,
       "round_trip_usd": null,
       "funds": null
     },
@@ -957,7 +962,7 @@
     },
     {
       "date": "2026-08-07",
-      "flow_usd": -845475054,
+      "flow_usd": -707978584,
       "round_trip_usd": null,
       "funds": null
     },
@@ -975,19 +980,19 @@
     },
     {
       "date": "2026-08-12",
-      "flow_usd": -3116338850,
+      "flow_usd": -3844690299,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-08-13",
-      "flow_usd": 4737998607,
+      "flow_usd": 5363234824,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-08-14",
-      "flow_usd": 6004168486,
+      "flow_usd": 6000152686,
       "round_trip_usd": null,
       "funds": null
     },
@@ -1011,7 +1016,7 @@
     },
     {
       "date": "2026-08-20",
-      "flow_usd": 5948673179,
+      "flow_usd": 5949593008,
       "round_trip_usd": null,
       "funds": null
     },
@@ -1047,7 +1052,7 @@
     },
     {
       "date": "2026-08-28",
-      "flow_usd": -413909565,
+      "flow_usd": -612017004,
       "round_trip_usd": null,
       "funds": null
     },
@@ -1059,7 +1064,7 @@
     },
     {
       "date": "2026-09-01",
-      "flow_usd": -1929059811,
+      "flow_usd": -1753663105,
       "round_trip_usd": null,
       "funds": null
     },
@@ -1077,13 +1082,13 @@
     },
     {
       "date": "2026-09-04",
-      "flow_usd": -4905021024,
+      "flow_usd": -5019482590,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-09-08",
-      "flow_usd": -5952684019,
+      "flow_usd": -5842025529,
       "round_trip_usd": null,
       "funds": null
     },
@@ -1119,13 +1124,13 @@
     },
     {
       "date": "2026-09-16",
-      "flow_usd": 3976190392,
+      "flow_usd": 3470009584,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-09-17",
-      "flow_usd": 11310680532,
+      "flow_usd": 11136315355,
       "round_trip_usd": null,
       "funds": null
     },
@@ -1137,13 +1142,13 @@
     },
     {
       "date": "2026-09-21",
-      "flow_usd": -1999145538,
+      "flow_usd": -1293889339,
       "round_trip_usd": null,
       "funds": null
     },
     {
       "date": "2026-09-22",
-      "flow_usd": 17752279935,
+      "flow_usd": 17504924970,
       "round_trip_usd": null,
       "funds": null
     },
@@ -1161,387 +1166,393 @@
     },
     {
       "date": "2026-09-25",
-      "flow_usd": -1456491615,
-      "round_trip_usd": 0,
-      "funds": 856
+      "flow_usd": -1460507681,
+      "round_trip_usd": null,
+      "funds": null
     },
     {
       "date": "2026-09-28",
       "flow_usd": 14121614770,
       "round_trip_usd": 0,
-      "funds": 856
+      "funds": 858
     },
     {
       "date": "2026-09-29",
-      "flow_usd": 180502468,
+      "flow_usd": 410543488,
       "round_trip_usd": -230041020,
-      "funds": 856
+      "funds": 858
     },
     {
       "date": "2026-09-30",
       "flow_usd": 5327927725,
       "round_trip_usd": 0,
-      "funds": 856
+      "funds": 858
     },
     {
       "date": "2026-10-01",
       "flow_usd": 7300584699,
       "round_trip_usd": 0,
-      "funds": 856
+      "funds": 858
     },
     {
       "date": "2026-10-02",
       "flow_usd": 1110863832,
       "round_trip_usd": 0,
-      "funds": 915
+      "funds": 917
     },
     {
       "date": "2026-10-05",
       "flow_usd": 3083781212,
       "round_trip_usd": 0,
-      "funds": 856
+      "funds": 858
     },
     {
       "date": "2026-10-06",
       "flow_usd": -2644068666,
       "round_trip_usd": 0,
-      "funds": 1799
+      "funds": 1410
     },
     {
       "date": "2026-10-07",
       "flow_usd": 10399742115,
       "round_trip_usd": 0,
-      "funds": 2368
+      "funds": 2325
     },
     {
       "date": "2026-10-08",
       "flow_usd": 2601536994,
       "round_trip_usd": 0,
-      "funds": 2369
+      "funds": 2365
     },
     {
       "date": "2026-10-09",
       "flow_usd": 8986141920,
       "round_trip_usd": 0,
-      "funds": 2515
+      "funds": 2512
     },
     {
       "date": "2026-10-12",
       "flow_usd": 6072429539,
       "round_trip_usd": 0,
-      "funds": 2612
+      "funds": 2600
     },
     {
       "date": "2026-10-13",
       "flow_usd": 14440876909,
       "round_trip_usd": 0,
-      "funds": 2495
+      "funds": 2493
     },
     {
       "date": "2026-10-14",
       "flow_usd": -1265299772,
       "round_trip_usd": 0,
-      "funds": 2509
+      "funds": 2505
     },
     {
       "date": "2026-10-15",
       "flow_usd": 15316335683,
       "round_trip_usd": 0,
-      "funds": 2280
+      "funds": 2278
     },
     {
       "date": "2026-10-16",
       "flow_usd": -2507932839,
       "round_trip_usd": 0,
-      "funds": 2270
+      "funds": 2269
     },
     {
       "date": "2026-10-19",
       "flow_usd": 6003256527,
       "round_trip_usd": 0,
-      "funds": 2514
+      "funds": 2397
     },
     {
       "date": "2026-10-20",
       "flow_usd": 363368650,
       "round_trip_usd": 0,
-      "funds": 2382
+      "funds": 2378
     },
     {
       "date": "2026-10-21",
-      "flow_usd": 3743888439,
+      "flow_usd": 3475682915,
       "round_trip_usd": 268205524,
-      "funds": 2475
+      "funds": 2428
     },
     {
       "date": "2026-10-22",
       "flow_usd": 3248916855,
       "round_trip_usd": 0,
-      "funds": 2524
+      "funds": 2510
     },
     {
       "date": "2026-10-23",
-      "flow_usd": 10617948503,
+      "flow_usd": 10936276680,
       "round_trip_usd": -318328177,
-      "funds": 2589
+      "funds": 2553
     },
     {
       "date": "2026-10-26",
       "flow_usd": -4875177580,
       "round_trip_usd": 0,
-      "funds": 2483
+      "funds": 2481
     },
     {
       "date": "2026-10-27",
-      "flow_usd": 1238177308,
+      "flow_usd": 1240301808,
       "round_trip_usd": 0,
-      "funds": 2321
+      "funds": 2308
     },
     {
       "date": "2026-10-28",
       "flow_usd": 951626681,
       "round_trip_usd": 0,
-      "funds": 2337
+      "funds": 2284
     },
     {
       "date": "2026-10-29",
-      "flow_usd": 8239270017,
-      "round_trip_usd": 1812500261,
-      "funds": 2475
+      "flow_usd": 6426769756,
+      "round_trip_usd": 1576263480,
+      "funds": 2393
     },
     {
       "date": "2026-10-30",
-      "flow_usd": 6216759720,
+      "flow_usd": 5870843540,
       "round_trip_usd": 342078750,
-      "funds": 2429
+      "funds": 2406
     },
     {
       "date": "2026-11-02",
-      "flow_usd": 6117646113,
+      "flow_usd": 8048920523,
       "round_trip_usd": -1931274410,
-      "funds": 2269
+      "funds": 2224
     },
     {
       "date": "2026-11-03",
-      "flow_usd": 16270526797,
-      "round_trip_usd": -242044365,
-      "funds": 2431
+      "flow_usd": 16506345085,
+      "round_trip_usd": 0,
+      "funds": 2304
     },
     {
       "date": "2026-11-04",
-      "flow_usd": 1636487526,
+      "flow_usd": 1635124685,
       "round_trip_usd": 0,
-      "funds": 2558
+      "funds": 2493
     },
     {
       "date": "2026-11-05",
-      "flow_usd": 8848135680,
+      "flow_usd": 8396044239,
       "round_trip_usd": 452091441,
-      "funds": 2482
+      "funds": 2452
     },
     {
       "date": "2026-11-06",
-      "flow_usd": 1792986384,
+      "flow_usd": 2160100118,
       "round_trip_usd": -369016074,
-      "funds": 3185
+      "funds": 3028
     },
     {
       "date": "2026-11-09",
-      "flow_usd": -6134697099,
+      "flow_usd": -6160117797,
       "round_trip_usd": 0,
-      "funds": 3345
+      "funds": 3337
     },
     {
       "date": "2026-11-10",
-      "flow_usd": 21209636734,
+      "flow_usd": 20109677132,
       "round_trip_usd": 1093563681,
-      "funds": 3349
+      "funds": 3313
     },
     {
       "date": "2026-11-11",
-      "flow_usd": -1957321833,
+      "flow_usd": -1804603953,
       "round_trip_usd": -151291500,
-      "funds": 3468
+      "funds": 3415
     },
     {
       "date": "2026-11-12",
-      "flow_usd": 12566479098,
+      "flow_usd": 13438185619,
       "round_trip_usd": -871375321,
-      "funds": 3390
+      "funds": 3376
     },
     {
       "date": "2026-11-13",
-      "flow_usd": 1046735059,
+      "flow_usd": 1001219512,
       "round_trip_usd": 0,
-      "funds": 3083
+      "funds": 3044
     },
     {
       "date": "2026-11-16",
-      "flow_usd": 9354995642,
+      "flow_usd": 9352718796,
       "round_trip_usd": 0,
-      "funds": 3287
+      "funds": 3117
     },
     {
       "date": "2026-11-17",
-      "flow_usd": 9535908891,
+      "flow_usd": 9531379751,
       "round_trip_usd": 0,
-      "funds": 2967
+      "funds": 2889
     },
     {
       "date": "2026-11-18",
-      "flow_usd": 2416573487,
+      "flow_usd": 2413589723,
       "round_trip_usd": 0,
-      "funds": 3223
+      "funds": 3109
     },
     {
       "date": "2026-11-19",
-      "flow_usd": -7515203869,
+      "flow_usd": -9743981987,
       "round_trip_usd": 2202054404,
-      "funds": 3192
+      "funds": 3146
     },
     {
       "date": "2026-11-20",
-      "flow_usd": 3769620216,
+      "flow_usd": 4973673404,
       "round_trip_usd": -1350620500,
-      "funds": 3295
+      "funds": 3241
     },
     {
       "date": "2026-11-23",
-      "flow_usd": 6360974839,
+      "flow_usd": 6357052782,
       "round_trip_usd": -88372967,
-      "funds": 3171
+      "funds": 3159
     },
     {
       "date": "2026-11-24",
-      "flow_usd": 8401995977,
+      "flow_usd": 7519438758,
       "round_trip_usd": 876478000,
-      "funds": 3122
+      "funds": 3040
     },
     {
       "date": "2026-11-25",
-      "flow_usd": 6568193068,
+      "flow_usd": 6475551914,
       "round_trip_usd": 82736000,
-      "funds": 3388
+      "funds": 3266
     },
     {
       "date": "2026-11-27",
-      "flow_usd": 7186013069,
+      "flow_usd": 7493816226,
       "round_trip_usd": -308263933,
-      "funds": 3350
+      "funds": 3337
     },
     {
       "date": "2026-11-30",
-      "flow_usd": 7199452987,
+      "flow_usd": 8187015606,
       "round_trip_usd": -917832000,
-      "funds": 3169
+      "funds": 3149
     },
     {
       "date": "2026-12-01",
-      "flow_usd": -2850066504,
+      "flow_usd": -2808483179,
       "round_trip_usd": -4664175,
-      "funds": 1221
+      "funds": 1525
     },
     {
       "date": "2026-12-02",
-      "flow_usd": -3097672890,
-      "round_trip_usd": 307602000,
-      "funds": 3045
+      "flow_usd": -3426561163,
+      "round_trip_usd": 0,
+      "funds": 2538
     },
     {
       "date": "2026-12-03",
-      "flow_usd": 7243722257,
+      "flow_usd": 4249459020,
       "round_trip_usd": -124030800,
-      "funds": 3011
+      "funds": 2956
     },
     {
       "date": "2026-12-04",
-      "flow_usd": -708374715,
+      "flow_usd": -1759124790,
       "round_trip_usd": 1038708275,
-      "funds": 3392
+      "funds": 3307
     },
     {
       "date": "2026-12-07",
-      "flow_usd": 721194233,
+      "flow_usd": 2050830919,
       "round_trip_usd": -1328416745,
-      "funds": 3047
+      "funds": 3029
     },
     {
       "date": "2026-12-08",
-      "flow_usd": 7215767024,
+      "flow_usd": 7289924011,
       "round_trip_usd": 0,
-      "funds": 3355
+      "funds": 3245
     },
     {
       "date": "2026-12-09",
-      "flow_usd": -105468959,
+      "flow_usd": -456983347,
       "round_trip_usd": 354110179,
-      "funds": 3081
+      "funds": 3039
     },
     {
       "date": "2026-12-10",
-      "flow_usd": -1944191356,
+      "flow_usd": -2335117078,
       "round_trip_usd": 374197608,
-      "funds": 3338
+      "funds": 3224
     },
     {
       "date": "2026-12-11",
-      "flow_usd": -1830674542,
-      "round_trip_usd": 513318820,
-      "funds": 3640
+      "flow_usd": -2347083973,
+      "round_trip_usd": -353489246,
+      "funds": 3535
     },
     {
       "date": "2026-12-14",
-      "flow_usd": -995219672,
+      "flow_usd": 232605512,
       "round_trip_usd": -1229982561,
-      "funds": 3758
+      "funds": 3698
     },
     {
       "date": "2026-12-15",
-      "flow_usd": 9381263116,
+      "flow_usd": 9380302041,
       "round_trip_usd": 0,
-      "funds": 3929
+      "funds": 3879
     },
     {
       "date": "2026-12-16",
-      "flow_usd": 27330277624,
+      "flow_usd": 26585934451,
       "round_trip_usd": 741329700,
-      "funds": 3348
+      "funds": 3328
     },
     {
       "date": "2026-12-17",
-      "flow_usd": 49342290992,
-      "round_trip_usd": 17203944407,
-      "funds": 3959
+      "flow_usd": 32132301480,
+      "round_trip_usd": 18903027761,
+      "funds": 3770
     },
     {
       "date": "2026-12-18",
-      "flow_usd": 28519550009,
+      "flow_usd": 25968736241,
       "round_trip_usd": 2706297350,
-      "funds": 4025
+      "funds": 3949
     },
     {
       "date": "2026-12-21",
-      "flow_usd": 15915330495,
-      "round_trip_usd": -21089777060,
-      "funds": 3867
+      "flow_usd": 36985954708,
+      "round_trip_usd": -23911027060,
+      "funds": 3838
     },
     {
       "date": "2026-12-22",
-      "flow_usd": 1216677192,
+      "flow_usd": 1383128715,
       "round_trip_usd": -119556000,
-      "funds": 3935
+      "funds": 3978
     },
     {
       "date": "2026-12-23",
-      "flow_usd": 3028889943,
+      "flow_usd": 2904971418,
       "round_trip_usd": 0,
-      "funds": 3651
+      "funds": 3679
+    },
+    {
+      "date": "2026-12-24",
+      "flow_usd": 7689680163,
+      "round_trip_usd": 0,
+      "funds": 3465
     }
   ],
   "weekly": [
     {
       "week_start": "2025-12-22",
-      "flow_usd": 7565711373,
+      "flow_usd": 6278619301,
       "round_trip_usd": -735611400,
       "funds": 735
     },
@@ -1553,397 +1564,393 @@
     },
     {
       "week_start": "2026-01-05",
-      "flow_usd": -2006507846,
+      "flow_usd": -1999234153,
       "round_trip_usd": -5354970,
-      "funds": 813
+      "funds": 815
     },
     {
       "week_start": "2026-01-12",
-      "flow_usd": 22086949208,
+      "flow_usd": 21966709861,
       "round_trip_usd": 123234067,
-      "funds": 813
+      "funds": 815
     },
     {
       "week_start": "2026-01-19",
-      "flow_usd": -3733741224,
+      "flow_usd": -3584541461,
       "round_trip_usd": -149199763,
-      "funds": 816
+      "funds": 818
     },
     {
       "week_start": "2026-01-26",
-      "flow_usd": 9500696999,
+      "flow_usd": 9308922919,
       "round_trip_usd": 194559726,
-      "funds": 816
+      "funds": 818
     },
     {
       "week_start": "2026-02-02",
-      "flow_usd": 6982947617,
+      "flow_usd": 7104865264,
       "round_trip_usd": -118606184,
-      "funds": 816
+      "funds": 818
     },
     {
       "week_start": "2026-02-09",
-      "flow_usd": 21029393493,
+      "flow_usd": 21138286068,
       "round_trip_usd": -96570702,
-      "funds": 816
+      "funds": 818
     },
     {
       "week_start": "2026-02-16",
-      "flow_usd": -6396525032,
+      "flow_usd": -6392885878,
       "round_trip_usd": 0,
-      "funds": 817
+      "funds": 819
     },
     {
       "week_start": "2026-02-23",
-      "flow_usd": 23432639416,
+      "flow_usd": 23263562605,
       "round_trip_usd": 169076811,
-      "funds": 822
+      "funds": 824
     },
     {
       "week_start": "2026-03-02",
-      "flow_usd": -12451534246,
+      "flow_usd": -12879463178,
       "round_trip_usd": 490431621,
-      "funds": 823
+      "funds": 824
     },
     {
       "week_start": "2026-03-09",
-      "flow_usd": -13567483327,
+      "flow_usd": -11146589085,
       "round_trip_usd": -668248074,
-      "funds": 827
+      "funds": 828
     },
     {
       "week_start": "2026-03-16",
-      "flow_usd": 17853252155,
+      "flow_usd": 14982185097,
       "round_trip_usd": 2871067058,
-      "funds": 827
+      "funds": 829
     },
     {
       "week_start": "2026-03-23",
-      "flow_usd": 42200007561,
+      "flow_usd": 44993318017,
       "round_trip_usd": -2793310456,
-      "funds": 835
-    },
-    {
-      "week_start": "2026-03-30",
-      "flow_usd": 11006602298,
-      "round_trip_usd": -2853523,
-      "funds": 836
-    },
-    {
-      "week_start": "2026-04-06",
-      "flow_usd": 20563227980,
-      "round_trip_usd": -34333975,
       "funds": 837
     },
     {
-      "week_start": "2026-04-13",
-      "flow_usd": 11706461745,
-      "round_trip_usd": 139008945,
+      "week_start": "2026-03-30",
+      "flow_usd": 11009455821,
+      "round_trip_usd": -2853523,
       "funds": 838
     },
     {
+      "week_start": "2026-04-06",
+      "flow_usd": 20597561955,
+      "round_trip_usd": -34333975,
+      "funds": 839
+    },
+    {
+      "week_start": "2026-04-13",
+      "flow_usd": 11567452800,
+      "round_trip_usd": 139008945,
+      "funds": 840
+    },
+    {
       "week_start": "2026-04-20",
-      "flow_usd": 5543693558,
+      "flow_usd": 5704698228,
       "round_trip_usd": -154746029,
-      "funds": 841
+      "funds": 843
     },
     {
       "week_start": "2026-04-27",
-      "flow_usd": 8818262906,
+      "flow_usd": 8819228598,
       "round_trip_usd": -965692,
-      "funds": 841
+      "funds": 843
     },
     {
       "week_start": "2026-05-04",
       "flow_usd": 10464372934,
       "round_trip_usd": 0,
-      "funds": 841
-    },
-    {
-      "week_start": "2026-05-11",
-      "flow_usd": 13260250113,
-      "round_trip_usd": 450534369,
       "funds": 843
     },
     {
-      "week_start": "2026-05-18",
-      "flow_usd": -2939526788,
-      "round_trip_usd": -287101773,
-      "funds": 844
-    },
-    {
-      "week_start": "2026-05-25",
-      "flow_usd": 20173193198,
-      "round_trip_usd": 2618942521,
-      "funds": 844
-    },
-    {
-      "week_start": "2026-06-01",
-      "flow_usd": 5735029409,
-      "round_trip_usd": -2807447055,
+      "week_start": "2026-05-11",
+      "flow_usd": 12809715744,
+      "round_trip_usd": 450534369,
       "funds": 845
     },
     {
-      "week_start": "2026-06-08",
-      "flow_usd": -32943005922,
-      "round_trip_usd": 228119568,
+      "week_start": "2026-05-18",
+      "flow_usd": -2470378718,
+      "round_trip_usd": -287101773,
       "funds": 846
     },
     {
-      "week_start": "2026-06-15",
-      "flow_usd": 54894427833,
-      "round_trip_usd": 13410021491,
+      "week_start": "2026-05-25",
+      "flow_usd": 17554250677,
+      "round_trip_usd": 2618942521,
+      "funds": 846
+    },
+    {
+      "week_start": "2026-06-01",
+      "flow_usd": 8542476464,
+      "round_trip_usd": -2807447055,
       "funds": 847
     },
     {
-      "week_start": "2026-06-22",
-      "flow_usd": 90117765377,
-      "round_trip_usd": 7318783053,
+      "week_start": "2026-06-08",
+      "flow_usd": -33170145453,
+      "round_trip_usd": 228119568,
       "funds": 848
+    },
+    {
+      "week_start": "2026-06-15",
+      "flow_usd": 41484406342,
+      "round_trip_usd": 13410021491,
+      "funds": 849
+    },
+    {
+      "week_start": "2026-06-22",
+      "flow_usd": 82802381196,
+      "round_trip_usd": 7318783053,
+      "funds": 850
     },
     {
       "week_start": "2026-06-29",
-      "flow_usd": -24094783841,
+      "flow_usd": -5058097453,
       "round_trip_usd": -19036686388,
-      "funds": 848
+      "funds": 850
     },
     {
       "week_start": "2026-07-06",
-      "flow_usd": 19228109051,
+      "flow_usd": 19822929547,
       "round_trip_usd": -594820496,
-      "funds": 850
+      "funds": 852
     },
     {
       "week_start": "2026-07-13",
-      "flow_usd": 23468396179,
+      "flow_usd": 23469134616,
       "round_trip_usd": -738437,
-      "funds": 850
+      "funds": 852
     },
     {
       "week_start": "2026-07-20",
-      "flow_usd": -9929872494,
+      "flow_usd": -10050439127,
       "round_trip_usd": 115433611,
-      "funds": 851
+      "funds": 853
     },
     {
       "week_start": "2026-07-27",
-      "flow_usd": 14831619496,
+      "flow_usd": 11904434482,
       "round_trip_usd": 2927185014,
-      "funds": 851
+      "funds": 853
     },
     {
       "week_start": "2026-08-03",
-      "flow_usd": 241023917,
+      "flow_usd": 3206066015,
       "round_trip_usd": -2965042098,
-      "funds": 851
+      "funds": 853
     },
     {
       "week_start": "2026-08-10",
-      "flow_usd": 19625109833,
+      "flow_usd": 19517978801,
       "round_trip_usd": 103115232,
-      "funds": 851
+      "funds": 853
     },
     {
       "week_start": "2026-08-17",
-      "flow_usd": 15589784039,
+      "flow_usd": 15590703868,
       "round_trip_usd": 0,
-      "funds": 854
-    },
-    {
-      "week_start": "2026-08-24",
-      "flow_usd": -10894024723,
-      "round_trip_usd": 198107439,
-      "funds": 854
-    },
-    {
-      "week_start": "2026-08-31",
-      "flow_usd": -12839948067,
-      "round_trip_usd": -66099776,
-      "funds": 855
-    },
-    {
-      "week_start": "2026-09-07",
-      "flow_usd": -26632724535,
-      "round_trip_usd": -110658490,
-      "funds": 855
-    },
-    {
-      "week_start": "2026-09-14",
-      "flow_usd": 21348136103,
-      "round_trip_usd": 680545985,
-      "funds": 855
-    },
-    {
-      "week_start": "2026-09-21",
-      "flow_usd": 64389310312,
-      "round_trip_usd": -457901234,
       "funds": 856
     },
     {
+      "week_start": "2026-08-24",
+      "flow_usd": -11092132162,
+      "round_trip_usd": 198107439,
+      "funds": 856
+    },
+    {
+      "week_start": "2026-08-31",
+      "flow_usd": -12779012927,
+      "round_trip_usd": -66099776,
+      "funds": 857
+    },
+    {
+      "week_start": "2026-09-07",
+      "flow_usd": -26522066045,
+      "round_trip_usd": -110658490,
+      "funds": 857
+    },
+    {
+      "week_start": "2026-09-14",
+      "flow_usd": 20667590118,
+      "round_trip_usd": 680545985,
+      "funds": 857
+    },
+    {
+      "week_start": "2026-09-21",
+      "flow_usd": 64843195480,
+      "round_trip_usd": -457901234,
+      "funds": 858
+    },
+    {
       "week_start": "2026-09-28",
-      "flow_usd": 28041493494,
+      "flow_usd": 28271534514,
       "round_trip_usd": -230041020,
-      "funds": 915
+      "funds": 917
     },
     {
       "week_start": "2026-10-05",
-      "flow_usd": 22427133575,
+      "flow_usd": 22687833083,
       "round_trip_usd": 0,
-      "funds": 2571
+      "funds": 2441
     },
     {
       "week_start": "2026-10-12",
-      "flow_usd": 32056409520,
+      "flow_usd": 29982359983,
       "round_trip_usd": 0,
-      "funds": 2640
+      "funds": 2439
     },
     {
       "week_start": "2026-10-19",
-      "flow_usd": 23977378974,
+      "flow_usd": 22435985782,
       "round_trip_usd": -50122653,
-      "funds": 2624
+      "funds": 2465
     },
     {
       "week_start": "2026-10-26",
-      "flow_usd": 11770656146,
+      "flow_usd": 9026761607,
       "round_trip_usd": 2154579011,
-      "funds": 2629
+      "funds": 2561
     },
     {
       "week_start": "2026-11-02",
-      "flow_usd": 34665782500,
+      "flow_usd": 36814043430,
       "round_trip_usd": -2090243408,
-      "funds": 3204
+      "funds": 3064
     },
     {
       "week_start": "2026-11-09",
-      "flow_usd": 26730831959,
-      "round_trip_usd": 70896860,
-      "funds": 3545
+      "flow_usd": 31156560086,
+      "round_trip_usd": 74183860,
+      "funds": 3362
     },
     {
       "week_start": "2026-11-16",
-      "flow_usd": 17561894367,
+      "flow_usd": 9984747994,
       "round_trip_usd": 851433904,
-      "funds": 3525
+      "funds": 3270
     },
     {
       "week_start": "2026-11-23",
-      "flow_usd": 28517176953,
+      "flow_usd": 27581542324,
       "round_trip_usd": 562577100,
-      "funds": 3470
+      "funds": 3379
     },
     {
       "week_start": "2026-11-30",
-      "flow_usd": 7787061135,
+      "flow_usd": 1472735526,
       "round_trip_usd": 299783300,
-      "funds": 3538
+      "funds": 3444
     },
     {
       "week_start": "2026-12-07",
-      "flow_usd": 4056626400,
+      "flow_usd": 3084165670,
       "round_trip_usd": -86790138,
-      "funds": 3819
+      "funds": 3690
     },
     {
       "week_start": "2026-12-14",
-      "flow_usd": 113578162069,
-      "round_trip_usd": 19421588896,
-      "funds": 4241
+      "flow_usd": 93040522290,
+      "round_trip_usd": 22171588896,
+      "funds": 4140
     },
     {
       "week_start": "2026-12-21",
-      "flow_usd": 20160897630,
-      "round_trip_usd": -21209333060,
-      "funds": 4247
+      "flow_usd": 48706842961,
+      "round_trip_usd": -24030583060,
+      "funds": 4228
     }
   ],
   "monthly": [
     {
       "month": "2025-12",
-      "flow_usd": 21213671992,
+      "flow_usd": 19926579920,
       "round_trip_usd": -735611400,
       "funds": 735
     },
     {
       "month": "2026-01",
-      "flow_usd": 26488005975,
+      "flow_usd": 26332466004,
       "round_trip_usd": 163239060,
-      "funds": 816
+      "funds": 818
     },
     {
       "month": "2026-02",
-      "flow_usd": 45048455494,
+      "flow_usd": 45113828059,
       "round_trip_usd": -46100075,
-      "funds": 822
+      "funds": 824
     },
     {
       "month": "2026-03",
-      "flow_usd": 37938363402,
+      "flow_usd": 39459582292,
       "round_trip_usd": 221301195,
-      "funds": 835
+      "funds": 837
     },
     {
       "month": "2026-04",
-      "flow_usd": 47485937217,
+      "flow_usd": 47712642458,
       "round_trip_usd": -220446600,
-      "funds": 841
+      "funds": 843
     },
     {
       "month": "2026-05",
-      "flow_usd": 47206479468,
+      "flow_usd": 44760955368,
       "round_trip_usd": 2627570397,
-      "funds": 844
+      "funds": 846
     },
     {
       "month": "2026-06",
-      "flow_usd": 83498609412,
+      "flow_usd": 84933712915,
       "round_trip_usd": -1430724594,
-      "funds": 848
+      "funds": 850
     },
     {
       "month": "2026-07",
-      "flow_usd": 57809075676,
+      "flow_usd": 54813367699,
       "round_trip_usd": 2990574955,
-      "funds": 851
+      "funds": 853
     },
     {
       "month": "2026-08",
-      "flow_usd": 25286210560,
+      "flow_usd": 27946934016,
       "round_trip_usd": -2663819427,
-      "funds": 854
-    },
-    {
-      "month": "2026-09",
-      "flow_usd": 65170501282,
-      "round_trip_usd": -184154535,
       "funds": 856
     },
     {
+      "month": "2026-09",
+      "flow_usd": 65345475115,
+      "round_trip_usd": -184154535,
+      "funds": 858
+    },
+    {
       "month": "2026-10",
-      "flow_usd": 98643026746,
+      "flow_usd": 92538384533,
       "round_trip_usd": 2104456358,
-      "funds": 2740
+      "funds": 2603
     },
     {
       "month": "2026-11",
-      "flow_usd": 114675138766,
+      "flow_usd": 113108176974,
       "round_trip_usd": -1523167544,
-      "funds": 3591
+      "funds": 3315
     },
     {
       "month": "2026-12",
-      "flow_usd": 138383294247,
-      "round_trip_usd": -656919002,
-      "funds": 4331
+      "flow_usd": 141634221542,
+      "round_trip_usd": -784657235,
+      "funds": 4190
     }
   ],
   "barometer": {
     "SPY": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -5679028309
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 3586792994
@@ -2191,13 +2198,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -2294987329
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 1763026426
       }
     ],
     "IVV": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 1695761192
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 2208010291
@@ -2445,14 +2452,215 @@
       {
         "date": "2026-12-23",
         "flow_usd": -2047562745
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -1364044092
       }
     ],
-    "QQQ": null,
-    "IWM": [
+    "QQQ": [
       {
-        "date": "2026-09-25",
-        "flow_usd": 366037545
+        "date": "2026-10-06",
+        "flow_usd": -3484604319
       },
+      {
+        "date": "2026-10-07",
+        "flow_usd": -531649200
+      },
+      {
+        "date": "2026-10-08",
+        "flow_usd": 833755938
+      },
+      {
+        "date": "2026-10-09",
+        "flow_usd": 2802776618
+      },
+      {
+        "date": "2026-10-12",
+        "flow_usd": -1164408532
+      },
+      {
+        "date": "2026-10-13",
+        "flow_usd": 6377509211
+      },
+      {
+        "date": "2026-10-14",
+        "flow_usd": -4275630120
+      },
+      {
+        "date": "2026-10-19",
+        "flow_usd": 2732032909
+      },
+      {
+        "date": "2026-10-20",
+        "flow_usd": -2118901769
+      },
+      {
+        "date": "2026-10-21",
+        "flow_usd": -573854191
+      },
+      {
+        "date": "2026-10-22",
+        "flow_usd": -181348830
+      },
+      {
+        "date": "2026-10-23",
+        "flow_usd": 669161543
+      },
+      {
+        "date": "2026-10-26",
+        "flow_usd": -4331746596
+      },
+      {
+        "date": "2026-10-27",
+        "flow_usd": 142407057
+      },
+      {
+        "date": "2026-10-29",
+        "flow_usd": 1983386122
+      },
+      {
+        "date": "2026-10-30",
+        "flow_usd": -464866316
+      },
+      {
+        "date": "2026-11-03",
+        "flow_usd": 4177436991
+      },
+      {
+        "date": "2026-11-04",
+        "flow_usd": 411297221
+      },
+      {
+        "date": "2026-11-05",
+        "flow_usd": -2248156297
+      },
+      {
+        "date": "2026-11-06",
+        "flow_usd": 2785439956
+      },
+      {
+        "date": "2026-11-09",
+        "flow_usd": 2363585530
+      },
+      {
+        "date": "2026-11-10",
+        "flow_usd": 3054877880
+      },
+      {
+        "date": "2026-11-11",
+        "flow_usd": -742312013
+      },
+      {
+        "date": "2026-11-12",
+        "flow_usd": 3589217247
+      },
+      {
+        "date": "2026-11-13",
+        "flow_usd": 5161619355
+      },
+      {
+        "date": "2026-11-16",
+        "flow_usd": 237947132
+      },
+      {
+        "date": "2026-11-17",
+        "flow_usd": -1654227198
+      },
+      {
+        "date": "2026-11-18",
+        "flow_usd": -1149635240
+      },
+      {
+        "date": "2026-11-19",
+        "flow_usd": -1286458664
+      },
+      {
+        "date": "2026-11-20",
+        "flow_usd": 612981544
+      },
+      {
+        "date": "2026-11-23",
+        "flow_usd": -1218213914
+      },
+      {
+        "date": "2026-11-24",
+        "flow_usd": 2050291073
+      },
+      {
+        "date": "2026-11-25",
+        "flow_usd": 2902657116
+      },
+      {
+        "date": "2026-11-27",
+        "flow_usd": 1077653674
+      },
+      {
+        "date": "2026-11-30",
+        "flow_usd": 260179682
+      },
+      {
+        "date": "2026-12-02",
+        "flow_usd": -6883404655
+      },
+      {
+        "date": "2026-12-03",
+        "flow_usd": 2864348805
+      },
+      {
+        "date": "2026-12-04",
+        "flow_usd": -100815215
+      },
+      {
+        "date": "2026-12-07",
+        "flow_usd": -2520834971
+      },
+      {
+        "date": "2026-12-08",
+        "flow_usd": 3703332971
+      },
+      {
+        "date": "2026-12-09",
+        "flow_usd": 2046974208
+      },
+      {
+        "date": "2026-12-10",
+        "flow_usd": -1699770990
+      },
+      {
+        "date": "2026-12-11",
+        "flow_usd": 126503852
+      },
+      {
+        "date": "2026-12-14",
+        "flow_usd": -993062677
+      },
+      {
+        "date": "2026-12-15",
+        "flow_usd": 758281048
+      },
+      {
+        "date": "2026-12-17",
+        "flow_usd": 1378291803
+      },
+      {
+        "date": "2026-12-18",
+        "flow_usd": 500502110
+      },
+      {
+        "date": "2026-12-21",
+        "flow_usd": 1050233826
+      },
+      {
+        "date": "2026-12-22",
+        "flow_usd": -339081486
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 535336935
+      }
+    ],
+    "IWM": [
       {
         "date": "2026-09-28",
         "flow_usd": 887564204
@@ -2700,13 +2908,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 225760679
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -466873789
       }
     ],
     "DIA": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -435810823
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 284619228
@@ -2954,14 +3162,215 @@
       {
         "date": "2026-12-23",
         "flow_usd": 0
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -150100829
       }
     ],
-    "RSP": null,
-    "IWF": [
+    "RSP": [
       {
-        "date": "2026-09-25",
-        "flow_usd": -6282101
+        "date": "2026-10-06",
+        "flow_usd": -138397688
       },
+      {
+        "date": "2026-10-07",
+        "flow_usd": 481889363
+      },
+      {
+        "date": "2026-10-08",
+        "flow_usd": -23170112
+      },
+      {
+        "date": "2026-10-09",
+        "flow_usd": 506445335
+      },
+      {
+        "date": "2026-10-12",
+        "flow_usd": 564551113
+      },
+      {
+        "date": "2026-10-13",
+        "flow_usd": 91664634
+      },
+      {
+        "date": "2026-10-14",
+        "flow_usd": 12798447
+      },
+      {
+        "date": "2026-10-19",
+        "flow_usd": -530136530
+      },
+      {
+        "date": "2026-10-20",
+        "flow_usd": -183501446
+      },
+      {
+        "date": "2026-10-21",
+        "flow_usd": 23741631
+      },
+      {
+        "date": "2026-10-22",
+        "flow_usd": -6496948
+      },
+      {
+        "date": "2026-10-23",
+        "flow_usd": 34916578
+      },
+      {
+        "date": "2026-10-26",
+        "flow_usd": -49802604
+      },
+      {
+        "date": "2026-10-27",
+        "flow_usd": 84740537
+      },
+      {
+        "date": "2026-10-29",
+        "flow_usd": 252241451
+      },
+      {
+        "date": "2026-10-30",
+        "flow_usd": 169409706
+      },
+      {
+        "date": "2026-11-03",
+        "flow_usd": 641808885
+      },
+      {
+        "date": "2026-11-04",
+        "flow_usd": 502062483
+      },
+      {
+        "date": "2026-11-05",
+        "flow_usd": 812922634
+      },
+      {
+        "date": "2026-11-06",
+        "flow_usd": 292789154
+      },
+      {
+        "date": "2026-11-09",
+        "flow_usd": 110171980
+      },
+      {
+        "date": "2026-11-10",
+        "flow_usd": 733312125
+      },
+      {
+        "date": "2026-11-11",
+        "flow_usd": -92757891
+      },
+      {
+        "date": "2026-11-12",
+        "flow_usd": 322844743
+      },
+      {
+        "date": "2026-11-13",
+        "flow_usd": 8828097
+      },
+      {
+        "date": "2026-11-16",
+        "flow_usd": 187963397
+      },
+      {
+        "date": "2026-11-17",
+        "flow_usd": 188263381
+      },
+      {
+        "date": "2026-11-18",
+        "flow_usd": -153181045
+      },
+      {
+        "date": "2026-11-19",
+        "flow_usd": 64655804
+      },
+      {
+        "date": "2026-11-20",
+        "flow_usd": -514444168
+      },
+      {
+        "date": "2026-11-23",
+        "flow_usd": -537164612
+      },
+      {
+        "date": "2026-11-24",
+        "flow_usd": -370228491
+      },
+      {
+        "date": "2026-11-25",
+        "flow_usd": 812841827
+      },
+      {
+        "date": "2026-11-27",
+        "flow_usd": 347222775
+      },
+      {
+        "date": "2026-11-30",
+        "flow_usd": 133120411
+      },
+      {
+        "date": "2026-12-02",
+        "flow_usd": 757684660
+      },
+      {
+        "date": "2026-12-03",
+        "flow_usd": 87815492
+      },
+      {
+        "date": "2026-12-04",
+        "flow_usd": 369580455
+      },
+      {
+        "date": "2026-12-07",
+        "flow_usd": 149523660
+      },
+      {
+        "date": "2026-12-08",
+        "flow_usd": 43549402
+      },
+      {
+        "date": "2026-12-09",
+        "flow_usd": 235274590
+      },
+      {
+        "date": "2026-12-10",
+        "flow_usd": 32738269
+      },
+      {
+        "date": "2026-12-11",
+        "flow_usd": 154941828
+      },
+      {
+        "date": "2026-12-14",
+        "flow_usd": 4238066
+      },
+      {
+        "date": "2026-12-15",
+        "flow_usd": 449794220
+      },
+      {
+        "date": "2026-12-17",
+        "flow_usd": 545369108
+      },
+      {
+        "date": "2026-12-18",
+        "flow_usd": 361324254
+      },
+      {
+        "date": "2026-12-21",
+        "flow_usd": 356868659
+      },
+      {
+        "date": "2026-12-22",
+        "flow_usd": 642208092
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 1415749672
+      }
+    ],
+    "IWF": [
       {
         "date": "2026-09-28",
         "flow_usd": -6311987
@@ -3209,13 +3618,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 72938960
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 73777466
       }
     ],
     "IWD": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 0
@@ -3463,13 +3872,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 63125868
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 203174254
       }
     ],
     "XLK": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -48689927
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 19629713
@@ -3717,13 +4126,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 675565618
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 25025523
       }
     ],
     "XLF": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 259033679
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 405701211
@@ -3971,13 +4380,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -610393160
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -796705987
       }
     ],
     "XLE": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 37571366
-      },
       {
         "date": "2026-09-28",
         "flow_usd": -139608158
@@ -4225,13 +4634,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 208877025
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 12305338
       }
     ],
     "XLV": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 110402404
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 59746124
@@ -4479,13 +4888,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -17854327
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 224715086
       }
     ],
     "XLI": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -135104861
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 68187095
@@ -4733,13 +5142,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -83210451
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 16859298
       }
     ],
     "XLY": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -22066001
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 71851078
@@ -4987,13 +5396,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 35411003
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 124353921
       }
     ],
     "XLP": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -61286715
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 24624386
@@ -5241,13 +5650,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -417655525
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 92788894
       }
     ],
     "XLU": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 236221590
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 146239303
@@ -5495,13 +5904,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 105615879
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 23837001
       }
     ],
     "XLB": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -146611018
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 32358834
@@ -5749,13 +6158,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 2444332
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -110933078
       }
     ],
     "XLRE": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 33321670
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 0
@@ -6003,13 +6412,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 6636025
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 55804450
       }
     ],
     "XLC": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 129870265
@@ -6257,13 +6666,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -116237529
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "SOXX": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 113172106
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 429439775
@@ -6511,13 +6920,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -1788049853
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -866181531
       }
     ],
     "EFA": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 0
@@ -6765,13 +7174,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 0
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "IEFA": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 0
@@ -7019,13 +7428,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 368082196
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "EEM": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 0
@@ -7273,13 +7682,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 0
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "IEMG": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 0
@@ -7527,13 +7936,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 0
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "SGOV": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 261609158
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 372399124
@@ -7781,13 +8190,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 170519427
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 466472715
       }
     ],
     "SHY": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -72971452
-      },
       {
         "date": "2026-09-28",
         "flow_usd": -32475252
@@ -8035,13 +8444,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -397220612
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 8106115
       }
     ],
     "IEF": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 26903863
-      },
       {
         "date": "2026-09-28",
         "flow_usd": -233844432
@@ -8289,13 +8698,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -199596355
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -45357239
       }
     ],
     "TLT": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 1119447405
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 872093926
@@ -8543,13 +8952,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 487152436
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "AGG": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 47462612
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 0
@@ -8797,13 +9206,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 0
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "LQD": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": -134086963
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 51565458
@@ -9051,13 +9460,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 216003241
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 185233385
       }
     ],
     "HYG": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 389093130
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 334005157
@@ -9305,13 +9714,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 303880604
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 197677854
       }
     ],
     "GLD": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 586004235
@@ -9559,13 +9968,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -99127245
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "IAU": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 0
-      },
       {
         "date": "2026-09-28",
         "flow_usd": -40046710
@@ -9813,13 +10222,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 0
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "SLV": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 34454803
-      },
       {
         "date": "2026-09-28",
         "flow_usd": -29360199
@@ -10067,13 +10476,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 92519288
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 0
       }
     ],
     "IBIT": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 162629528
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 96991017
@@ -10321,13 +10730,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": 8346967
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": 58651822
       }
     ],
     "ETHA": [
-      {
-        "date": "2026-09-25",
-        "flow_usd": 26805977
-      },
       {
         "date": "2026-09-28",
         "flow_usd": 50370093
@@ -10575,14 +10984,13 @@
       {
         "date": "2026-12-23",
         "flow_usd": -32500481
+      },
+      {
+        "date": "2026-12-24",
+        "flow_usd": -13728023
       }
     ],
-    "BITB": null,
     "TQQQ": [
-      {
-        "date": "2026-09-16",
-        "flow_usd": 50903925
-      },
       {
         "date": "2026-09-17",
         "flow_usd": 482116980
@@ -10830,216 +11238,10 @@
       {
         "date": "2026-12-23",
         "flow_usd": -49463650
-      }
-    ],
-    "SOXL": [
-      {
-        "date": "2026-10-06",
-        "flow_usd": -407729000
       },
       {
-        "date": "2026-10-07",
-        "flow_usd": 0
-      },
-      {
-        "date": "2026-10-08",
-        "flow_usd": 293521000
-      },
-      {
-        "date": "2026-10-09",
-        "flow_usd": 99617000
-      },
-      {
-        "date": "2026-10-12",
-        "flow_usd": 775002000
-      },
-      {
-        "date": "2026-10-13",
-        "flow_usd": 1718684000
-      },
-      {
-        "date": "2026-10-14",
-        "flow_usd": 1576477500
-      },
-      {
-        "date": "2026-10-15",
-        "flow_usd": 2317350000
-      },
-      {
-        "date": "2026-10-16",
-        "flow_usd": 1277584000
-      },
-      {
-        "date": "2026-10-19",
-        "flow_usd": 121823000
-      },
-      {
-        "date": "2026-10-21",
-        "flow_usd": 290958500
-      },
-      {
-        "date": "2026-10-22",
-        "flow_usd": 2022056500
-      },
-      {
-        "date": "2026-10-23",
-        "flow_usd": 800085000
-      },
-      {
-        "date": "2026-10-26",
-        "flow_usd": -29249500
-      },
-      {
-        "date": "2026-10-27",
-        "flow_usd": -834808000
-      },
-      {
-        "date": "2026-10-28",
-        "flow_usd": -636489000
-      },
-      {
-        "date": "2026-10-29",
-        "flow_usd": -112812000
-      },
-      {
-        "date": "2026-10-30",
-        "flow_usd": 2171940000
-      },
-      {
-        "date": "2026-11-02",
-        "flow_usd": 489331000
-      },
-      {
-        "date": "2026-11-04",
-        "flow_usd": 855157000
-      },
-      {
-        "date": "2026-11-05",
-        "flow_usd": 3650228000
-      },
-      {
-        "date": "2026-11-06",
-        "flow_usd": -48984000
-      },
-      {
-        "date": "2026-11-09",
-        "flow_usd": -731241000
-      },
-      {
-        "date": "2026-11-10",
-        "flow_usd": -691506000
-      },
-      {
-        "date": "2026-11-11",
-        "flow_usd": -1901620000
-      },
-      {
-        "date": "2026-11-12",
-        "flow_usd": -290752000
-      },
-      {
-        "date": "2026-11-16",
-        "flow_usd": 1746374500
-      },
-      {
-        "date": "2026-11-17",
-        "flow_usd": 1159536000
-      },
-      {
-        "date": "2026-11-18",
-        "flow_usd": 144579500
-      },
-      {
-        "date": "2026-11-19",
-        "flow_usd": -9866000
-      },
-      {
-        "date": "2026-11-20",
-        "flow_usd": 2522058000
-      },
-      {
-        "date": "2026-11-23",
-        "flow_usd": 108949500
-      },
-      {
-        "date": "2026-11-24",
-        "flow_usd": 876478000
-      },
-      {
-        "date": "2026-11-25",
-        "flow_usd": 495216000
-      },
-      {
-        "date": "2026-11-27",
-        "flow_usd": 333320000
-      },
-      {
-        "date": "2026-11-30",
-        "flow_usd": -917832000
-      },
-      {
-        "date": "2026-12-02",
-        "flow_usd": -619164000
-      },
-      {
-        "date": "2026-12-03",
-        "flow_usd": -633454500
-      },
-      {
-        "date": "2026-12-04",
-        "flow_usd": 519167000
-      },
-      {
-        "date": "2026-12-07",
-        "flow_usd": 483103500
-      },
-      {
-        "date": "2026-12-08",
-        "flow_usd": 501917500
-      },
-      {
-        "date": "2026-12-09",
-        "flow_usd": -104512000
-      },
-      {
-        "date": "2026-12-10",
-        "flow_usd": -43512000
-      },
-      {
-        "date": "2026-12-11",
-        "flow_usd": 100980000
-      },
-      {
-        "date": "2026-12-14",
-        "flow_usd": -128025000
-      },
-      {
-        "date": "2026-12-15",
-        "flow_usd": 85848000
-      },
-      {
-        "date": "2026-12-16",
-        "flow_usd": -506352000
-      },
-      {
-        "date": "2026-12-17",
-        "flow_usd": -169529000
-      },
-      {
-        "date": "2026-12-18",
-        "flow_usd": 166075000
-      },
-      {
-        "date": "2026-12-21",
-        "flow_usd": -52026000
-      },
-      {
-        "date": "2026-12-22",
-        "flow_usd": 349733000
-      },
-      {
-        "date": "2026-12-23",
-        "flow_usd": 61136000
+        "date": "2026-12-24",
+        "flow_usd": -198907190
       }
     ]
   },
@@ -11080,8 +11282,6 @@
     "SLV": "https://etfiq.com/funds/slv",
     "IBIT": "https://etfiq.com/funds/ibit",
     "ETHA": "https://etfiq.com/funds/etha",
-    "BITB": "https://etfiq.com/funds/bitb",
-    "TQQQ": "https://etfiq.com/funds/tqqq",
-    "SOXL": "https://etfiq.com/funds/soxl"
+    "TQQQ": "https://etfiq.com/funds/tqqq"
   }
 }
