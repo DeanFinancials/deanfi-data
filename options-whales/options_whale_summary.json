@@ -58,95 +58,94 @@
     "update_schedule": "Mon-Fri at 4:15pm EST / 5:15pm EDT (backup cron, skipped when that session's run already succeeded), plus a Worker run on NYSE trading days at ~5:10pm ET (retry ~5:15pm ET; skipped when a recent run exists)"
   },
   "metadata": {
-    "generated_at": "2026-12-30T22:40:35Z",
-    "lookback_start": "2026-12-23",
-    "lookback_end": "2026-12-30",
+    "generated_at": "2026-12-31T22:40:40Z",
+    "lookback_start": "2026-12-24",
+    "lookback_end": "2026-12-31",
     "trading_days": 5,
     "data_source": "Alpaca Markets Options API",
     "tickers_scanned": 500,
-    "tickers_with_whales": 236,
-    "total_whale_trades": 967,
-    "sweeps_detected": 30,
+    "tickers_with_whales": 235,
+    "total_whale_trades": 986,
+    "sweeps_detected": 29,
     "incomplete_tickers": [],
-    "api_requests": 5099,
+    "api_requests": 5110,
     "unqueryable_contracts": {
-      "AMCR": 2,
+      "AMCR": 1,
       "APTV": 5,
-      "BA": 1,
+      "BDX": 5,
       "CMCSA": 34,
-      "COF": 4,
+      "COF": 2,
       "CVX": 3,
-      "DD": 7,
-      "DVN": 13,
-      "FDX": 20,
-      "FITB": 11,
-      "FOXA": 91,
-      "HON": 42,
-      "IP": 79,
+      "DD": 8,
+      "DVN": 10,
+      "FDX": 24,
+      "FITB": 12,
+      "FOXA": 89,
+      "HON": 43,
+      "IP": 76,
       "JPM": 2,
-      "KMB": 11,
+      "KMB": 13,
       "LEN": 7,
       "MSFT": 1,
       "NVDA": 1,
-      "PANW": 4,
-      "RKT": 4,
-      "SKYD": 62,
+      "PANW": 5,
+      "RKT": 7,
+      "SKYD": 60,
       "SPGI": 12,
-      "SWKS": 5,
+      "SWKS": 7,
       "VMRK": 3,
-      "WAT": 60,
       "WDC": 1
     }
   },
   "overall_sentiment": {
     "direction": "BULLISH",
-    "call_premium_total": 839461451.0,
-    "put_premium_total": 354340048.0,
-    "call_put_ratio": 2.37,
-    "call_count": 597,
-    "put_count": 370,
-    "total_whale_trades": 967,
-    "net_premium": 485121403.0
+    "call_premium_total": 851591018.0,
+    "put_premium_total": 260811586.0,
+    "call_put_ratio": 3.27,
+    "call_count": 661,
+    "put_count": 325,
+    "total_whale_trades": 986,
+    "net_premium": 590779432.0
   },
   "daily_premium": [
     {
-      "date": "2026-12-23",
-      "call_premium": 166134074.0,
-      "put_premium": 117292265.0,
-      "trade_count": 243
-    },
-    {
       "date": "2026-12-24",
-      "call_premium": 106742427.0,
-      "put_premium": 15567703.0,
-      "trade_count": 104
+      "call_premium": 110943741.0,
+      "put_premium": 11275522.0,
+      "trade_count": 110
     },
     {
       "date": "2026-12-28",
-      "call_premium": 248787570.0,
-      "put_premium": 103587994.0,
-      "trade_count": 225
+      "call_premium": 258297529.0,
+      "put_premium": 95297089.0,
+      "trade_count": 222
     },
     {
       "date": "2026-12-29",
-      "call_premium": 122828267.0,
-      "put_premium": 61776081.0,
-      "trade_count": 202
+      "call_premium": 128770602.0,
+      "put_premium": 57252703.0,
+      "trade_count": 207
     },
     {
       "date": "2026-12-30",
-      "call_premium": 194969113.0,
-      "put_premium": 56116005.0,
-      "trade_count": 193
+      "call_premium": 211616749.0,
+      "put_premium": 44897891.0,
+      "trade_count": 213
+    },
+    {
+      "date": "2026-12-31",
+      "call_premium": 141962397.0,
+      "put_premium": 52088381.0,
+      "trade_count": 234
     }
   ],
   "big_whale_sentiment": {
     "description": "Trades with premium >= $250K",
     "direction": "BULLISH",
-    "call_premium": 806463971.0,
-    "put_premium": 333926932.0,
-    "call_put_ratio": 2.42,
-    "trade_count": 609
+    "call_premium": 813811311.0,
+    "put_premium": 240380295.0,
+    "call_put_ratio": 3.39,
+    "trade_count": 599
   },
   "top_bullish_trades": {
     "description": "Top 10 tickers with largest call trades (one per ticker, bullish bets)",
@@ -166,7 +165,7 @@
         "total_trades": 7,
         "additional_above_threshold": 1,
         "threshold_comparison": 35899178.0,
-        "total_ticker_premium": 93939753.0
+        "total_ticker_premium": 93352914.0
       },
       {
         "ticker": "MU",
@@ -183,7 +182,7 @@
         "total_trades": 6,
         "additional_above_threshold": 0,
         "threshold_comparison": 31319552.0,
-        "total_ticker_premium": 90824152.0
+        "total_ticker_premium": 89270152.0
       },
       {
         "ticker": "GOOGL",
@@ -197,10 +196,10 @@
         "sector": "Communication Services",
         "industry": "Interactive Media & Services",
         "sub_industry": "Interactive Media & Services",
-        "total_trades": 2,
+        "total_trades": 7,
         "additional_above_threshold": 1,
         "threshold_comparison": 16050000.0,
-        "total_ticker_premium": 52495840.0
+        "total_ticker_premium": 85283340.0
       },
       {
         "ticker": "PANW",
@@ -216,42 +215,8 @@
         "sub_industry": "Systems Software",
         "total_trades": 3,
         "additional_above_threshold": 0,
-        "threshold_comparison": 16020000.0,
-        "total_ticker_premium": 21158750.0
-      },
-      {
-        "ticker": "META",
-        "contract": "META270617C00750000",
-        "strike": 750.0,
-        "expiration": "2027-06-17",
-        "dte": 176,
-        "premium": 16020000.0,
-        "contracts": 2000,
-        "tier": "HEADLINE WHALE",
-        "sector": "Communication Services",
-        "industry": "Interactive Media & Services",
-        "sub_industry": "Interactive Media & Services",
-        "total_trades": 7,
-        "additional_above_threshold": 0,
-        "threshold_comparison": 15719400.0,
-        "total_ticker_premium": 44426400.0
-      },
-      {
-        "ticker": "NVDA",
-        "contract": "NVDA270319C00145000",
-        "strike": 145.0,
-        "expiration": "2027-03-19",
-        "dte": 86,
-        "premium": 15719400.0,
-        "contracts": 15975,
-        "tier": "HEADLINE WHALE",
-        "sector": "Information Technology",
-        "industry": "Semiconductors & Semiconductor Equipment",
-        "sub_industry": "Semiconductors",
-        "total_trades": 4,
-        "additional_above_threshold": 0,
         "threshold_comparison": 10756900.0,
-        "total_ticker_premium": 35530500.0
+        "total_ticker_premium": 20775800.0
       },
       {
         "ticker": "SNDK",
@@ -266,9 +231,26 @@
         "industry": "Technology Hardware, Storage & Peripherals",
         "sub_industry": "Technology Hardware, Storage & Peripherals",
         "total_trades": 9,
+        "additional_above_threshold": 1,
+        "threshold_comparison": 10212000.0,
+        "total_ticker_premium": 75521800.0
+      },
+      {
+        "ticker": "META",
+        "contract": "META271217C00970000",
+        "strike": 970.0,
+        "expiration": "2027-12-17",
+        "dte": 358,
+        "premium": 10212000.0,
+        "contracts": 1850,
+        "tier": "HEADLINE WHALE",
+        "sector": "Communication Services",
+        "industry": "Interactive Media & Services",
+        "sub_industry": "Interactive Media & Services",
+        "total_trades": 4,
         "additional_above_threshold": 0,
         "threshold_comparison": 9670000.0,
-        "total_ticker_premium": 74432200.0
+        "total_ticker_premium": 23000000.0
       },
       {
         "ticker": "AMZN",
@@ -282,10 +264,10 @@
         "sector": "Consumer Discretionary",
         "industry": "Broadline Retail",
         "sub_industry": "Broadline Retail",
-        "total_trades": 4,
+        "total_trades": 6,
         "additional_above_threshold": 0,
         "threshold_comparison": 8931988.0,
-        "total_ticker_premium": 19432460.0
+        "total_ticker_premium": 21172460.0
       },
       {
         "ticker": "MSFT",
@@ -299,10 +281,10 @@
         "sector": "Information Technology",
         "industry": "Software",
         "sub_industry": "Systems Software",
-        "total_trades": 4,
+        "total_trades": 5,
         "additional_above_threshold": 0,
         "threshold_comparison": 8120000.0,
-        "total_ticker_premium": 15922795.0
+        "total_ticker_premium": 17623880.0
       },
       {
         "ticker": "INTC",
@@ -316,10 +298,27 @@
         "sector": "Information Technology",
         "industry": "Semiconductors & Semiconductor Equipment",
         "sub_industry": "Semiconductors",
-        "total_trades": 7,
-        "additional_above_threshold": 6,
+        "total_trades": 6,
+        "additional_above_threshold": 1,
+        "threshold_comparison": 7597800.0,
+        "total_ticker_premium": 39914100.0
+      },
+      {
+        "ticker": "AMD",
+        "contract": "AMD270716C00570000",
+        "strike": 570.0,
+        "expiration": "2027-07-16",
+        "dte": 204,
+        "premium": 7597800.0,
+        "contracts": 1260,
+        "tier": "HEADLINE WHALE",
+        "sector": "Information Technology",
+        "industry": "Semiconductors & Semiconductor Equipment",
+        "sub_industry": "Semiconductors",
+        "total_trades": 3,
+        "additional_above_threshold": 2,
         "threshold_comparison": 100000,
-        "total_ticker_premium": 45800100.0
+        "total_ticker_premium": 18616740.0
       }
     ]
   },
@@ -338,44 +337,10 @@
         "sector": "Consumer Discretionary",
         "industry": "Hotels, Restaurants & Leisure",
         "sub_industry": "Hotels, Resorts & Cruise Lines",
-        "total_trades": 3,
-        "additional_above_threshold": 0,
-        "threshold_comparison": 17460000.0,
-        "total_ticker_premium": 25697795.0
-      },
-      {
-        "ticker": "NVDA",
-        "contract": "NVDA270319P00100000",
-        "strike": 100.0,
-        "expiration": "2027-03-19",
-        "dte": 86,
-        "premium": 17460000.0,
-        "contracts": 90000,
-        "tier": "HEADLINE WHALE",
-        "sector": "Information Technology",
-        "industry": "Semiconductors & Semiconductor Equipment",
-        "sub_industry": "Semiconductors",
-        "total_trades": 3,
-        "additional_above_threshold": 1,
-        "threshold_comparison": 10313200.0,
-        "total_ticker_premium": 36360000.0
-      },
-      {
-        "ticker": "PLTR",
-        "contract": "PLTR270319P00210000",
-        "strike": 210.0,
-        "expiration": "2027-03-19",
-        "dte": 86,
-        "premium": 10313200.000000002,
-        "contracts": 4600,
-        "tier": "HEADLINE WHALE",
-        "sector": "Information Technology",
-        "industry": "Software",
-        "sub_industry": "Application Software",
-        "total_trades": 7,
+        "total_trades": 4,
         "additional_above_threshold": 0,
         "threshold_comparison": 7870500.0,
-        "total_ticker_premium": 25683850.0
+        "total_ticker_premium": 26149295.0
       },
       {
         "ticker": "AMAT",
@@ -389,10 +354,10 @@
         "sector": "Information Technology",
         "industry": "Semiconductors & Semiconductor Equipment",
         "sub_industry": "Semiconductor Materials & Equipment",
-        "total_trades": 6,
+        "total_trades": 4,
         "additional_above_threshold": 0,
         "threshold_comparison": 7504000.0,
-        "total_ticker_premium": 15870500.0
+        "total_ticker_premium": 14432250.0
       },
       {
         "ticker": "SNDK",
@@ -408,25 +373,8 @@
         "sub_industry": "Technology Hardware, Storage & Peripherals",
         "total_trades": 1,
         "additional_above_threshold": 0,
-        "threshold_comparison": 6351900.0,
-        "total_ticker_premium": 7504000.0
-      },
-      {
-        "ticker": "AXON",
-        "contract": "AXON270319P00350000",
-        "strike": 350.0,
-        "expiration": "2027-03-19",
-        "dte": 86,
-        "premium": 6351900.000000001,
-        "contracts": 3415,
-        "tier": "HEADLINE WHALE",
-        "sector": "Industrials",
-        "industry": "Aerospace & Defense",
-        "sub_industry": "Aerospace & Defense",
-        "total_trades": 5,
-        "additional_above_threshold": 0,
         "threshold_comparison": 6200000.0,
-        "total_ticker_premium": 9530150.0
+        "total_ticker_premium": 7504000.0
       },
       {
         "ticker": "TER",
@@ -440,10 +388,10 @@
         "sector": "Information Technology",
         "industry": "Semiconductors & Semiconductor Equipment",
         "sub_industry": "Semiconductor Materials & Equipment",
-        "total_trades": 6,
+        "total_trades": 4,
         "additional_above_threshold": 1,
         "threshold_comparison": 5478000.0,
-        "total_ticker_premium": 16512500.0
+        "total_ticker_premium": 15750000.0
       },
       {
         "ticker": "META",
@@ -459,25 +407,8 @@
         "sub_industry": "Interactive Media & Services",
         "total_trades": 1,
         "additional_above_threshold": 0,
-        "threshold_comparison": 5292000.0,
-        "total_ticker_premium": 5478000.0
-      },
-      {
-        "ticker": "BE",
-        "contract": "BE270319P00200000",
-        "strike": 200.0,
-        "expiration": "2027-03-19",
-        "dte": 86,
-        "premium": 5292000.0,
-        "contracts": 2000,
-        "tier": "HEADLINE WHALE",
-        "sector": "Industrials",
-        "industry": "Electrical Equipment",
-        "sub_industry": "Heavy Electrical Equipment",
-        "total_trades": 6,
-        "additional_above_threshold": 0,
         "threshold_comparison": 5152000.0,
-        "total_ticker_premium": 20386650.0
+        "total_ticker_premium": 5478000.0
       },
       {
         "ticker": "AMD",
@@ -493,186 +424,254 @@
         "sub_industry": "Semiconductors",
         "total_trades": 1,
         "additional_above_threshold": 0,
-        "threshold_comparison": 100000,
+        "threshold_comparison": 4890000.0,
         "total_ticker_premium": 5152000.0
+      },
+      {
+        "ticker": "CSCO",
+        "contract": "CSCO290119P00130000",
+        "strike": 130.0,
+        "expiration": "2029-01-19",
+        "dte": 750,
+        "premium": 4890000.0,
+        "contracts": 2000,
+        "tier": "HEADLINE WHALE",
+        "sector": "Information Technology",
+        "industry": "Communications Equipment",
+        "sub_industry": "Communications Equipment",
+        "total_trades": 4,
+        "additional_above_threshold": 0,
+        "threshold_comparison": 4559000.0,
+        "total_ticker_premium": 9086000.0
+      },
+      {
+        "ticker": "TSLA",
+        "contract": "TSLA290119P00310000",
+        "strike": 310.0,
+        "expiration": "2029-01-19",
+        "dte": 750,
+        "premium": 4559000.0,
+        "contracts": 1000,
+        "tier": "HEADLINE WHALE",
+        "sector": "Consumer Discretionary",
+        "industry": "Automobiles",
+        "sub_industry": "Automobile Manufacturers",
+        "total_trades": 1,
+        "additional_above_threshold": 0,
+        "threshold_comparison": 4373600.0,
+        "total_ticker_premium": 4559000.0
+      },
+      {
+        "ticker": "BE",
+        "contract": "BE271217P00135000",
+        "strike": 135.0,
+        "expiration": "2027-12-17",
+        "dte": 354,
+        "premium": 4373600.0,
+        "contracts": 2200,
+        "tier": "HEADLINE WHALE",
+        "sector": "Industrials",
+        "industry": "Electrical Equipment",
+        "sub_industry": "Heavy Electrical Equipment",
+        "total_trades": 5,
+        "additional_above_threshold": 0,
+        "threshold_comparison": 4314000.0,
+        "total_ticker_premium": 15094650.0
+      },
+      {
+        "ticker": "PANW",
+        "contract": "PANW280121P00350000",
+        "strike": 350.0,
+        "expiration": "2028-01-21",
+        "dte": 387,
+        "premium": 4314000.0,
+        "contracts": 1200,
+        "tier": "HEADLINE WHALE",
+        "sector": "Information Technology",
+        "industry": "Software",
+        "sub_industry": "Systems Software",
+        "total_trades": 2,
+        "additional_above_threshold": 1,
+        "threshold_comparison": 100000,
+        "total_ticker_premium": 6474000.0
       }
     ]
   },
   "tier_breakdown": {
     "headline": {
-      "count": 125,
-      "premium": 820245565.0
+      "count": 118,
+      "premium": 750270022.0
     },
     "unusual": {
-      "count": 215,
-      "premium": 72898254.0
+      "count": 214,
+      "premium": 72076435.0
     },
     "notable": {
-      "count": 358,
-      "premium": 53410596.0
+      "count": 387,
+      "premium": 58210998.0
     },
     "whale": {
-      "count": 180,
-      "premium": 124683067.0
+      "count": 187,
+      "premium": 125738725.0
     },
     "strong_whale": {
-      "count": 89,
-      "premium": 122564017.0
+      "count": 80,
+      "premium": 106106424.0
     }
   },
   "expiration_breakdown": {
     "31_90_days": {
-      "count": 185,
-      "premium": 460143203.0,
-      "contracts": 726141
+      "count": 195,
+      "premium": 411119582.0,
+      "contracts": 604940
     },
     "90_plus": {
-      "count": 633,
-      "premium": 662567336.0,
-      "contracts": 653971
+      "count": 615,
+      "premium": 614768600.0,
+      "contracts": 449994
     },
     "8_30_days": {
-      "count": 129,
-      "premium": 60644575.0,
-      "contracts": 706384
-    },
-    "3_7_days": {
-      "count": 11,
-      "premium": 5443124.0,
-      "contracts": 45789
+      "count": 154,
+      "premium": 74087036.0,
+      "contracts": 740254
     },
     "0dte": {
-      "count": 5,
-      "premium": 3409391.0,
-      "contracts": 24871
+      "count": 9,
+      "premium": 6055478.0,
+      "contracts": 38579
+    },
+    "3_7_days": {
+      "count": 10,
+      "premium": 4805929.0,
+      "contracts": 45779
     },
     "1_2_days": {
-      "count": 4,
-      "premium": 1593870.0,
-      "contracts": 17960
+      "count": 3,
+      "premium": 1565979.0,
+      "contracts": 6797
     }
   },
   "sector_sentiment": {
     "Information Technology": {
       "sentiment": "BULLISH",
-      "call_premium": 434858635.0,
-      "put_premium": 165247735.0,
-      "call_put_ratio": 2.63,
-      "call_count": 183,
-      "put_count": 100,
-      "trade_count": 283,
-      "ticker_count": 55,
-      "net_premium": 269610900.0
+      "call_premium": 426621192.0,
+      "put_premium": 108237118.0,
+      "call_put_ratio": 3.94,
+      "call_count": 207,
+      "put_count": 93,
+      "trade_count": 300,
+      "ticker_count": 58,
+      "net_premium": 318384074.0
     },
     "Consumer Discretionary": {
       "sentiment": "BULLISH",
-      "call_premium": 144389855.0,
-      "put_premium": 51773977.0,
-      "call_put_ratio": 2.79,
-      "call_count": 76,
-      "put_count": 55,
-      "trade_count": 131,
+      "call_premium": 142328417.0,
+      "put_premium": 45485183.0,
+      "call_put_ratio": 3.13,
+      "call_count": 80,
+      "put_count": 42,
+      "trade_count": 122,
       "ticker_count": 31,
-      "net_premium": 92615878.0
+      "net_premium": 96843234.0
     },
     "Communication Services": {
       "sentiment": "BULLISH",
-      "call_premium": 119099713.0,
-      "put_premium": 11644826.0,
-      "call_put_ratio": 10.23,
-      "call_count": 45,
-      "put_count": 9,
-      "trade_count": 54,
+      "call_premium": 127935979.0,
+      "put_premium": 13039650.0,
+      "call_put_ratio": 9.81,
+      "call_count": 44,
+      "put_count": 14,
+      "trade_count": 58,
       "ticker_count": 13,
-      "net_premium": 107454887.0
+      "net_premium": 114896329.0
     },
     "Industrials": {
-      "sentiment": "BEARISH",
-      "call_premium": 40579244.0,
-      "put_premium": 51093205.0,
-      "call_put_ratio": 0.79,
-      "call_count": 86,
-      "put_count": 60,
-      "trade_count": 146,
-      "ticker_count": 34,
-      "net_premium": -10513961.0
+      "sentiment": "BULLISH",
+      "call_premium": 47328336.0,
+      "put_premium": 32069965.0,
+      "call_put_ratio": 1.48,
+      "call_count": 95,
+      "put_count": 48,
+      "trade_count": 143,
+      "ticker_count": 32,
+      "net_premium": 15258371.0
     },
     "Financials": {
       "sentiment": "BULLISH",
-      "call_premium": 27802048.0,
-      "put_premium": 22185934.0,
-      "call_put_ratio": 1.25,
-      "call_count": 53,
-      "put_count": 46,
-      "trade_count": 99,
-      "ticker_count": 26,
-      "net_premium": 5616114.0
+      "call_premium": 28153195.0,
+      "put_premium": 18169717.0,
+      "call_put_ratio": 1.55,
+      "call_count": 55,
+      "put_count": 31,
+      "trade_count": 86,
+      "ticker_count": 25,
+      "net_premium": 9983478.0
     },
     "Health Care": {
       "sentiment": "BULLISH",
-      "call_premium": 24447389.0,
-      "put_premium": 14479052.0,
-      "call_put_ratio": 1.69,
-      "call_count": 45,
-      "put_count": 24,
-      "trade_count": 69,
-      "ticker_count": 23,
-      "net_premium": 9968337.0
+      "call_premium": 28072982.0,
+      "put_premium": 7237643.0,
+      "call_put_ratio": 3.88,
+      "call_count": 60,
+      "put_count": 29,
+      "trade_count": 89,
+      "ticker_count": 26,
+      "net_premium": 20835339.0
+    },
+    "Consumer Staples": {
+      "sentiment": "BULLISH",
+      "call_premium": 15895756.0,
+      "put_premium": 11401870.0,
+      "call_put_ratio": 1.39,
+      "call_count": 38,
+      "put_count": 23,
+      "trade_count": 61,
+      "ticker_count": 16,
+      "net_premium": 4493886.0
     },
     "Energy": {
       "sentiment": "BULLISH",
-      "call_premium": 19170117.0,
-      "put_premium": 6423768.0,
-      "call_put_ratio": 2.98,
-      "call_count": 39,
+      "call_premium": 20611596.0,
+      "put_premium": 6088545.0,
+      "call_put_ratio": 3.39,
+      "call_count": 50,
       "put_count": 21,
-      "trade_count": 60,
+      "trade_count": 71,
       "ticker_count": 16,
-      "net_premium": 12746349.0
+      "net_premium": 14523051.0
     },
     "Utilities": {
       "sentiment": "BULLISH",
-      "call_premium": 16631684.0,
-      "put_premium": 8392050.0,
-      "call_put_ratio": 1.98,
-      "call_count": 29,
-      "put_count": 7,
+      "call_premium": 13587554.0,
+      "put_premium": 10099050.0,
+      "call_put_ratio": 1.35,
+      "call_count": 27,
+      "put_count": 9,
       "trade_count": 36,
-      "ticker_count": 7,
-      "net_premium": 8239634.0
-    },
-    "Consumer Staples": {
-      "sentiment": "NEUTRAL",
-      "call_premium": 10453776.0,
-      "put_premium": 12342810.0,
-      "call_put_ratio": 0.85,
-      "call_count": 32,
-      "put_count": 25,
-      "trade_count": 57,
-      "ticker_count": 19,
-      "net_premium": -1889034.0
+      "ticker_count": 8,
+      "net_premium": 3488504.0
     },
     "Real Estate": {
       "sentiment": "BEARISH",
-      "call_premium": 939590.0,
-      "put_premium": 7798394.0,
-      "call_put_ratio": 0.12,
-      "call_count": 3,
-      "put_count": 11,
-      "trade_count": 14,
+      "call_premium": 409986.0,
+      "put_premium": 6450630.0,
+      "call_put_ratio": 0.06,
+      "call_count": 2,
+      "put_count": 7,
+      "trade_count": 9,
       "ticker_count": 3,
-      "net_premium": -6858804.0
+      "net_premium": -6040644.0
     },
     "Materials": {
       "sentiment": "BEARISH",
-      "call_premium": 1089400.0,
-      "put_premium": 2958297.0,
-      "call_put_ratio": 0.37,
-      "call_count": 6,
-      "put_count": 12,
-      "trade_count": 18,
-      "ticker_count": 9,
-      "net_premium": -1868897.0
+      "call_premium": 646025.0,
+      "put_premium": 2532215.0,
+      "call_put_ratio": 0.26,
+      "call_count": 3,
+      "put_count": 8,
+      "trade_count": 11,
+      "ticker_count": 7,
+      "net_premium": -1886190.0
     }
   },
   "top_sectors": [
@@ -683,11 +682,11 @@
     "Financials"
   ],
   "sweeps_summary": {
-    "total_count": 30,
-    "total_premium": 51593020.0,
-    "bullish_count": 19,
-    "bullish_premium": 36317533.0,
-    "bearish_count": 10,
-    "bearish_premium": 14838977.0
+    "total_count": 29,
+    "total_premium": 51957174.0,
+    "bullish_count": 20,
+    "bullish_premium": 41694497.0,
+    "bearish_count": 8,
+    "bearish_premium": 9826167.0
   }
 }
