@@ -57,7 +57,7 @@
     "update_schedule": "Mon-Fri at 4:15pm EST / 5:15pm EDT (backup cron, skipped when that session's run already succeeded), plus a Worker run on NYSE trading days at ~5:10pm ET (retry ~5:15pm ET; skipped when a recent run exists)"
   },
   "metadata": {
-    "generated_at": "2026-12-31T22:40:40Z",
+    "generated_at": "2027-01-02T02:30:14Z",
     "lookback_start": "2026-12-24",
     "lookback_end": "2026-12-31",
     "trading_days": 5,
@@ -67,12 +67,12 @@
     "total_whale_trades": 986,
     "sweeps_detected": 29,
     "incomplete_tickers": [],
-    "api_requests": 5110,
+    "api_requests": 5283,
     "unqueryable_contracts": {
       "AMCR": 1,
       "APTV": 5,
       "BDX": 5,
-      "CMCSA": 34,
+      "CMCSA": 35,
       "COF": 2,
       "CVX": 3,
       "DD": 8,
@@ -2324,9 +2324,9 @@
           "timestamp": "2026-12-30T17:21:11.632786148Z"
         },
         {
-          "contract": "BMY280121P00050000",
-          "type": "PUT",
-          "strike": 50.0,
+          "contract": "BMY280121C00065000",
+          "type": "CALL",
+          "strike": 65.0,
           "expiration": "2028-01-21",
           "dte": 388,
           "premium": 192500.0,
@@ -2335,9 +2335,9 @@
           "timestamp": "2026-12-29T16:43:54.741073567Z"
         },
         {
-          "contract": "BMY280121C00065000",
-          "type": "CALL",
-          "strike": 65.0,
+          "contract": "BMY280121P00050000",
+          "type": "PUT",
+          "strike": 50.0,
           "expiration": "2028-01-21",
           "dte": 388,
           "premium": 192500.0,
@@ -3876,17 +3876,6 @@
           "timestamp": "2026-12-30T16:21:59.061522601Z"
         },
         {
-          "contract": "CSCO290119P00130000",
-          "type": "PUT",
-          "strike": 130.0,
-          "expiration": "2029-01-19",
-          "dte": 750,
-          "premium": 4890000.0,
-          "contracts": 2000,
-          "tier": "HEADLINE WHALE",
-          "timestamp": "2026-12-31T16:12:30.592224182Z"
-        },
-        {
           "contract": "CSCO290119C00140000",
           "type": "CALL",
           "strike": 140.0,
@@ -3896,6 +3885,17 @@
           "contracts": 1500,
           "tier": "HEADLINE WHALE",
           "timestamp": "2026-12-29T18:05:02.49356546Z"
+        },
+        {
+          "contract": "CSCO290119P00130000",
+          "type": "PUT",
+          "strike": 130.0,
+          "expiration": "2029-01-19",
+          "dte": 750,
+          "premium": 4890000.0,
+          "contracts": 2000,
+          "tier": "HEADLINE WHALE",
+          "timestamp": "2026-12-31T16:12:30.592224182Z"
         },
         {
           "contract": "CSCO271217P00110000",
